@@ -276,7 +276,7 @@ export async function postcard(
             ? duration(t.stops.at(-1)![1] - t.stops[0][2]) + '  ·  Scheduled times in IST'
             : 'Scan to explore the map'
   text(label, 56, 933, 754, 36, 665)
-  text('trainradar.co.in', 56, 1006, 744, 46, 790, blue, 'left', true)
+  text('rohanjsinha.github.io', 56, 1006, 744, 46, 790, blue, 'left', true)
   const qr = qrcode(0, 'M')
   qr.addData(href)
   qr.make()
@@ -363,7 +363,7 @@ export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasE
       'right',
     )
   }
-  line('trainradar.co.in', edge, h - 55, 380, portrait ? 29 : 32, 700)
+  line('rohanjsinha.github.io', edge, h - 55, 380, portrait ? 29 : 32, 700)
   line(
     '3D view   ·   © OpenStreetMap contributors   ·   OpenFreeMap   ·   Mapzen',
     w - edge,

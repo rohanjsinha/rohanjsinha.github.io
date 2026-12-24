@@ -31,7 +31,7 @@ test('the same date in India gives the same puzzle worldwide and resets at IST m
   assert.notEqual(puzzleOn(day - 1).code, puzzleOn(day).code)
   assert.equal(puzzleOn(day - cycle).code, puzzleOn(day).code)
   const link = new URL(puzzleLink(day))
-  assert.equal(link.origin, 'https://trainradar.co.in')
+  assert.equal(link.origin, 'https://rohanjsinha.github.io')
   assert.equal(link.search, '?mystery=2026-12-17')
   assert.equal(sharedDay(link.searchParams.get('mystery'), day + 1), day)
   for (const invalid of [

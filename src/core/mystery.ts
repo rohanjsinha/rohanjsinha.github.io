@@ -12,7 +12,7 @@ export function puzzleOn(day: number) {
   return photos[(((day - first) % cycle) + cycle) % cycle]
 }
 export function puzzleLink(day: number) {
-  return 'https://trainradar.co.in/?mystery=' + dayString(day)
+  return 'https://rohanjsinha.github.io/?mystery=' + dayString(day)
 }
 export function hintLabel(count: number) {
   return count === 0 ? 'No hints' : count === 1 ? '1 hint' : '2 hints'
