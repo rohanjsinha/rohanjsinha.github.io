@@ -857,7 +857,16 @@ export function LokoMenu() {
 
               <p className="loko-hint">
                 Note: Live calls aapke phone/PC browser se seedhe <b>lokox.devh.in</b> par jaati hain
-                (no API key, 4 req/sec limit). Cloud/VPN IPs ya bulk scraping block ho sakti hai.
+                (no API key, 4 req/sec limit). Cloud/VPN IPs ya bulk scraping block ho sakti hai. ·{' '}
+                TrainNow by{' '}
+                <a
+                  href="https://x.com/rohanjsinha"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: 'var(--blue)', textDecoration: 'none', fontWeight: 600 }}
+                >
+                  Rohan (@rohanjsinha)
+                </a>
               </p>
             </div>
           </section>

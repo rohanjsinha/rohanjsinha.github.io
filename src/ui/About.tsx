@@ -51,6 +51,8 @@ export function About() {
         <div>
           <Wordmark />
           <span>
+            By <Link to="https://x.com/rohanjsinha">Rohan (@rohanjsinha)</Link>
+            <br />
             Based on <Link to="https://github.com/CodeSarthak/trainradar">TrainRadar</Link> by{' '}
             <Link to="https://x.com/_sarthak4">Sarthak Aggarwal</Link>
           </span>
