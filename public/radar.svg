@@ -1,0 +1,30 @@
+<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>TrainNow</title>
+  <defs>
+    <linearGradient id="tn-bg" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f294a"/>
+      <stop offset="0.55" stop-color="#0b5fd6"/>
+      <stop offset="1" stop-color="#1a8cff"/>
+    </linearGradient>
+    <linearGradient id="tn-streak" x1="12" y1="54" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9f1c"/>
+      <stop offset="1" stop-color="#ff5a1f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="72" height="72" rx="20" fill="url(#tn-bg)"/>
+  <rect x="4.75" y="4.75" width="70.5" height="70.5" rx="19.25" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Speed rail tracks -->
+  <path d="M13 59H67" stroke="rgba(255,255,255,0.32)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M16 53.5H52" stroke="url(#tn-streak)" stroke-width="4" stroke-linecap="round"/>
+  <!-- High-speed bullet train silhouette -->
+  <path d="M14 26H42C51.5 26 59 31.2 66.2 42.5C67.4 44.4 66 47 63.7 47H14C12.3 47 11 45.7 11 44V29C11 27.3 12.3 26 14 26Z" fill="#ffffff"/>
+  <!-- Cockpit windshield & coach windows -->
+  <path d="M43 30.2H47.2C52.6 30.2 56.8 33.4 60.4 39.2H46.5C44.6 39.2 43 37.6 43 35.7V30.2Z" fill="#0d2c54"/>
+  <rect x="17" y="31" width="9" height="7.5" rx="2" fill="#0d2c54"/>
+  <rect x="29.5" y="31" width="9.5" height="7.5" rx="2" fill="#0d2c54"/>
+  <!-- Headlight glow -->
+  <circle cx="62.2" cy="43.5" r="2" fill="#ffe169"/>
+  <!-- Live signal pulse dot -->
+  <circle cx="61" cy="19" r="9" fill="#18d47b" fill-opacity="0.26"/>
+  <circle cx="61" cy="19" r="5" fill="#18d47b" stroke="#ffffff" stroke-width="2"/>
+</svg>

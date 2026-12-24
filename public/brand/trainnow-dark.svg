@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 70" fill="none">
+  <title>TrainNow</title>
+  <defs>
+    <linearGradient id="tn-bg" x1="4" y1="4" x2="62" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f294a"/>
+      <stop offset="0.55" stop-color="#0b5fd6"/>
+      <stop offset="1" stop-color="#1a8cff"/>
+    </linearGradient>
+    <linearGradient id="tn-streak" x1="10" y1="47" x2="48" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9f1c"/>
+      <stop offset="1" stop-color="#ff5a1f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2 3)">
+    <rect x="0" y="0" width="64" height="64" rx="18" fill="url(#tn-bg)"/>
+    <path d="M10 51H54" stroke="rgba(255,255,255,0.34)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M12 46H42" stroke="url(#tn-streak)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M11 22H34C41.8 22 48 26.4 54 36C55 37.6 53.8 39.8 51.9 39.8H11C9.6 39.8 8.5 38.7 8.5 37.3V24.5C8.5 23.1 9.6 22 11 22Z" fill="#ffffff"/>
+    <path d="M35 25.5H38.5C43 25.5 46.4 28.2 49.4 33H38C36.3 33 35 31.7 35 30V25.5Z" fill="#0d2c54"/>
+    <rect x="13.5" y="26.2" width="7.5" height="6.2" rx="1.6" fill="#0d2c54"/>
+    <rect x="23.8" y="26.2" width="8" height="6.2" rx="1.6" fill="#0d2c54"/>
+    <circle cx="50.8" cy="36.8" r="1.7" fill="#ffe169"/>
+    <circle cx="50" cy="15" r="7.5" fill="#18d47b" fill-opacity="0.28"/>
+    <circle cx="50" cy="15" r="4.2" fill="#18d47b" stroke="#ffffff" stroke-width="1.8"/>
+  </g>
+  <text x="82" y="49" font-family="Manrope, Inter, system-ui, sans-serif" font-size="43" font-weight="800" letter-spacing="-1.6" fill="#f4f8ff">Train<tspan fill="#ff7b33">Now</tspan></text>
+</svg>
