@@ -3,8 +3,8 @@
 .loko-top-nav {
   position: absolute;
   top: var(--gap);
-  left: calc(368px + var(--gap) * 2);
-  right: 220px;
+  left: 418px;
+  right: 276px;
   z-index: 12;
   display: flex;
   justify-content: center;
@@ -15,7 +15,7 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   padding: 4px;
   border-radius: 15px;
   max-width: 100%;
@@ -33,17 +33,18 @@
 .loko-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   white-space: nowrap;
+  flex: 0 0 auto;
   border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   height: 32px;
-  padding: 0 10px;
-  border-radius: 11px;
+  padding: 0 8px;
+  border-radius: 10px;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -101,7 +102,7 @@
 }
 
 .loko-dialog {
-  width: min(820px, 100%);
+  width: min(920px, 100%);
   max-height: calc(100dvh - 88px);
   background: var(--surface);
   color: var(--ink);
@@ -163,15 +164,16 @@
 .loko-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
+  flex: 0 0 auto;
   border: 1px solid var(--stroke);
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 7px 11px;
   border-radius: 12px;
   cursor: pointer;
 }
