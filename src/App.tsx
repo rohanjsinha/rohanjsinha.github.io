@@ -13,6 +13,7 @@ import { DelayPanel, DelayKey } from './ui/Delays'
 import { MysteryPanel } from './ui/Mystery'
 import { PassportPanel } from './ui/Passport'
 import { StationPanel } from './ui/StationPanel'
+import { LokoMenu } from './ui/LokoMenu'
 import { RideControls } from './ui/RideControls'
 import { Titlebar } from './ui/common'
 import { name } from './core/catalog'
@@ -241,6 +242,7 @@ export function App({
         ) : (
           <>
             <MapTop loading={phase === 'preview' || phase === 'timetable' ? percent : undefined} />
+            <LokoMenu />
             {!a.small &&
               !a.mystery.active &&
               !a.passport.active &&

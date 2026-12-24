@@ -1,0 +1,454 @@
+/* Top floating TrainNow tools menu bar + Loko API drawer */
+
+.loko-top-nav {
+  position: absolute;
+  top: var(--gap);
+  left: calc(368px + var(--gap) * 2);
+  right: 220px;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.loko-nav-strip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 15px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface);
+  box-shadow: var(--float);
+  border: 1px solid var(--stroke);
+}
+
+.loko-nav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.loko-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.loko-nav-btn:hover {
+  background: var(--pill);
+}
+
+.loko-nav-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.loko-nav-btn svg {
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* Mobile positioning: sits neatly beneath the top pocket header */
+.radar.mobile .loko-top-nav {
+  top: calc(var(--gap) + 52px + env(safe-area-inset-top, 0px));
+  left: var(--gap);
+  right: var(--gap);
+  justify-content: flex-start;
+}
+
+.radar.mobile .loko-nav-strip {
+  width: 100%;
+  padding: 3px;
+  border-radius: 13px;
+}
+
+.radar.mobile .loko-nav-btn {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+/* Drawer / modal overlay */
+.loko-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(7, 22, 42, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 16px 20px;
+}
+
+.radar.mobile .loko-backdrop {
+  padding: 12px 8px 16px;
+  align-items: flex-end;
+}
+
+.loko-dialog {
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 88px);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(4, 18, 38, 0.34);
+  border: 1px solid var(--stroke);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.radar.mobile .loko-dialog {
+  max-height: calc(100dvh - 28px);
+  border-radius: 20px;
+}
+
+.loko-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.loko-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loko-head-title h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.loko-head-title span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.loko-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--stroke);
+  flex-shrink: 0;
+}
+
+.loko-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.loko-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.loko-tab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.loko-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.loko-tool-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.loko-pill {
+  border: 1px solid var(--stroke);
+  background: var(--pill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.loko-pill.active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.loko-form {
+  background: var(--pill);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loko-form-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.loko-form-head strong {
+  font-size: 14.5px;
+}
+
+.loko-endpoint-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--blue);
+  background: var(--surface);
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
+}
+
+.loko-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.loko-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.loko-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.loko-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.loko-field input,
+.loko-field select,
+.loko-field textarea {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.loko-field input:focus,
+.loko-field select:focus,
+.loko-field textarea:focus {
+  border-color: var(--blue);
+}
+
+.loko-field textarea {
+  min-height: 70px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.loko-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.loko-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  padding: 9px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.loko-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.loko-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+}
+
+.loko-result {
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.loko-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.loko-status-ok {
+  color: #109457;
+}
+
+.loko-status-err {
+  color: #d63c3c;
+}
+
+.loko-error-box {
+  padding: 12px;
+  font-size: 13px;
+  color: #c23333;
+  background: rgba(214, 60, 60, 0.08);
+  line-height: 1.45;
+}
+
+.loko-json {
+  margin: 0;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 320px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.loko-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.loko-kv {
+  background: var(--pill);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.loko-kv small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.loko-kv b {
+  font-size: 13.5px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.loko-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--stroke);
+  background: var(--pill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.loko-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 1160px) {
+  .radar:not(.mobile) .loko-top-nav {
+    left: calc(368px + var(--gap) * 2);
+    right: var(--gap);
+    top: calc(var(--gap) + 52px);
+    justify-content: flex-start;
+  }
+}
+
+@keyframes loko-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loko-dialog .spin {
+  animation: loko-spin 0.8s linear infinite;
+}
