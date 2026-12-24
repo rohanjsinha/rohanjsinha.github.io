@@ -5,10 +5,10 @@
 type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam'
 
 const spriteSpecs: Record<SpriteKey, { url: string; zoom: number; baseDeg: number }> = {
-  vande: { url: '/sprites/vande.png?v=1', zoom: 1.04, baseDeg: 118 },
-  wap7: { url: '/sprites/wap7.png?v=1', zoom: 1.12, baseDeg: 114 },
-  express: { url: '/sprites/express.png?v=1', zoom: 1.18, baseDeg: 112 },
-  steam: { url: '/sprites/steam.png?v=1', zoom: 1.0, baseDeg: 116 },
+  vande: { url: '/sprites/vande.png?v=2', zoom: 1.06, baseDeg: 118 },
+  wap7: { url: '/sprites/wap7.png?v=2', zoom: 1.12, baseDeg: 114 },
+  express: { url: '/sprites/express.png?v=2', zoom: 1.14, baseDeg: 112 },
+  steam: { url: '/sprites/steam.png?v=2', zoom: 1.04, baseDeg: 116 },
 }
 
 const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
