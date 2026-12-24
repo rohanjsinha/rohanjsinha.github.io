@@ -45,7 +45,7 @@ export function trainMarker(group: number, heading: number) {
   const saved = cache.get(cacheKey)
   if (saved) return saved
 
-  const size = 192
+  const size = 256
   const tile = document.createElement('canvas')
   tile.width = tile.height = size
   const ctx = tile.getContext('2d')!

@@ -498,10 +498,26 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
     disk(c, point.x, point.y, hover ? 4.2 : 2.9, color, base, 1.4)
     c.globalAlpha = 1
   }
+  function trainScale(zoom: number, selectedTrain = false, hoverTrain = false) {
+    // Smooth continuous scale linked to map zoom (z ≈ 2 → min, z ≈ 15.5+ → max cap)
+    const t = Math.max(0, Math.min(1, (zoom - 2.2) / 13.3))
+    const eased = Math.pow(t, 1.15)
+    const minPx = selectedTrain ? (mobile ? 44 : 50) : mobile ? 26 : 32
+    const maxPx = selectedTrain ? (mobile ? 190 : 230) : mobile ? 160 : 196
+    const basePx = minPx + (maxPx - minPx) * eased
+    return hoverTrain ? Math.min(maxPx + 18, basePx * 1.12) : basePx
+  }
   function symbol(r: Run, x: number, y: number, size: number, count = 1) {
     const hover = opts.hover === r.id
     c.globalAlpha = sel && !hover ? 0.29 : 1
-    hits.push({ x, y, r: mobile ? 21 : 18, train: r, count, size })
+    hits.push({
+      x,
+      y,
+      r: count > 1 ? (mobile ? 21 : 18) : Math.max(14, Math.min(48, size * 0.28)),
+      train: r,
+      count,
+      size,
+    })
     if (count > 1) {
       const radius = (mobile ? 9.6 : 11) + (hover ? 2 : count >= 100 ? 1.6 : 0)
       const color = groups[r.train.group].color
@@ -512,21 +528,29 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       c.fillText(String(count), x, y + 0.35)
     } else {
       const texture = trainMarker(r.train.group, r.bearing - north)
-      const s = size * 1.28
-      c.drawImage(texture, x - s / 2, y - s / 2, s, s)
+      c.drawImage(texture, x - size / 2, y - size / 2, size, size)
     }
     if (count === 1 && opts.showNames && z >= 6.2) {
+      const labelDy = Math.max(18, Math.round(size * 0.31 + 6))
       c.font = font(720, 11)
-      if (room(x, y + 23, 48, 15)) label(r.train.num, x, y + 23, ink, 3.2)
+      if (room(x, y + labelDy, 48, 15)) label(r.train.num, x, y + labelDy, ink, 3.2)
     }
     c.globalAlpha = 1
   }
   let over: (typeof matches)[number] | undefined
   for (const item of matches) {
     if (opts.hover === item.point.train.id) over = item
-    else symbol(item.point.train, item.x, item.y, item.size, item.neighbours.length + 1)
+    else {
+      const single = item.neighbours.length === 0
+      const sz = single ? trainScale(z, false, false) : item.size
+      symbol(item.point.train, item.x, item.y, sz, item.neighbours.length + 1)
+    }
   }
-  if (over) symbol(over.point.train, over.x, over.y, over.size * 1.28, over.neighbours.length + 1)
+  if (over) {
+    const single = over.neighbours.length === 0
+    const sz = single ? trainScale(z, false, true) : over.size * 1.28
+    symbol(over.point.train, over.x, over.y, sz, over.neighbours.length + 1)
+  }
   if (!opts.filtered)
     for (const s of opts.runs) {
       if (s.id === sel?.id || z < 2.5 || (s.train.group === 5 && z < 6.1)) continue
@@ -535,23 +559,9 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       const { x, y } = project(r.position)
       if (!onScreen(x, y)) continue
       const hover = opts.hover === r.id
-      const size = hover
-        ? 88
-        : z < 3
-          ? 42
-          : mobile
-            ? z < 4
-              ? 52
-              : z < 7
-                ? 64
-                : 78
-            : z < 5
-              ? 64
-              : z < 9
-                ? 76
-                : 92
-      const padding = z < 3 ? 21 : mobile ? (z < 4 ? 25 : 32) : z < 5 ? 34 : z < 9 ? 40 : 46
-      if (!room(x, y, padding, padding - 4)) continue
+      const size = trainScale(z, false, hover)
+      const padding = Math.max(16, Math.round(size * 0.42))
+      if (!room(x, y, padding, Math.round(padding * 0.85))) continue
       symbol(r, x, y, size)
     }
   if (!three) {
@@ -585,15 +595,23 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
     disk(c, 0, -22, 4.8, '#fff')
     c.restore()
   }
-  if (sel && focus && onScreen(focus.x, focus.y, 65)) {
+  if (sel && focus && onScreen(focus.x, focus.y, 120)) {
     const { x, y } = focus
+    const selSize = trainScale(z, true, false)
     if (!three) {
-      c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 52, y - 52, 104, 104)
+      c.drawImage(
+        trainMarker(sel.train.group, sel.bearing - north),
+        x - selSize / 2,
+        y - selSize / 2,
+        selSize,
+        selSize,
+      )
       const text =
         sel.train.num + (sel.halt || !sel.speedKnown ? '' : '  ·  ' + speedText(sel) + ' km/h')
       c.font = font(710, 11)
       const wid = c.measureText(text).width + 19,
-        ty = y > 130 ? y - 47 : y + 47
+        badgeOffset = Math.max(30, Math.round(selSize * 0.34 + 14)),
+        ty = y > badgeOffset + 85 ? y - badgeOffset : y + badgeOffset
       c.fillStyle = dark ? '#1979ed' : '#143056'
       c.beginPath()
       c.roundRect(x - wid / 2, ty - 11, wid, 23, 9)
@@ -602,7 +620,13 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       c.fillText(text, x, ty + 0.4)
       hits.push({ x, y: ty, width: wid, r: 12, train: sel })
     }
-    hits.push({ x, y, r: three ? 17 : 29, train: sel })
+    hits.push({
+      x,
+      y,
+      r: three ? 17 : Math.max(20, Math.round(selSize * 0.3)),
+      size: selSize,
+      train: sel,
+    })
   }
   return hits
 }
