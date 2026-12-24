@@ -54,9 +54,6 @@ export function About() {
             By <strong>ROHAN</strong>
             <br />
             Twitter: <Link to="https://x.com/rohanjsinha">@rohanjsinha</Link>
-            <br />
-            Based on <Link to="https://github.com/CodeSarthak/trainradar">TrainRadar</Link> by{' '}
-            <Link to="https://x.com/_sarthak4">Sarthak Aggarwal</Link>
           </span>
         </div>
         <button
