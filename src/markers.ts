@@ -1,212 +1,182 @@
 import { groups } from './core/catalog'
 
-// Render a crisp classic side-profile locomotive engine + coupled passenger
-// coach (🚂🚃 style) that stays upright and flips horizontally to face the
-// travel direction with a gentle track-aligned tilt.
+// Render a pure 3D isometric miniature train (locomotive + coupled passenger
+// coach) oriented to the exact track heading, with depth-sorted faces, natural
+// directional lighting, and a soft ground shadow — no background circle and no
+// sticker/colored border.
 const cache = new Map<number, HTMLCanvasElement>()
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
+type V3 = [number, number, number]
+type Quad = { pts: V3[]; color: string }
+
+// Convert a #rrggbb color by a brightness multiplier (1 = unchanged)
+function shade(hex: string, factor: number): string {
+  const clean = hex.replace('#', '')
+  if (clean.length !== 6) return hex
+  const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)))
+  const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)))
+  const b = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor)))
+  return `rgb(${r},${g},${b})`
+}
+
+// Helper to emit a 3D axis-aligned box with realistic per-face shading
+function addBox(
+  quads: Quad[],
+  x1: number,
+  x2: number,
+  y1: number,
+  y2: number,
+  z1: number,
+  z2: number,
+  base: string,
+  topCol?: string,
+  sideCol?: string,
+  frontCol?: string,
 ) {
-  ctx.beginPath()
-  ctx.roundRect(x, y, w, h, r)
+  const top = topCol ?? shade(base, 1.18)
+  const right = sideCol ?? shade(base, 0.88)
+  const left = sideCol ?? shade(base, 0.72)
+  const front = frontCol ?? shade(base, 1.05)
+  const back = shade(base, 0.62)
+
+  // Bottom is hidden by ground shadow; emit 5 visible outer faces
+  quads.push(
+    { pts: [[x1, y1, z2], [x2, y1, z2], [x2, y2, z2], [x1, y2, z2]], color: top }, // top
+    { pts: [[x1, y2, z1], [x2, y2, z1], [x2, y2, z2], [x1, y2, z2]], color: right }, // +Y side
+    { pts: [[x1, y1, z1], [x2, y1, z1], [x2, y1, z2], [x1, y1, z2]], color: left }, // -Y side
+    { pts: [[x2, y1, z1], [x2, y2, z1], [x2, y2, z2], [x2, y1, z2]], color: front }, // +X front
+    { pts: [[x1, y1, z1], [x1, y2, z1], [x1, y2, z2], [x1, y1, z2]], color: back }, // -X back
+  )
 }
 
-function drawWheel(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
-  ctx.beginPath()
-  ctx.arc(cx, cy, r, 0, Math.PI * 2)
-  ctx.fillStyle = '#182436'
-  ctx.fill()
-  ctx.beginPath()
-  ctx.arc(cx, cy, r * 0.56, 0, Math.PI * 2)
-  ctx.fillStyle = '#dce6f2'
-  ctx.fill()
-  ctx.beginPath()
-  ctx.arc(cx, cy, r * 0.24, 0, Math.PI * 2)
-  ctx.fillStyle = '#2a3d56'
-  ctx.fill()
-}
+function buildTrainQuads(paint: string, isVande: boolean): Quad[] {
+  const quads: Quad[] = []
+  const chassis = '#1b2838'
+  const bogie = '#101a26'
+  const stripe = '#f5f9ff'
+  const roofBase = '#e3eaf2'
+  const windowGlass = '#11263f'
+  const windowGlint = '#9ac8f0'
+  const coupler = '#263648'
 
-function drawTrainShape(ctx: CanvasRenderingContext2D, paint: string, isHalo: boolean) {
-  const fill = (c: string) => {
-    ctx.fillStyle = isHalo ? '#ffffff' : c
-    ctx.fill()
+  const w = 5.4 // half-width
+
+  // ==================== COUPLED PASSENGER COACH (rear: x -23.5 .. -3.5) ====================
+  // Bogies
+  addBox(quads, -21.2, -16.2, -w * 0.88, w * 0.88, -1.8, 1.1, bogie)
+  addBox(quads, -10.8, -5.8, -w * 0.88, w * 0.88, -1.8, 1.1, bogie)
+  // Chassis base
+  addBox(quads, -23.5, -3.5, -w, w, 0.2, 1.7, chassis)
+  // Lower coach body
+  addBox(quads, -23.5, -3.5, -w, w, 1.7, 7.6, paint)
+  // Crisp waist stripe (front/back/sides)
+  addBox(quads, -23.55, -3.45, -w - 0.08, w + 0.08, 2.3, 3.2, stripe, undefined, stripe, stripe)
+  // Roof
+  addBox(quads, -23.6, -3.4, -w * 0.96, w * 0.96, 7.6, 8.6, roofBase, '#f3f7fb')
+  // Roof AC pods
+  addBox(quads, -20.6, -15.6, -2.5, 2.5, 8.6, 9.25, '#8fa2b7', '#c5d3e1')
+  addBox(quads, -11.4, -6.4, -2.5, 2.5, 8.6, 9.25, '#8fa2b7', '#c5d3e1')
+  // Coach windows on both sides
+  for (const wx of [-21.6, -17.4, -13.2, -9.0]) {
+    quads.push(
+      { pts: [[wx, w + 0.09, 4.1], [wx + 3.0, w + 0.09, 4.1], [wx + 3.0, w + 0.09, 6.4], [wx, w + 0.09, 6.4]], color: windowGlass },
+      { pts: [[wx, -w - 0.09, 4.1], [wx + 3.0, -w - 0.09, 4.1], [wx + 3.0, -w - 0.09, 6.4], [wx, -w - 0.09, 6.4]], color: windowGlass },
+      // tiny sky reflection strip
+      { pts: [[wx + 0.2, w + 0.12, 5.7], [wx + 1.2, w + 0.12, 5.7], [wx + 1.2, w + 0.12, 6.2], [wx + 0.2, w + 0.12, 6.2]], color: windowGlint },
+      { pts: [[wx + 0.2, -w - 0.12, 5.7], [wx + 1.2, -w - 0.12, 5.7], [wx + 1.2, -w - 0.12, 6.2], [wx + 0.2, -w - 0.12, 6.2]], color: windowGlint },
+    )
+  }
+  // Rear red tail lights on coach back
+  quads.push(
+    { pts: [[-23.62, -3.7, 2.1], [-23.62, -2.1, 2.1], [-23.62, -2.1, 3.1], [-23.62, -3.7, 3.1]], color: '#ff493d' },
+    { pts: [[-23.62, 2.1, 2.1], [-23.62, 3.7, 2.1], [-23.62, 3.7, 3.1], [-23.62, 2.1, 3.1]], color: '#ff493d' },
+  )
+
+  // Flexible gangway coupler between coach & locomotive
+  addBox(quads, -3.5, -1.3, -3.4, 3.4, 1.8, 7.1, coupler, '#364a61', '#1a2737', '#1a2737')
+
+  // ==================== 3D LOCOMOTIVE ENGINE (front: x -1.3 .. 21.8) ====================
+  // Bogies
+  addBox(quads, 1.2, 6.8, -w * 0.88, w * 0.88, -1.8, 1.1, bogie)
+  addBox(quads, 11.4, 16.8, -w * 0.88, w * 0.88, -1.8, 1.1, bogie)
+  // Chassis & cowcatcher/buffer beam
+  addBox(quads, -1.3, 18.8, -w, w, 0.2, 1.7, chassis)
+  addBox(quads, 18.6, 20.6, -w * 0.96, w * 0.96, 0.0, 2.0, '#d93d2f', '#ee5544', '#b52e22', '#e04234')
+
+  // Main engine body up to cab front (x -1.3 .. 14.0)
+  addBox(quads, -1.3, 14.0, -w, w, 1.7, 8.2, isVande ? '#f4f8fc' : paint)
+  // Racing stripe along locomotive sides
+  addBox(
+    quads,
+    -1.35,
+    14.05,
+    -w - 0.09,
+    w + 0.09,
+    2.4,
+    3.5,
+    isVande ? paint : stripe,
+    undefined,
+    isVande ? paint : stripe,
+    isVande ? paint : stripe,
+  )
+
+  // Engine side louver vents & cab windows
+  for (const wx of [1.2, 5.2]) {
+    quads.push(
+      { pts: [[wx, w + 0.09, 4.2], [wx + 2.8, w + 0.09, 4.2], [wx + 2.8, w + 0.09, 6.3], [wx, w + 0.09, 6.3]], color: '#1b3149' },
+      { pts: [[wx, -w - 0.09, 4.2], [wx + 2.8, -w - 0.09, 4.2], [wx + 2.8, -w - 0.09, 6.3], [wx, -w - 0.09, 6.3]], color: '#1b3149' },
+    )
+  }
+  // Cab side windows
+  quads.push(
+    { pts: [[10.2, w + 0.09, 4.6], [13.2, w + 0.09, 4.6], [13.2, w + 0.09, 7.0], [10.2, w + 0.09, 7.0]], color: windowGlass },
+    { pts: [[10.2, -w - 0.09, 4.6], [13.2, -w - 0.09, 4.6], [13.2, -w - 0.09, 7.0], [10.2, -w - 0.09, 7.0]], color: windowGlass },
+  )
+
+  // Locomotive roof & pantograph detail
+  addBox(quads, -1.4, 14.0, -w * 0.96, w * 0.96, 8.2, 9.1, isVande ? '#e9eff6' : shade(paint, 1.15))
+  // Pantograph base + raised bars
+  addBox(quads, 1.8, 6.6, -2.9, 2.9, 9.1, 9.7, '#75889c', '#adbccf')
+  addBox(quads, 3.0, 4.2, -3.5, 3.5, 9.7, 10.6, '#d9e3ed', '#ffffff')
+
+  // Sloped 3D aerodynamic nose (x 14.0 .. 22.0)
+  const noseCol = isVande ? '#f7faff' : paint
+  const noseTop = isVande ? '#ffffff' : shade(paint, 1.24)
+  const noseRight = shade(noseCol, 0.9)
+  const noseLeft = shade(noseCol, 0.72)
+  quads.push(
+    // Sloped hood top
+    { pts: [[14.0, -w, 8.2], [14.0, w, 8.2], [19.4, w * 0.86, 4.3], [19.4, -w * 0.86, 4.3]], color: noseTop },
+    // Front tip bevel
+    { pts: [[19.4, -w * 0.86, 4.3], [19.4, w * 0.86, 4.3], [22.0, w * 0.66, 2.0], [22.0, -w * 0.66, 2.0]], color: shade(noseCol, 1.08) },
+    // Right sloped cheek (+Y)
+    { pts: [[14.0, w, 1.7], [19.4, w * 0.86, 1.7], [22.0, w * 0.66, 2.0], [19.4, w * 0.86, 4.3], [14.0, w, 8.2]], color: noseRight },
+    // Left sloped cheek (-Y)
+    { pts: [[14.0, -w, 1.7], [19.4, -w * 0.86, 1.7], [22.0, -w * 0.66, 2.0], [19.4, -w * 0.86, 4.3], [14.0, -w, 8.2]], color: noseLeft },
+    // Dark slanted front windshield
+    { pts: [[14.3, -w * 0.8, 7.9], [14.3, w * 0.8, 7.9], [17.7, w * 0.74, 5.3], [17.7, -w * 0.74, 5.3]], color: windowGlass },
+    // Crisp sky glint on windshield
+    { pts: [[14.8, -w * 0.55, 7.5], [14.8, w * 0.15, 7.5], [16.5, w * 0.05, 6.2], [16.5, -w * 0.5, 6.2]], color: windowGlint },
+  )
+
+  // Nose color band (accent stripe on Vande Bharat, white on others)
+  quads.push({
+    pts: [[18.6, -w * 0.86, 4.25], [18.6, w * 0.86, 4.25], [19.9, w * 0.8, 3.3], [19.9, -w * 0.8, 3.3]],
+    color: isVande ? paint : stripe,
+  })
+
+  // Dual glowing front headlights
+  for (const hy of [-2.9, 2.9]) {
+    quads.push({
+      pts: [[19.9, hy - 0.95, 3.4], [19.9, hy + 0.95, 3.4], [21.0, hy + 0.85, 2.5], [21.0, hy - 0.85, 2.5]],
+      color: '#fff6b0',
+    })
   }
 
-  // Cute trailing steam puffs above chimney
-  for (const [px, py, pr, alpha] of [
-    [13.2, -13.4, 3.0, 0.92],
-    [7.8, -16.8, 3.9, 0.85],
-    [1.4, -18.8, 2.8, 0.72],
-  ] as const) {
-    ctx.beginPath()
-    ctx.arc(px, py, isHalo ? pr + 1.8 : pr, 0, Math.PI * 2)
-    ctx.save()
-    ctx.globalAlpha = isHalo ? 1 : alpha
-    fill('#f2f7fc')
-    ctx.restore()
-  }
-
-  // If drawing the outer white die-cut sticker halo, trace an expanded silhouette
-  if (isHalo) {
-    ctx.lineJoin = 'round'
-    ctx.lineCap = 'round'
-    ctx.strokeStyle = '#ffffff'
-    ctx.fillStyle = '#ffffff'
-    ctx.lineWidth = 4.6
-
-    // Coach body + roof halo
-    roundRect(ctx, -27.5, -6.5, 22, 13.5, 3)
-    ctx.fill()
-    ctx.stroke()
-    // Coupler
-    roundRect(ctx, -6, 1.8, 6.5, 3.5, 1)
-    ctx.fill()
-    ctx.stroke()
-    // Engine cab + boiler + chimney halo
-    roundRect(ctx, -1, -10.5, 11.5, 17.5, 2.6)
-    ctx.fill()
-    ctx.stroke()
-    roundRect(ctx, 9, -5.2, 12.8, 12.2, 2.5)
-    ctx.fill()
-    ctx.stroke()
-    roundRect(ctx, 13.5, -11.5, 4.8, 7.2, 1.5)
-    ctx.fill()
-    ctx.stroke()
-    // Cowcatcher halo
-    ctx.beginPath()
-    ctx.moveTo(21, 1.5)
-    ctx.lineTo(26.5, 8.2)
-    ctx.lineTo(20.5, 8.2)
-    ctx.closePath()
-    ctx.fill()
-    ctx.stroke()
-    // Wheels halo
-    for (const [wx, wy, wr] of [
-      [-22, 8.2, 3.3],
-      [-11, 8.2, 3.3],
-      [3.5, 8.0, 4.0],
-      [12.2, 8.2, 3.3],
-      [18.8, 8.2, 3.0],
-    ] as const) {
-      ctx.beginPath()
-      ctx.arc(wx, wy, wr + 2.2, 0, Math.PI * 2)
-      ctx.fill()
-    }
-    return
-  }
-
-  // ---- COUPLED PASSENGER COACH (🚃) ----
-  // Coupler bar linking coach & engine
-  roundRect(ctx, -6.5, 2.6, 7.0, 2.4, 0.8)
-  fill('#1c2d42')
-
-  // Coach undercarriage
-  roundRect(ctx, -27.2, 4.4, 21.6, 3.0, 1.0)
-  fill('#16263a')
-
-  // Coach body (category color)
-  roundRect(ctx, -27.0, -5.6, 21.2, 10.6, 2.4)
-  fill(paint)
-
-  // Cream/white roof cap
-  roundRect(ctx, -27.6, -7.2, 22.4, 2.6, 1.3)
-  fill('#f4f8fc')
-
-  // Coach mid stripe
-  roundRect(ctx, -26.8, 1.2, 20.8, 1.7, 0.6)
-  fill('rgba(255,255,255,0.88)')
-
-  // 3 coach passenger windows
-  for (const wx of [-24.6, -18.8, -13.0]) {
-    roundRect(ctx, wx, -3.5, 4.3, 4.1, 0.9)
-    fill('#0e233d')
-    // Tiny specular highlight
-    roundRect(ctx, wx + 0.5, -3.0, 1.5, 2.0, 0.4)
-    fill('rgba(195,230,255,0.55)')
-  }
-
-  // Coach wheels
-  drawWheel(ctx, -22, 8.1, 3.2)
-  drawWheel(ctx, -11, 8.1, 3.2)
-
-  // ---- LOCOMOTIVE ENGINE (🚂) ----
-  // Cowcatcher (gold/amber angled guard at front)
-  ctx.beginPath()
-  ctx.moveTo(20.6, 2.6)
-  ctx.lineTo(26.2, 8.2)
-  ctx.lineTo(20.0, 8.2)
-  ctx.closePath()
-  fill('#ffba26')
-  ctx.strokeStyle = '#c26b00'
-  ctx.lineWidth = 0.7
-  ctx.stroke()
-
-  // Dark locomotive chassis
-  roundRect(ctx, -0.6, 4.4, 22.2, 3.2, 1.0)
-  fill('#16263a')
-
-  // Red/crimson engine fire-box accent stripe on lower chassis
-  roundRect(ctx, 0.0, 4.7, 21.2, 1.4, 0.5)
-  fill('#e03b2f')
-
-  // Chimney / smokestack
-  roundRect(ctx, 13.7, -10.6, 4.4, 6.2, 1.0)
-  fill('#18293f')
-  roundRect(ctx, 12.9, -11.8, 6.0, 2.1, 0.9)
-  fill('#d83b2d')
-
-  // Boiler / front hood (category color)
-  roundRect(ctx, 8.8, -4.6, 12.6, 9.6, 2.2)
-  fill(paint)
-
-  // Glossy boiler highlight + brass band
-  roundRect(ctx, 9.2, -3.8, 11.4, 2.2, 0.9)
-  fill('rgba(255,255,255,0.28)')
-  roundRect(ctx, 12.6, -4.6, 1.4, 9.4, 0.4)
-  fill('#ffd15c')
-  roundRect(ctx, 17.6, -4.6, 1.3, 9.4, 0.4)
-  fill('#ffd15c')
-
-  // Glowing front round headlamp
-  ctx.beginPath()
-  ctx.arc(21.4, -0.2, 2.35, 0, Math.PI * 2)
-  fill('#23354c')
-  ctx.beginPath()
-  ctx.arc(21.7, -0.2, 1.55, 0, Math.PI * 2)
-  fill('#fff6a8')
-
-  // Engineer Cab (bold dark-navy + red roof like 🚂🚒)
-  roundRect(ctx, -0.6, -9.2, 10.6, 14.2, 2.0)
-  fill('#d83b2d')
-
-  // Cab roof overhang
-  roundRect(ctx, -1.8, -11.2, 12.8, 2.8, 1.4)
-  fill('#18293f')
-
-  // Cab window
-  roundRect(ctx, 2.1, -6.8, 5.8, 5.2, 1.2)
-  fill('#0e233d')
-  roundRect(ctx, 2.7, -6.2, 2.0, 2.6, 0.5)
-  fill('rgba(195,230,255,0.62)')
-
-  // Locomotive wheels (big driver + medium front/pilot wheels)
-  drawWheel(ctx, 3.6, 7.9, 3.9)
-  drawWheel(ctx, 12.2, 8.1, 3.2)
-  drawWheel(ctx, 18.8, 8.2, 2.9)
-
-  // Connecting side rod linking the engine wheels
-  roundRect(ctx, 3.4, 7.5, 15.6, 1.3, 0.6)
-  fill('#ffcf4a')
+  return quads
 }
 
 export function trainMarker(group: number, heading: number) {
-  // Normalize heading into 5-degree steps matching existing cache layout
   const step = ((Math.round(heading / 5) % 72) + 72) % 72
   const key = group * 72 + step
   const saved = cache.get(key)
@@ -216,35 +186,67 @@ export function trainMarker(group: number, heading: number) {
   const tile = document.createElement('canvas')
   tile.width = tile.height = size
   const ctx = tile.getContext('2d')!
+  const theta = (step * Math.PI) / 36
+  const sn = Math.sin(theta)
+  const cs = Math.cos(theta)
   const paint = groups[group].color
+  const isVande = group === 0
 
-  // Convert compass bearing (0=N, 90=E, 180=S, 270=W) into upright side view:
-  // Face right when heading east (0..180), flip horizontally when heading west.
-  const deg = step * 5
-  const facingLeft = deg > 180 && deg < 360
-  const tilt = facingLeft
-    ? ((deg - 270) / 90) * 0.22 // gentle ±12.6° pitch
-    : ((deg - 90) / 90) * 0.22
+  // Isometric camera rotation + tilt: train forward (+X) points along compass heading
+  const project = ([x, y, z]: V3): { sx: number; sy: number; depth: number } => {
+    const rx = x * sn + y * cs
+    const ry = -x * cs + y * sn
+    return {
+      sx: rx,
+      sy: ry * 0.78 - z * 0.92,
+      depth: ry * 0.92 + z * 0.78,
+    }
+  }
 
-  const body = document.createElement('canvas')
-  body.width = body.height = size
-  const b = body.getContext('2d')!
-  b.save()
-  b.translate(size / 2, size / 2 + 8)
-  b.scale(facingLeft ? -2.75 : 2.75, 2.75)
-  b.rotate(facingLeft ? -tilt : tilt)
+  // First draw soft realistic elliptical ground shadow directly underneath (no border/circle!)
+  ctx.save()
+  ctx.translate(size / 2, size / 2 + 12)
+  ctx.scale(2.65, 2.65)
+  ctx.rotate((step * 5 * Math.PI) / 180 - Math.PI / 2)
+  ctx.fillStyle = 'rgba(7, 20, 38, 0.30)'
+  ctx.beginPath()
+  ctx.ellipse(-1, 0, 24.5, 6.6, 0, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = 'rgba(7, 20, 38, 0.18)'
+  ctx.beginPath()
+  ctx.ellipse(-1, 0, 26.5, 8.2, 0, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.restore()
 
-  drawTrainShape(b, paint, true)
-  drawTrainShape(b, paint, false)
+  // Build & depth-sort all 3D faces back-to-front (painter's algorithm)
+  const quads = buildTrainQuads(paint, isVande)
+  const projected = quads
+    .map((q) => {
+      const pts = q.pts.map(project)
+      const avgDepth = pts.reduce((acc, p) => acc + p.depth, 0) / pts.length
+      return { pts, color: q.color, avgDepth }
+    })
+    .sort((a, b) => a.avgDepth - b.avgDepth)
 
-  b.restore()
+  ctx.save()
+  ctx.translate(size / 2, size / 2 + 12)
+  ctx.scale(2.65, 2.65)
+  ctx.lineJoin = 'round'
 
-  // Fixed soft drop shadow underneath
-  ctx.shadowColor = 'rgba(10, 28, 52, 0.45)'
-  ctx.shadowBlur = 8
-  ctx.shadowOffsetX = 0
-  ctx.shadowOffsetY = 4
-  ctx.drawImage(body, 0, 0)
+  for (const face of projected) {
+    ctx.beginPath()
+    ctx.moveTo(face.pts[0].sx, face.pts[0].sy)
+    for (let i = 1; i < face.pts.length; i++) ctx.lineTo(face.pts[i].sx, face.pts[i].sy)
+    ctx.closePath()
+    ctx.fillStyle = face.color
+    ctx.fill()
+    // Hairline same-color stroke prevents subpixel gaps between 3D faces (no border!)
+    ctx.strokeStyle = face.color
+    ctx.lineWidth = 0.28
+    ctx.stroke()
+  }
+
+  ctx.restore()
 
   if (cache.size > 224) cache.delete(cache.keys().next().value!)
   cache.set(key, tile)

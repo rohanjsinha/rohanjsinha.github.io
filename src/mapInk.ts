@@ -587,9 +587,7 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
   if (sel && focus && onScreen(focus.x, focus.y, 65)) {
     const { x, y } = focus
     if (!three) {
-      disk(c, x, y, 32, '#1b74ff28')
-      disk(c, x, y, 26, base, accent, 3)
-      c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 36, y - 36, 72, 72)
+      c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 40, y - 40, 80, 80)
       const text =
         sel.train.num + (sel.halt || !sel.speedKnown ? '' : '  ·  ' + speedText(sel) + ' km/h')
       c.font = font(710, 11)
