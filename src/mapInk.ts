@@ -512,7 +512,8 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       c.fillText(String(count), x, y + 0.35)
     } else {
       const texture = trainMarker(r.train.group, r.bearing - north)
-      c.drawImage(texture, x - size / 2, y - size / 2, size, size)
+      const s = size * 1.28
+      c.drawImage(texture, x - s / 2, y - s / 2, s, s)
     }
     if (count === 1 && opts.showNames && z >= 6.2) {
       c.font = font(720, 11)
@@ -535,20 +536,20 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       if (!onScreen(x, y)) continue
       const hover = opts.hover === r.id
       const size = hover
-        ? 71
+        ? 88
         : z < 3
-          ? 32
+          ? 42
           : mobile
             ? z < 4
-              ? 39
+              ? 52
               : z < 7
-                ? 47
-                : 60
+                ? 64
+                : 78
             : z < 5
-              ? 50
+              ? 64
               : z < 9
-                ? 57
-                : 69
+                ? 76
+                : 92
       const padding = z < 3 ? 21 : mobile ? (z < 4 ? 25 : 32) : z < 5 ? 34 : z < 9 ? 40 : 46
       if (!room(x, y, padding, padding - 4)) continue
       symbol(r, x, y, size)
@@ -587,7 +588,7 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
   if (sel && focus && onScreen(focus.x, focus.y, 65)) {
     const { x, y } = focus
     if (!three) {
-      c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 40, y - 40, 80, 80)
+      c.drawImage(trainMarker(sel.train.group, sel.bearing - north), x - 52, y - 52, 104, 104)
       const text =
         sel.train.num + (sel.halt || !sel.speedKnown ? '' : '  ·  ' + speedText(sel) + ' km/h')
       c.font = font(710, 11)
