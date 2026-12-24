@@ -1,13 +1,13 @@
 {
-  "name": "trainradar",
-  "description": "Explore Indian Railways on an interactive map and ride the routes in 3D.",
-  "homepage": "https://trainradar.co.in",
+  "name": "trainnow",
+  "description": "TrainNow — Explore Indian Railways on an interactive map and ride the routes in 3D.",
+  "homepage": "https://rohanjsinha.github.io",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CodeSarthak/trainradar.git"
+    "url": "git+https://github.com/rohanjsinha/rohanjsinha.github.io.git"
   },
-  "bugs": "https://github.com/CodeSarthak/trainradar/issues",
-  "author": "Sarthak Aggarwal (https://x.com/_sarthak4)",
+  "bugs": "https://github.com/rohanjsinha/rohanjsinha.github.io/issues",
+  "author": "Rohan (https://x.com/rohanjsinha)",
   "license": "MIT",
   "private": true,
   "version": "0.1.0",

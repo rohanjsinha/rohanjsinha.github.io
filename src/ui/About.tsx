@@ -142,8 +142,8 @@ export function About() {
         browser. Your annual ticket shows totals. You can choose to include the station codes for
         your longest ride. A shared puzzle ticket includes the date, result and number of hints.
         Nearby matching runs on your device. Map providers receive tile requests for the area you
-        view. On trainradar.co.in, Cloudflare Web Analytics measures visits and page performance.
-        Checks send the selected train, date or station codes to the report provider.
+        view. Live checks send the selected train, date or station codes directly to Loko from
+        your browser.
       </p>
       {!a.small && (
         <button className="wide-link" onClick={() => a.show('shortcuts')}>
