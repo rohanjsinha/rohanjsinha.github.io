@@ -502,10 +502,10 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
     // Smooth continuous scale linked to map zoom (z ≈ 2 → min, z ≈ 15.5+ → max cap)
     const t = Math.max(0, Math.min(1, (zoom - 2.2) / 13.3))
     const eased = Math.pow(t, 1.15)
-    const minPx = selectedTrain ? (mobile ? 44 : 50) : mobile ? 26 : 32
-    const maxPx = selectedTrain ? (mobile ? 190 : 230) : mobile ? 160 : 196
+    const minPx = selectedTrain ? (mobile ? 52 : 58) : mobile ? 30 : 38
+    const maxPx = selectedTrain ? (mobile ? 216 : 262) : mobile ? 182 : 224
     const basePx = minPx + (maxPx - minPx) * eased
-    return hoverTrain ? Math.min(maxPx + 18, basePx * 1.12) : basePx
+    return hoverTrain ? Math.min(maxPx + 20, basePx * 1.12) : basePx
   }
   function symbol(r: Run, x: number, y: number, size: number, count = 1) {
     const hover = opts.hover === r.id

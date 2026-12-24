@@ -1,14 +1,18 @@
 // Render photorealistic transparent 3D isometric Indian Railways train sprites
-// matched by train category — zero background circle, zero border, upright at
-// every heading with a gentle track-aligned tilt and smooth horizontal flip.
+// matched by train category — zero background circle, zero border, aligned
+// directly along the moving direction (track tangent) at 2° precision while
+// flipping horizontally on westbound headings so the train always stays upright.
 
 type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam'
 
-const spriteSpecs: Record<SpriteKey, { url: string; zoom: number; baseDeg: number }> = {
-  vande: { url: '/sprites/vande.png?v=2', zoom: 1.06, baseDeg: 118 },
-  wap7: { url: '/sprites/wap7.png?v=2', zoom: 1.12, baseDeg: 114 },
-  express: { url: '/sprites/express.png?v=2', zoom: 1.14, baseDeg: 112 },
-  steam: { url: '/sprites/steam.png?v=2', zoom: 1.04, baseDeg: 116 },
+// baseDeg = measured compass bearing of each sprite's unflipped nose/rail axis
+// scale = safe fit inside the 256×256 tile so no nose or shadow clips at 45°
+// dy = vertical pixel offset so the locomotive body center rides directly on the rail
+const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: number; dy: number }> = {
+  vande: { url: '/sprites/vande.png?v=2', scale: 0.86, baseDeg: 111.9, dy: -0.8 },
+  wap7: { url: '/sprites/wap7.png?v=2', scale: 0.88, baseDeg: 108.8, dy: 0.9 },
+  express: { url: '/sprites/express.png?v=2', scale: 0.88, baseDeg: 107.8, dy: -1.9 },
+  steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
 }
 
 const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
@@ -40,8 +44,8 @@ function ensureLoaded() {
 
 export function trainMarker(group: number, heading: number) {
   ensureLoaded()
-  const step = ((Math.round(heading / 5) % 72) + 72) % 72
-  const cacheKey = group * 72 + step
+  const step = ((Math.round(heading / 2) % 180) + 180) % 180
+  const cacheKey = group * 180 + step
   const saved = cache.get(cacheKey)
   if (saved) return saved
 
@@ -55,26 +59,26 @@ export function trainMarker(group: number, heading: number) {
   const img = images[spriteKey]
 
   if (img && img.complete && img.naturalWidth > 0) {
-    const deg = step * 5
-    // Keep sprite ALWAYS upright (roof up, wheels down): face right for 0..180°, flip for 180..360°
+    const deg = step * 2
+    // Face right for eastbound headings (0°..180°), flip horizontally for westbound (180°..360°)
+    // so the locomotive stays upright while its nose follows the exact track tangent.
     const facingLeft = deg > 180 && deg < 360
-    const rawDelta = facingLeft ? 360 - deg - spec.baseDeg : deg - spec.baseDeg
-    const clampedDeg = Math.max(-26, Math.min(26, rawDelta * 0.36))
-    const rad = (clampedDeg * Math.PI) / 180
-    const drawSize = size * 0.92 * spec.zoom
+    const rotDeg = facingLeft ? 360 - deg - spec.baseDeg : deg - spec.baseDeg
+    const rad = (rotDeg * Math.PI) / 180
+    const drawSize = size * spec.scale
 
     ctx.save()
     ctx.translate(size / 2, size / 2)
     ctx.shadowColor = 'rgba(8, 22, 42, 0.38)'
-    ctx.shadowBlur = 9
+    ctx.shadowBlur = 8
     ctx.shadowOffsetX = 0
-    ctx.shadowOffsetY = 5
+    ctx.shadowOffsetY = 4
     if (facingLeft) ctx.scale(-1, 1)
     ctx.rotate(rad)
-    ctx.drawImage(img, -drawSize / 2, -drawSize / 2, drawSize, drawSize)
+    ctx.drawImage(img, -drawSize / 2, -drawSize / 2 + spec.dy * spec.scale, drawSize, drawSize)
     ctx.restore()
 
-    if (cache.size > 256) cache.delete(cache.keys().next().value!)
+    if (cache.size > 400) cache.delete(cache.keys().next().value!)
     cache.set(cacheKey, tile)
   }
 
