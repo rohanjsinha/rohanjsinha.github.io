@@ -17,6 +17,7 @@ type SpriteKey =
   | 'memu'
   | 'local'
   | 'steam'
+  | 'parcel'
 
 // baseDeg = measured compass bearing of each sprite's unflipped nose/rail axis
 // scale = safe fit inside the 256×256 tile so no nose or shadow clips at 45°
@@ -35,6 +36,7 @@ const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: numb
   memu: { url: '/sprites/memu.png?v=3', scale: 0.84, baseDeg: 111.5, dy: 2.4 },
   local: { url: '/sprites/local.png?v=3', scale: 0.84, baseDeg: 111.6, dy: 1.7 },
   steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
+  parcel: { url: '/sprites/parcel.png?v=1', scale: 0.88, baseDeg: 109.0, dy: 12.0 },
 }
 
 const spriteOrder: SpriteKey[] = [
@@ -51,6 +53,7 @@ const spriteOrder: SpriteKey[] = [
   'memu',
   'local',
   'steam',
+  'parcel',
 ]
 
 const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
@@ -65,6 +68,7 @@ function resolveSprite(
   const c = (cat || '').toUpperCase()
   const m = (motionClass || '').toUpperCase()
   const n = (trainName || '').toUpperCase()
+  if (c === 'PEXP' || group === 7 || n.includes('PARCEL')) return 'parcel'
   if (n.includes('HUMSAFAR') || n.includes('HAMSAFAR')) return 'humsafar'
   if (c === 'VNDB' || c === 'VNDS' || c === 'VNDM') return 'vande'
   if (c === 'TEJ' || n.includes('TEJAS')) return 'tejas'
@@ -77,7 +81,7 @@ function resolveSprite(
   if (m === 'EMU' || c === 'SUB' || c === 'EMU') return 'local'
   if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || c === 'PAS') return 'memu'
   if (c === 'TOD' || c === 'TRST') return 'steam'
-  if (c === 'MEX' || c === 'PEXP') return 'express'
+  if (c === 'MEX') return 'express'
   // Fallback to category group
   if (group === 0) return 'vande'
   if (group === 1) return 'wap7'

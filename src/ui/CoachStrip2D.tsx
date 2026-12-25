@@ -20,6 +20,7 @@ export type TrainLivery = {
     | 'memu'
     | 'local'
     | 'steam'
+    | 'parcel'
   engineStyle: EngineStyle
   locoTop: string
   locoBot: string
@@ -33,8 +34,8 @@ export type TrainLivery = {
   coachWin: string
 }
 
-// 7 real transparent 2D PNG sets live in /public/sprites2d/ (engine + coach),
-// matched 1-to-1 to the 3D sprites in /public/sprites/. Other types fall back to color-matched 2D SVGs.
+// 14 real transparent 2D PNG sets live in /public/sprites2d/ (engine + coach),
+// matched 1-to-1 to the 3D sprites in /public/sprites/.
 export function resolveTrainLivery(
   cat?: string,
   motionClass?: string,
@@ -44,6 +45,24 @@ export function resolveTrainLivery(
   const m = (motionClass || '').toUpperCase()
   const n = (trainName || '').toUpperCase()
 
+  if (c === 'PEXP' || n.includes('PARCEL')) {
+    return {
+      id: 'parcel',
+      label: 'Parcel Cargo (WAG-12)',
+      pngKey: 'parcel',
+      engineStyle: 'wap7',
+      locoTop: '#2563eb',
+      locoBot: '#1d4ed8',
+      locoBand: '#f8fafc',
+      locoAccent: '#facc15',
+      locoLabel: 'WAG-12',
+      coachBody: '#1d4ed8',
+      coachRoof: '#cbd5e1',
+      coachStripe: '#f59e0b',
+      coachSkirt: '#1e3a8a',
+      coachWin: '#0f172a',
+    }
+  }
   if (n.includes('HUMSAFAR') || n.includes('HAMSAFAR')) {
     return {
       id: 'humsafar',
