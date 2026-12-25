@@ -1,9 +1,21 @@
 // Render photorealistic transparent 3D isometric Indian Railways train sprites
-// matched by train category — zero background circle, zero border, aligned
-// directly along the moving direction (track tangent) at 2° precision while
-// flipping horizontally on westbound headings so the train always stays upright.
+// matched across all 12 passenger train types — zero background circle, zero
+// border, aligned directly along the moving direction (track tangent) at 2°
+// precision while flipping horizontally on westbound headings to stay upright.
 
-type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam' | 'local'
+type SpriteKey =
+  | 'vande'
+  | 'wap7'
+  | 'shatabdi'
+  | 'amrit'
+  | 'tejas'
+  | 'duronto'
+  | 'garibrath'
+  | 'superfast'
+  | 'express'
+  | 'memu'
+  | 'local'
+  | 'steam'
 
 // baseDeg = measured compass bearing of each sprite's unflipped nose/rail axis
 // scale = safe fit inside the 256×256 tile so no nose or shadow clips at 45°
@@ -11,27 +23,66 @@ type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam' | 'local'
 const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: number; dy: number }> = {
   vande: { url: '/sprites/vande.png?v=2', scale: 0.86, baseDeg: 111.9, dy: -0.8 },
   wap7: { url: '/sprites/wap7.png?v=2', scale: 0.88, baseDeg: 108.8, dy: 0.9 },
+  shatabdi: { url: '/sprites/shatabdi.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.2 },
+  amrit: { url: '/sprites/amrit.png?v=1', scale: 0.88, baseDeg: 108.7, dy: 0.8 },
+  tejas: { url: '/sprites/tejas.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 0.6 },
+  duronto: { url: '/sprites/duronto.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 0.8 },
+  garibrath: { url: '/sprites/garibrath.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.4 },
+  superfast: { url: '/sprites/superfast.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.2 },
   express: { url: '/sprites/express.png?v=2', scale: 0.88, baseDeg: 107.8, dy: -1.9 },
-  steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
+  memu: { url: '/sprites/memu.png?v=1', scale: 0.84, baseDeg: 111.9, dy: 15.0 },
   local: { url: '/sprites/local.png?v=1', scale: 0.84, baseDeg: 111.8, dy: 13.6 },
+  steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
 }
 
-const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
-const cache = new Map<number, HTMLCanvasElement>()
+const spriteOrder: SpriteKey[] = [
+  'vande',
+  'wap7',
+  'shatabdi',
+  'amrit',
+  'tejas',
+  'duronto',
+  'garibrath',
+  'superfast',
+  'express',
+  'memu',
+  'local',
+  'steam',
+]
 
-function groupToSprite(group: number): SpriteKey {
-  if (group === 0) return 'vande' // Vande Bharat
-  if (group === 1 || group === 2) return 'wap7' // Rajdhani & Shatabdi
-  if (group === 5) return 'local' // Suburban / Local EMU
-  if (group === 6) return 'steam' // Special heritage
-  return 'express' // Express, Passenger, Parcel
+const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
+const cache = new Map<string, HTMLCanvasElement>()
+
+function resolveSprite(group: number, cat?: string, motionClass?: string): SpriteKey {
+  const c = (cat || '').toUpperCase()
+  const m = (motionClass || '').toUpperCase()
+  if (c === 'VNDB' || c === 'VNDS' || c === 'VNDM') return 'vande'
+  if (c === 'RAJ') return 'wap7'
+  if (c === 'SHT' || c === 'JSH') return 'shatabdi'
+  if (c === 'AMTB') return 'amrit'
+  if (c === 'TEJ') return 'tejas'
+  if (c === 'DRNT') return 'duronto'
+  if (c === 'GBR') return 'garibrath'
+  if (c === 'SUF') return 'superfast'
+  if (m === 'EMU' || c === 'SUB' || c === 'EMU') return 'local'
+  if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || c === 'PAS') return 'memu'
+  if (c === 'TOD' || c === 'TRST') return 'steam'
+  if (c === 'MEX' || c === 'PEXP') return 'express'
+  // Fallback to category group
+  if (group === 0) return 'vande'
+  if (group === 1) return 'wap7'
+  if (group === 2) return 'shatabdi'
+  if (group === 4) return 'memu'
+  if (group === 5) return 'local'
+  if (group === 6) return 'steam'
+  return 'express'
 }
 
 let startedLoading = false
 function ensureLoaded() {
   if (startedLoading || typeof Image === 'undefined') return
   startedLoading = true
-  for (const key of Object.keys(spriteSpecs) as SpriteKey[]) {
+  for (const key of spriteOrder) {
     const img = new Image()
     img.decoding = 'async'
     img.src = spriteSpecs[key].url
@@ -44,10 +95,11 @@ function ensureLoaded() {
   }
 }
 
-export function trainMarker(group: number, heading: number) {
+export function trainMarker(group: number, heading: number, cat?: string, motionClass?: string) {
   ensureLoaded()
+  const spriteKey = resolveSprite(group, cat, motionClass)
   const step = ((Math.round(heading / 2) % 180) + 180) % 180
-  const cacheKey = group * 180 + step
+  const cacheKey = `${spriteKey}:${step}`
   const saved = cache.get(cacheKey)
   if (saved) return saved
 
@@ -56,7 +108,6 @@ export function trainMarker(group: number, heading: number) {
   tile.width = tile.height = size
   const ctx = tile.getContext('2d')!
 
-  const spriteKey = groupToSprite(group)
   const spec = spriteSpecs[spriteKey]
   const img = images[spriteKey]
 
@@ -80,7 +131,7 @@ export function trainMarker(group: number, heading: number) {
     ctx.drawImage(img, -drawSize / 2, -drawSize / 2 + spec.dy * spec.scale, drawSize, drawSize)
     ctx.restore()
 
-    if (cache.size > 400) cache.delete(cache.keys().next().value!)
+    if (cache.size > 560) cache.delete(cache.keys().next().value!)
     cache.set(cacheKey, tile)
   }
 
