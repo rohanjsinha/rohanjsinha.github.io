@@ -471,146 +471,319 @@
   }
 }
 
-/* 6. Desktop Bento Editorial Homepage Hero (Option F inspired inside Right Drawer) */
-.radar:not(.mobile) .desk-hero {
+/* 6. Minimal Swiss Editorial Panel (Greeting + Search + Hero 2D Train Card + Hairline Rows) */
+.radar:not(.mobile) .ed-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 4px 0 12px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 65%, transparent);
+  gap: 12px;
+  padding: 6px 2px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 60%, transparent);
 }
 
-.radar:not(.mobile) .desk-hero-copy h1 {
-  font-size: 20px;
-  font-weight: 850;
-  letter-spacing: -0.028em;
-  line-height: 1.18;
+.radar:not(.mobile) .ed-head h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
   color: var(--ink);
   margin: 0;
 }
 
-.radar:not(.mobile) .desk-hero-copy p {
+.radar:not(.mobile) .ed-head p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12.5px;
   color: var(--muted);
-  margin: 3px 0 0;
-  line-height: 1.38;
+  margin: 5px 0 0;
+  font-weight: 500;
 }
 
-.radar:not(.mobile) .desk-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.radar:not(.mobile) .ed-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.radar:not(.mobile) .ed-dot.is-live {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+.radar:not(.mobile) .ed-search-row {
+  display: flex;
+  align-items: center;
   gap: 7px;
 }
 
-.radar:not(.mobile) .desk-hero-stats > div {
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--pill) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-}
-
-.radar:not(.mobile) .desk-hero-stats b {
-  display: block;
-  font-size: 15px;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  line-height: 1.15;
-}
-
-.radar:not(.mobile) .desk-hero-stats span {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.radar:not(.mobile) .desk-route-cta {
+.radar:not(.mobile) .ed-search-pill {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 13px;
-  border-radius: 13px;
-  border: 0;
-  background: var(--blue);
-  color: #fff;
+  gap: 9px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
+  background: var(--surface);
+  color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(11, 99, 229, 0.25);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  box-shadow: 0 4px 14px rgba(8, 22, 42, 0.06);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
 }
 
-.radar:not(.mobile) .desk-route-cta span {
-  flex: 1;
+.radar:not(.mobile) .ed-search-pill:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--stroke));
+  box-shadow: 0 6px 18px rgba(11, 99, 229, 0.12);
+  color: var(--ink);
+}
+
+.radar:not(.mobile) .ed-filter-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(8, 22, 42, 0.06);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.radar:not(.mobile) .ed-filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.radar:not(.mobile) .ed-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.radar:not(.mobile) .ed-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.radar:not(.mobile) .ed-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.radar:not(.mobile) .ed-pill:hover:not(.is-active) {
+  border-color: var(--ink);
+}
+
+.radar:not(.mobile) .ed-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+/* Visual Hero Train Card displaying REAL 2D side-view engine + coach PNGs */
+.radar:not(.mobile) .ed-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 15px 13px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--blue) 16%, var(--stroke));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--surface) 92%, #dbeafe) 0%,
+    color-mix(in srgb, var(--pill) 88%, #bfdbfe) 100%
+  );
   text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.radar:not(.mobile) .desk-route-cta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 10px 24px rgba(11, 99, 229, 0.32);
+.radar:not(.mobile) .ed-hero-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--stroke));
+  box-shadow: 0 12px 28px rgba(8, 22, 42, 0.12);
 }
 
-.radar:not(.mobile) .desk-bento {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.radar:not(.mobile) .desk-bento-card {
+.radar:not(.mobile) .ed-hero-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding: 11px 12px;
-  border-radius: 14px;
-  border: 1px solid var(--stroke);
-  background: var(--pill);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  gap: 6px;
 }
 
-.radar:not(.mobile) .desk-bento-card b {
-  font-size: 12.5px;
-  font-weight: 750;
+.radar:not(.mobile) .ed-hero-top strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.radar:not(.mobile) .ed-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.radar:not(.mobile) .ed-train-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 2px;
+  height: 62px;
+  margin: 4px -15px 0;
+  padding-right: 14px;
+  overflow: hidden;
+}
+
+.radar:not(.mobile) .ed-train-art img {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(8, 22, 42, 0.16));
+}
+
+.radar:not(.mobile) .ed-art-coach {
+  margin-left: -26px;
+}
+
+.radar:not(.mobile) .ed-route-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 2px;
 }
 
-.radar:not(.mobile) .desk-bento-card small {
-  font-size: 11px;
+.radar:not(.mobile) .ed-route-bar b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.radar:not(.mobile) .ed-track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.radar:not(.mobile) .ed-track span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.radar:not(.mobile) .ed-track i {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  transform: translate(-50%, -50%);
+}
+
+.radar:not(.mobile) .ed-hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
   color: var(--muted);
   font-weight: 550;
 }
 
-.radar:not(.mobile) .desk-bento-card.is-blue {
-  background: rgba(11, 99, 229, 0.08);
-  border-color: rgba(11, 99, 229, 0.22);
+.radar:not(.mobile) .ed-hero-foot .is-ok,
+.radar:not(.mobile) .ed-line-row .is-ok {
+  color: #16a34a;
+  font-weight: 700;
 }
-.radar:not(.mobile) .desk-bento-card.is-blue svg { color: #0b63e5; }
 
-.radar:not(.mobile) .desk-bento-card.is-amber {
-  background: rgba(217, 119, 6, 0.09);
-  border-color: rgba(217, 119, 6, 0.24);
+.radar:not(.mobile) .ed-hero-foot .is-late,
+.radar:not(.mobile) .ed-line-row .is-late {
+  color: #d97706;
+  font-weight: 700;
 }
-.radar:not(.mobile) .desk-bento-card.is-amber svg { color: #d97706; }
 
-.radar:not(.mobile) .desk-bento-card.is-teal {
-  background: rgba(13, 148, 136, 0.09);
-  border-color: rgba(13, 148, 136, 0.24);
+/* Borderless hairline train rows */
+.radar:not(.mobile) .ed-hairlines {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
 }
-.radar:not(.mobile) .desk-bento-card.is-teal svg { color: #0d9488; }
 
-.radar:not(.mobile) .desk-bento-card.is-rose {
-  background: rgba(225, 29, 72, 0.08);
-  border-color: rgba(225, 29, 72, 0.22);
+.radar:not(.mobile) .ed-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 75%, transparent);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: padding-left 0.14s ease, color 0.14s ease;
 }
-.radar:not(.mobile) .desk-bento-card.is-rose svg { color: #e11d48; }
 
-.radar:not(.mobile) .desk-bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(8, 22, 42, 0.1);
+.radar:not(.mobile) .ed-line-row:last-child {
+  border-bottom: 0;
 }
+
+.radar:not(.mobile) .ed-line-row strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar:not(.mobile) .ed-line-row span {
+  font-size: 11.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.radar:not(.mobile) .ed-line-row:hover {
+  padding-left: 8px;
+}
+
+.radar:not(.mobile) .ed-line-row:hover strong {
+  color: var(--blue);
+}
+

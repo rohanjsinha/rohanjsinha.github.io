@@ -8,7 +8,9 @@ import {
   Landmark,
   LocateFixed,
   Route,
+  Search,
   Shuffle,
+  SlidersHorizontal,
   Sparkles,
   TrendingUp,
   Tickets,
@@ -16,6 +18,9 @@ import {
 import { PhotoArchive } from './Photos'
 import { groups, numbered, numberFormat } from '../core/catalog'
 import { highlights } from '../core/explore'
+import { speedText } from '../core/motion'
+import { clock } from '../core/time'
+import { resolveTrainLivery } from './CoachStrip2D'
 import { useApp } from './controller'
 import { Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
@@ -64,75 +69,146 @@ function Explore() {
     if (ride) a.select(ride.train, ride.day)
     else a.clearFilters()
   }
+  const hero = !a.small && !a.filtered ? list[0] : undefined
+  const heroLivery = hero
+    ? resolveTrainLivery(hero.train.cat, hero.train.motionClass, hero.train.name)
+    : undefined
+  const heroProgress = hero
+    ? Math.max(6, Math.min(94, Math.round((hero.index / Math.max(1, hero.train.stops.length - 1)) * 100)))
+    : 0
+  const istHour = new Date(a.now + 330 * 60 * 1000).getUTCHours()
+  const greeting = istHour < 12 ? 'Good morning' : istHour < 17 ? 'Good afternoon' : 'Good evening'
   return (
     <>
       {!a.small && !a.filtered && (
-        <section className="desk-hero" aria-label="TrainNow overview">
-          <div className="desk-hero-copy">
-            <h1>Where are you travelling?</h1>
-            <p>Live trains, coach positions &amp; seat maps across India.</p>
+        <section className="ed-panel" aria-label="TrainNow overview">
+          <div className="ed-head">
+            <h1>{greeting}</h1>
+            <p>
+              <i className={a.clock.live ? 'ed-dot is-live' : 'ed-dot'} />
+              India · {numberFormat(a.runs.length)} trains in motion · {clock(a.now)} IST
+            </p>
           </div>
-          <div className="desk-hero-stats">
-            <div>
-              <b>{numberFormat(a.runs.length)}</b>
-              <span>Live now</span>
-            </div>
-            <div>
-              <b>8,400+</b>
-              <span>Stations</span>
-            </div>
-            <div>
-              <b>14</b>
-              <span>Liveries</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="desk-route-cta"
-            onClick={() => a.navigate({ kind: 'between' })}
-          >
-            <Route size={15} />
-            <span>Find trains between two stations</span>
-            <ChevronRight size={15} />
-          </button>
-          <div className="desk-bento">
+
+          <div className="ed-search-row">
             <button
               type="button"
-              className="desk-bento-card is-blue"
+              className="ed-search-pill"
+              onClick={() => a.find()}
+              aria-label="Search train number, station, or route"
+            >
+              <Search size={15} />
+              <span>Search train #, station, or route…</span>
+            </button>
+            <button
+              type="button"
+              className="ed-filter-btn"
+              onClick={() => a.show('filters')}
+              title="Filters"
+              aria-label="Filters"
+            >
+              <SlidersHorizontal size={15} />
+            </button>
+          </div>
+
+          <div className="ed-pills" role="tablist" aria-label="Quick sections">
+            <button
+              type="button"
+              className="ed-pill is-active"
+              onClick={() => a.choose({ kind: 'explore' })}
+            >
+              Explore
+            </button>
+            <button
+              type="button"
+              className="ed-pill"
               onClick={() => a.choose({ kind: 'near' })}
             >
-              <LocateFixed size={16} />
-              <b>Nearby Tracks</b>
-              <small>20 – 50 km GPS</small>
+              Nearby 20km
             </button>
-            <button
-              type="button"
-              className="desk-bento-card is-amber"
-              onClick={() => a.showDelays()}
-            >
-              <Activity size={16} />
-              <b>Station Delays</b>
-              <small>7-day live map</small>
+            <button type="button" className="ed-pill" onClick={() => a.showDelays()}>
+              Delays
             </button>
-            <button
-              type="button"
-              className="desk-bento-card is-teal"
-              onClick={() => a.navigate({ kind: 'rank', sort: 'speed' }, { snap: 'full' })}
-            >
-              <TrendingUp size={16} />
-              <b>Fastest Now</b>
-              <small>Top live speeds</small>
-            </button>
-            <button
-              type="button"
-              className="desk-bento-card is-rose"
-              onClick={a.openPassport}
-            >
-              <Tickets size={16} />
-              <b>Rail Passport</b>
-              <small>Log my journeys</small>
+            <button type="button" className="ed-pill" onClick={a.openPassport}>
+              Passport
             </button>
           </div>
+
+          {hero && (
+            <button
+              type="button"
+              className="ed-hero-card"
+              onClick={() => a.select(hero.train, hero.day)}
+            >
+              <div className="ed-hero-top">
+                <strong>
+                  {hero.train.num} {hero.train.name}
+                </strong>
+                <span className="ed-status-pill">
+                  <i className="ed-dot is-live" />
+                  {speedText(hero)} ·{' '}
+                  {hero.fix?.delay && hero.fix.delay > 0 ? `+${hero.fix.delay}m` : 'On time'}
+                </span>
+              </div>
+
+              <div className="ed-train-art" aria-hidden="true">
+                {heroLivery?.pngKey && (
+                  <>
+                    <img
+                      src={`/sprites2d/${heroLivery.pngKey}_coach.png`}
+                      alt=""
+                      className="ed-art-coach"
+                    />
+                    <img
+                      src={`/sprites2d/${heroLivery.pngKey}_engine.png`}
+                      alt=""
+                      className="ed-art-engine"
+                    />
+                  </>
+                )}
+              </div>
+
+              <div className="ed-route-bar">
+                <b>{hero.train.from}</b>
+                <div className="ed-track">
+                  <span style={{ width: heroProgress + '%' }} />
+                  <i style={{ left: heroProgress + '%' }} />
+                </div>
+                <b>{hero.train.to}</b>
+              </div>
+              <div className="ed-hero-foot">
+                <span className={hero.fix?.delay && hero.fix.delay > 0 ? 'is-late' : 'is-ok'}>
+                  {hero.fix?.delay && hero.fix.delay > 0 ? `${hero.fix.delay}m delay` : 'On time'}
+                </span>
+                <span>
+                  · {speedText(hero)} · {hero.train.from} → {hero.train.to}
+                </span>
+              </div>
+            </button>
+          )}
+
+          {list.length > 1 && (
+            <div className="ed-hairlines">
+              {list.slice(1, 5).map((r) => {
+                const late = !!r.fix?.delay && r.fix.delay > 0
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="ed-line-row"
+                    onClick={() => a.select(r.train, r.day)}
+                  >
+                    <strong>
+                      {r.train.num} {r.train.name}
+                    </strong>
+                    <span className={late ? 'is-late' : 'is-ok'}>
+                      {late ? `+${r.fix?.delay}m delay` : `● ${speedText(r)}`}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
         </section>
       )}
       {!a.filtered && <Posters />}
