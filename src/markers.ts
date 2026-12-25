@@ -67,10 +67,10 @@ function resolveSprite(
   const n = (trainName || '').toUpperCase()
   if (n.includes('HUMSAFAR') || n.includes('HAMSAFAR')) return 'humsafar'
   if (c === 'VNDB' || c === 'VNDS' || c === 'VNDM') return 'vande'
+  if (c === 'TEJ' || n.includes('TEJAS')) return 'tejas'
   if (c === 'RAJ') return 'wap7'
   if (c === 'SHT' || c === 'JSH') return 'shatabdi'
   if (c === 'AMTB' || n.includes('AMRIT BHARAT')) return 'amrit'
-  if (c === 'TEJ' || n.includes('TEJAS')) return 'tejas'
   if (c === 'DRNT' || n.includes('DURONTO')) return 'duronto'
   if (c === 'GBR' || n.includes('GARIB RATH')) return 'garibrath'
   if (c === 'SUF') return 'superfast'
