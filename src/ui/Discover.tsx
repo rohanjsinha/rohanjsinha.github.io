@@ -98,7 +98,7 @@ function Explore() {
               aria-label="Search train number, station, or route"
             >
               <Search size={15} />
-              <span>Search train #, station, or route…</span>
+              <span>Search train, station…</span>
             </button>
             <button
               type="button"
@@ -124,7 +124,7 @@ function Explore() {
               className="ed-pill"
               onClick={() => a.choose({ kind: 'near' })}
             >
-              Nearby 20km
+              Nearby
             </button>
             <button type="button" className="ed-pill" onClick={() => a.showDelays()}>
               Delays
@@ -169,19 +169,19 @@ function Explore() {
               </div>
 
               <div className="ed-route-bar">
-                <b>{hero.train.from}</b>
+                <b>{hero.train.stops[0]?.[0] || hero.train.from}</b>
                 <div className="ed-track">
                   <span style={{ width: heroProgress + '%' }} />
                   <i style={{ left: heroProgress + '%' }} />
                 </div>
-                <b>{hero.train.to}</b>
+                <b>{hero.train.stops[hero.train.stops.length - 1]?.[0] || hero.train.to}</b>
               </div>
               <div className="ed-hero-foot">
                 <span className={hero.fix?.delay && hero.fix.delay > 0 ? 'is-late' : 'is-ok'}>
                   {hero.fix?.delay && hero.fix.delay > 0 ? `${hero.fix.delay}m delay` : 'On time'}
                 </span>
-                <span>
-                  · {speedText(hero)} · {hero.train.from} → {hero.train.to}
+                <span className="ed-foot-route">
+                  · {hero.train.from} → {hero.train.to}
                 </span>
               </div>
             </button>

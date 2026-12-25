@@ -9,6 +9,7 @@
 .radar:not(.mobile):not(.ride) .map-top,
 .radar:not(.mobile) .panel.desktop .titlebar,
 .radar:not(.mobile) .panel.desktop .home-search,
+.radar:not(.mobile) .panel.desktop .search-area,
 .radar:not(.mobile) .panel.desktop .tabs.main-tabs {
   display: none !important;
 }
@@ -904,4 +905,75 @@
 /* Hide redundant unused .desk-search rule visually if rendered anywhere */
 .radar:not(.mobile) .desk-topbar .desk-spacer {
   flex: 1 1 auto;
+}
+
+/* Live Screenshot Audit Fixes (zero overlap, zero clipping, crisp 1-line layout) */
+.radar:not(.mobile):not(.desk-drawer-closed) .map-controls {
+  right: 404px !important;
+  bottom: 86px !important;
+  top: auto !important;
+  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar:not(.mobile).desk-drawer-closed .map-controls {
+  right: 16px !important;
+  bottom: 86px !important;
+  top: auto !important;
+}
+
+.radar:not(.mobile) .ed-search-pill {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.radar:not(.mobile) .ed-search-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar:not(.mobile) .ed-pills {
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.radar:not(.mobile) .ed-pill {
+  flex: 1 0 auto;
+  text-align: center;
+  padding: 6px 10px;
+  font-size: 11.5px;
+}
+
+.radar:not(.mobile) .ed-train-art {
+  height: 52px;
+  justify-content: center;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.radar:not(.mobile) .ed-train-art img {
+  height: 46px;
+  max-width: 56%;
+}
+
+.radar:not(.mobile) .ed-art-coach {
+  margin-left: 0;
+  margin-right: -12px;
+}
+
+.radar:not(.mobile) .ed-hero-foot {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.radar:not(.mobile) .ed-hero-foot .is-ok,
+.radar:not(.mobile) .ed-hero-foot .is-late {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.radar:not(.mobile) .ed-foot-route {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
