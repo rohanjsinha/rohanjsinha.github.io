@@ -15,7 +15,6 @@ import {
   TrendingUp,
   Tickets,
 } from 'lucide-react'
-import { PhotoArchive } from './Photos'
 import { groups, numbered, numberFormat } from '../core/catalog'
 import { highlights } from '../core/explore'
 import { speedText } from '../core/motion'
@@ -24,7 +23,6 @@ import { resolveTrainLivery } from './CoachStrip2D'
 import { useApp } from './controller'
 import { Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
-import { Posters } from './ExploreIndia'
 import { Nearby } from './Nearby'
 import { PassportLink } from './Passport'
 
@@ -210,7 +208,6 @@ function Explore() {
           )}
         </section>
       )}
-      {!a.filtered && <Posters />}
       <Heading
         title={
           a.filtered
@@ -303,7 +300,6 @@ function Explore() {
         <span>My journeys</span>
         <ChevronRight size={14} />
       </button>
-      <PhotoArchive />
       <Heading title="Jump to a city" />
       <Cities />
     </>

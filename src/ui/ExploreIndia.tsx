@@ -9,7 +9,7 @@ import {
   Moon,
   Sun,
 } from 'lucide-react'
-import { Cover, PhotoArchive } from './Photos'
+import { Cover } from './Photos'
 import { landmarks as tracksideSites, exampleTrains } from '../core/places'
 import { frames, landmarkPhotos, placeAlbum } from '../core/photos'
 import { adventures } from '../core/rides'
@@ -33,7 +33,7 @@ export function RidePreview({ index, onChoose }: { index: number; onChoose?: () 
         <strong>{v.title}</strong>
         <span>{v.place}</span>
       </span>
-      <span className="play-poster">
+      <span className="play-poster" style={{ display: 'none' }}>
         <Play fill="currentColor" size={12} /> Ride 3D
       </span>
     </button>
@@ -220,12 +220,13 @@ export function India() {
         ))}
       </div>
       <WindowSeats />
-      <PhotoArchive />
-      <Heading title="Scenic rides" />
-      <div className="ride-grid">
-        {adventures.map((v, i) => (
-          <RidePreview index={i} key={v.num} />
-        ))}
+      <div style={{ display: 'none' }}>
+        <Heading title="Scenic rides" />
+        <div className="ride-grid">
+          {adventures.map((v, i) => (
+            <RidePreview index={i} key={v.num} />
+          ))}
+        </div>
       </div>
     </>
   )
