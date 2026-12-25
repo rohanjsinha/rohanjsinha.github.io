@@ -176,7 +176,7 @@ export function Row({
     >
       {art ? (
         <img
-          src={spriteUrl(t.group, t.cat, t.motionClass)}
+          src={spriteUrl(t.group, t.cat, t.motionClass, t.name)}
           alt=""
           loading="lazy"
           style={{

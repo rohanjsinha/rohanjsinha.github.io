@@ -11,6 +11,7 @@ type SpriteKey =
   | 'tejas'
   | 'duronto'
   | 'garibrath'
+  | 'humsafar'
   | 'superfast'
   | 'express'
   | 'memu'
@@ -24,14 +25,15 @@ const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: numb
   vande: { url: '/sprites/vande.png?v=3', scale: 0.86, baseDeg: 112.0, dy: 0.9 },
   wap7: { url: '/sprites/wap7.png?v=3', scale: 0.88, baseDeg: 108.7, dy: 12.7 },
   shatabdi: { url: '/sprites/shatabdi.png?v=3', scale: 0.88, baseDeg: 109.1, dy: 13.4 },
-  amrit: { url: '/sprites/amrit.png?v=1', scale: 0.88, baseDeg: 108.7, dy: 0.8 },
+  amrit: { url: '/sprites/amrit.png?v=3', scale: 0.88, baseDeg: 108.7, dy: 12.9 },
   tejas: { url: '/sprites/tejas.png?v=3', scale: 0.88, baseDeg: 108.6, dy: 12.5 },
   duronto: { url: '/sprites/duronto.png?v=3', scale: 0.88, baseDeg: 108.7, dy: 12.7 },
   garibrath: { url: '/sprites/garibrath.png?v=3', scale: 0.88, baseDeg: 109.1, dy: 13.5 },
-  superfast: { url: '/sprites/superfast.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.2 },
-  express: { url: '/sprites/express.png?v=2', scale: 0.88, baseDeg: 107.8, dy: -1.9 },
-  memu: { url: '/sprites/memu.png?v=1', scale: 0.84, baseDeg: 111.9, dy: 15.0 },
-  local: { url: '/sprites/local.png?v=1', scale: 0.84, baseDeg: 111.8, dy: 13.6 },
+  humsafar: { url: '/sprites/humsafar.png?v=1', scale: 0.88, baseDeg: 109.1, dy: 13.5 },
+  superfast: { url: '/sprites/superfast.png?v=3', scale: 0.88, baseDeg: 109.2, dy: 13.7 },
+  express: { url: '/sprites/express.png?v=3', scale: 0.88, baseDeg: 107.5, dy: 2.5 },
+  memu: { url: '/sprites/memu.png?v=3', scale: 0.84, baseDeg: 111.5, dy: 2.4 },
+  local: { url: '/sprites/local.png?v=3', scale: 0.84, baseDeg: 111.6, dy: 1.7 },
   steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
 }
 
@@ -43,6 +45,7 @@ const spriteOrder: SpriteKey[] = [
   'tejas',
   'duronto',
   'garibrath',
+  'humsafar',
   'superfast',
   'express',
   'memu',
@@ -53,16 +56,23 @@ const spriteOrder: SpriteKey[] = [
 const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
 const cache = new Map<string, HTMLCanvasElement>()
 
-function resolveSprite(group: number, cat?: string, motionClass?: string): SpriteKey {
+function resolveSprite(
+  group: number,
+  cat?: string,
+  motionClass?: string,
+  trainName?: string,
+): SpriteKey {
   const c = (cat || '').toUpperCase()
   const m = (motionClass || '').toUpperCase()
+  const n = (trainName || '').toUpperCase()
+  if (n.includes('HUMSAFAR') || n.includes('HAMSAFAR')) return 'humsafar'
   if (c === 'VNDB' || c === 'VNDS' || c === 'VNDM') return 'vande'
   if (c === 'RAJ') return 'wap7'
   if (c === 'SHT' || c === 'JSH') return 'shatabdi'
-  if (c === 'AMTB') return 'amrit'
-  if (c === 'TEJ') return 'tejas'
-  if (c === 'DRNT') return 'duronto'
-  if (c === 'GBR') return 'garibrath'
+  if (c === 'AMTB' || n.includes('AMRIT BHARAT')) return 'amrit'
+  if (c === 'TEJ' || n.includes('TEJAS')) return 'tejas'
+  if (c === 'DRNT' || n.includes('DURONTO')) return 'duronto'
+  if (c === 'GBR' || n.includes('GARIB RATH')) return 'garibrath'
   if (c === 'SUF') return 'superfast'
   if (m === 'EMU' || c === 'SUB' || c === 'EMU') return 'local'
   if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || c === 'PAS') return 'memu'
@@ -78,8 +88,8 @@ function resolveSprite(group: number, cat?: string, motionClass?: string): Sprit
   return 'express'
 }
 
-export function spriteUrl(group: number, cat?: string, motionClass?: string) {
-  return spriteSpecs[resolveSprite(group, cat, motionClass)].url
+export function spriteUrl(group: number, cat?: string, motionClass?: string, trainName?: string) {
+  return spriteSpecs[resolveSprite(group, cat, motionClass, trainName)].url
 }
 
 let startedLoading = false
@@ -99,9 +109,15 @@ function ensureLoaded() {
   }
 }
 
-export function trainMarker(group: number, heading: number, cat?: string, motionClass?: string) {
+export function trainMarker(
+  group: number,
+  heading: number,
+  cat?: string,
+  motionClass?: string,
+  trainName?: string,
+) {
   ensureLoaded()
-  const spriteKey = resolveSprite(group, cat, motionClass)
+  const spriteKey = resolveSprite(group, cat, motionClass, trainName)
   const step = ((Math.round(heading / 2) % 180) + 180) % 180
   const cacheKey = `${spriteKey}:${step}`
   const saved = cache.get(cacheKey)

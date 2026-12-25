@@ -527,7 +527,13 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
       c.font = font(780, count >= 100 ? 9.5 : mobile ? 10.5 : 11.5)
       c.fillText(String(count), x, y + 0.35)
     } else {
-      const texture = trainMarker(r.train.group, r.bearing - north, r.train.cat, r.train.motionClass)
+      const texture = trainMarker(
+        r.train.group,
+        r.bearing - north,
+        r.train.cat,
+        r.train.motionClass,
+        r.train.name,
+      )
       c.drawImage(texture, x - size / 2, y - size / 2, size, size)
     }
     if (count === 1 && opts.showNames && z >= 6.2) {
@@ -600,7 +606,13 @@ export function railInk(canvas: HTMLCanvasElement, view: Projection, opts: Ink) 
     const selSize = trainScale(z, true, false)
     if (!three) {
       c.drawImage(
-        trainMarker(sel.train.group, sel.bearing - north, sel.train.cat, sel.train.motionClass),
+        trainMarker(
+          sel.train.group,
+          sel.bearing - north,
+          sel.train.cat,
+          sel.train.motionClass,
+          sel.train.name,
+        ),
         x - selSize / 2,
         y - selSize / 2,
         selSize,

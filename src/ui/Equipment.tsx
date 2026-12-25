@@ -12,6 +12,18 @@ import { SourceLink, Facts } from './detailParts'
 
 const chart = 'https://www.irctc.co.in/online-charts/'
 
+const TICKET_CLASSES = [
+  { code: '1A', label: 'First AC', facility: 'Luxury AC · Private lockable cabins & coupes', match: (c: string) => /^H\d|^1A$/i.test(c) },
+  { code: '2A', label: 'AC 2 Tier', facility: 'AC sleeper · 2-tier berths with privacy curtains', match: (c: string) => /^A\d|^2A$/i.test(c) },
+  { code: '3A', label: 'AC 3 Tier', facility: 'AC sleeper · 3-tier berths with bedding', match: (c: string) => /^B\d|^3A$/i.test(c) },
+  { code: '3E', label: 'AC 3 Economy', facility: 'Budget AC sleeper · More berths at lower fare', match: (c: string) => /^M\d|^3E$/i.test(c) },
+  { code: 'EC', label: 'Executive Chair Car', facility: 'Premium AC seating · Wide reclining seats', match: (c: string) => /^E[C\d]|^EC$/i.test(c) },
+  { code: 'CC', label: 'Chair Car', facility: 'AC seating · Day-journey intercity chairs', match: (c: string) => /^C\d|^CC$/i.test(c) },
+  { code: 'SL', label: 'Sleeper', facility: 'Non-AC sleeper · Open ventilated berths', match: (c: string) => /^S\d|^SL$/i.test(c) },
+  { code: '2S', label: 'Second Sitting', facility: 'Non-AC seating · Reserved bench/chair seats', match: (c: string) => /^D\d|^2S$/i.test(c) },
+  { code: 'GN', label: 'General', facility: 'Unreserved · First-come open seating coach', match: (c: string) => /^(GN|GEN|GS|UR|SLR|EOG)/i.test(c) },
+]
+
 export function Equipment({ r }: { r: Run }) {
   const t = r.train
   const a = useApp()
@@ -114,6 +126,78 @@ export function Equipment({ r }: { r: Run }) {
       {!s.reference && s.title === 'WAP-7' && (
         <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>
       )}
+      <div style={{ marginTop: 14 }}>
+        <Heading title="Coach types & ticket classes" />
+        <p className="note" style={{ marginTop: 0 }}>
+          {layout?.length
+            ? 'Highlighted classes are present in this train’s coach position above.'
+            : 'Tap “Check coach order” above to load this train’s coach position and highlight its classes.'}
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr',
+            gap: 6,
+            marginTop: 8,
+          }}
+        >
+          {TICKET_CLASSES.map((cls) => {
+            const present = !!layout?.some((code) => cls.match(code))
+            return (
+              <div
+                key={cls.code}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  padding: '8px 10px',
+                  borderRadius: 11,
+                  border: present ? '1px solid var(--blue)' : '1px solid var(--stroke)',
+                  background: present ? 'rgba(11, 99, 229, 0.08)' : 'var(--pill)',
+                }}
+              >
+                <b
+                  style={{
+                    minWidth: 34,
+                    textAlign: 'center',
+                    padding: '4px 6px',
+                    borderRadius: 7,
+                    fontSize: 12,
+                    fontWeight: 800,
+                    background: present ? 'var(--blue)' : 'var(--surface)',
+                    color: present ? '#fff' : 'var(--ink)',
+                    border: present ? 'none' : '1px solid var(--stroke)',
+                  }}
+                >
+                  {cls.code}
+                </b>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>
+                    {cls.label}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{cls.facility}</div>
+                </div>
+                {present && (
+                  <span
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      color: 'var(--blue)',
+                      background: 'var(--surface)',
+                      padding: '2px 7px',
+                      borderRadius: 999,
+                      border: '1px solid rgba(11, 99, 229, 0.3)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    On train
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
       {s.style !== 'commuter' && s.style !== 'freight' && (
         <>
           <Heading title="Seats & berths" />

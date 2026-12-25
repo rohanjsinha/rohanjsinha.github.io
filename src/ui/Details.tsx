@@ -39,7 +39,7 @@ import { TrainStats } from './TrainStats'
 import { Story } from './Story'
 
 export function TrainTitle({ r, compact = false }: { r: Run; compact?: boolean }) {
-  const thumb = spriteUrl(r.train.group, r.train.cat, r.train.motionClass)
+  const thumb = spriteUrl(r.train.group, r.train.cat, r.train.motionClass, r.train.name)
   return (
     <div className={'train-title' + (compact ? ' compact' : '')} style={iconStyle(r.train)}>
       <img
