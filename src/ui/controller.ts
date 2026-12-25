@@ -146,7 +146,7 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
   const [historyKey, setHistoryKey] = useState(0)
   const [intro, setIntro] = useState(0)
   const [spotlight, setSpotlight] = useState('')
-  const [routeTab, setRouteTab] = useState<'stops' | 'equipment' | 'stats'>('stops')
+  const [routeTab, setRouteTab] = useState<'stops' | 'equipment' | 'stats' | 'info'>('stops')
   const [ready, setReady] = useState(false)
   const [flat, setFlat] = useState(false)
   const api = useRef<MapAPI | null>(null)
@@ -481,7 +481,7 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
     t: Train,
     d?: number,
     map = false,
-    focus: 'stops' | 'equipment' | 'stats' = 'stops',
+    focus: 'stops' | 'equipment' | 'stats' | 'info' = 'stops',
   ) {
     const r = viewRun(t, d)
     if (selected && selected.id === r.id && map) {

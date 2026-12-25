@@ -612,6 +612,64 @@ function StopTable({ r }: { r: Run }) {
   )
 }
 
+function TrainInfo({ r }: { r: Run }) {
+  const t = r.train
+  const totalKm = Math.round(route(t).total)
+  const totalMins = Math.max(0, Math.round(t.times[t.times.length - 2] - t.times[1]))
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+  const runsOn = dayNames.filter((_, i) => (t.days & (1 << i)) !== 0)
+  const infoRows: [string, string][] = [
+    ['Train number', t.num],
+    ['Train name', t.name],
+    ['Category', t.cat || '—'],
+    ['Motion class', t.motionClass || '—'],
+    ['Origin', t.from],
+    ['Destination', t.to],
+    ['Total stops', String(t.stops.length)],
+    ['Distance', totalKm ? `${numberFormat(totalKm)} km` : '—'],
+    ['Journey time', totalMins ? duration(totalMins) : '—'],
+    ['Runs on', runsOn.length === 7 ? 'Daily (All days)' : runsOn.length ? runsOn.join(', ') : 'See schedule'],
+  ]
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 6 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr',
+          gap: 6,
+        }}
+      >
+        {infoRows.map(([k, v]) => (
+          <div
+            key={k}
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 12,
+              padding: '9px 12px',
+              borderRadius: 11,
+              border: '1px solid var(--stroke)',
+              background: 'var(--pill)',
+              fontSize: 13,
+            }}
+          >
+            <span style={{ color: 'var(--muted)', fontWeight: 500 }}>{k}</span>
+            <b style={{ color: 'var(--ink)', textAlign: 'right' }}>{v}</b>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <SourceLink href={enquiryUrl}>Check official NTES schedule & status</SourceLink>
+        <p className="note" style={{ margin: 0 }}>
+          Positions combine timetable/historical estimates with live browser reports when available.
+          Confirm travel plans on official Indian Railways / NTES.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function TrainPanel() {
   const a = useApp(),
     r = a.selected!
@@ -638,17 +696,19 @@ export function TrainPanel() {
       />
       <TrainTitle r={r} />
       <Journey r={r} />
-      <nav className="tabs sticky-tabs">
+      <nav className="tabs sticky-tabs" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
         {(
           [
             ['stops', 'Stops'],
-            ['equipment', 'Train & coaches'],
+            ['equipment', 'Seat map'],
             ['stats', 'Stats'],
+            ['info', 'Info'],
           ] as const
         ).map(([id, label]) => (
           <button
             className={id === tab ? 'chosen' : ''}
             key={id}
+            style={{ fontSize: 12.5, paddingLeft: 4, paddingRight: 4, whiteSpace: 'nowrap' }}
             onClick={() => {
               a.setRouteTab(id)
               if (a.small) a.setSnap('full')
@@ -665,6 +725,8 @@ export function TrainPanel() {
         </>
       ) : tab === 'stats' ? (
         <TrainStats r={r} />
+      ) : tab === 'info' ? (
+        <TrainInfo r={r} />
       ) : (
         <Equipment r={r} />
       )}
