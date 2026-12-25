@@ -1,0 +1,285 @@
+/* Native Android Material 3 App Shell — strictly scoped to .radar.mobile (desktop untouched) */
+
+.radar.mobile {
+  --mapp-nav-h: 64px;
+  --mapp-safe-b: env(safe-area-inset-bottom, 0px);
+  --mapp-safe-t: env(safe-area-inset-top, 0px);
+  --mapp-nav-total: calc(var(--mapp-nav-h) + var(--mapp-safe-b));
+  --mapp-accent: #0b63e5;
+  --mapp-pill-bg: #e3efff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .radar.mobile {
+    --mapp-accent: #63a6ff;
+    --mapp-pill-bg: rgba(74, 148, 255, 0.22);
+  }
+}
+
+/* Hide webby double top headers on mobile ONLY — replaced by Material 3 search pill + bottom nav */
+.radar.mobile:not(.ride) .map-top,
+.radar.mobile .loko-top-nav {
+  display: none !important;
+}
+
+/* Floating Material 3 App Search Pill (Google Maps / Where Is My Train style) */
+.mapp-top {
+  position: fixed;
+  top: calc(10px + var(--mapp-safe-t));
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.mapp-search-pill {
+  pointer-events: auto;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
+  box-shadow:
+    0 6px 22px rgba(9, 28, 56, 0.14),
+    0 1px 4px rgba(9, 28, 56, 0.08);
+}
+
+.mapp-brand-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.mapp-brand-btn img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.mapp-search-trigger {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.mapp-search-trigger span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapp-search-ico {
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.mapp-live-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(16, 163, 98, 0.12);
+  color: #0b804e;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mapp-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10a362;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(16, 163, 98, 0.25);
+}
+
+.mapp-filter-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mapp-filter-btn:active {
+  background: var(--pill);
+}
+
+.mapp-filter-btn.is-active {
+  background: var(--mapp-pill-bg);
+  color: var(--mapp-accent);
+}
+
+.mapp-filter-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mapp-accent);
+  border: 1.5px solid var(--surface);
+}
+
+/* Bottom Navigation Bar (Material 3 Android Play Store app look) */
+.mapp-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: var(--mapp-nav-total);
+  padding: 4px 6px var(--mapp-safe-b);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--stroke);
+  box-shadow: 0 -4px 18px rgba(8, 24, 48, 0.08);
+}
+
+.mapp-tab {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.mapp-tab-pill {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.mapp-tab:active .mapp-tab-pill {
+  transform: scale(0.92);
+}
+
+.mapp-tab.is-active {
+  color: var(--mapp-accent);
+  font-weight: 700;
+}
+
+.mapp-tab.is-active .mapp-tab-pill {
+  background: var(--mapp-pill-bg);
+  color: var(--mapp-accent);
+}
+
+/* Lift mobile bottom sheet cleanly ABOVE the native bottom navigation bar */
+.radar.mobile .panel {
+  bottom: var(--mapp-nav-total) !important;
+  border-radius: 22px 22px 0 0 !important;
+  box-shadow: 0 -8px 28px rgba(8, 26, 52, 0.12) !important;
+}
+
+/* Full sheet covers screen up cleanly below status bar while keeping bottom nav accessible */
+.radar.mobile .panel.full {
+  height: calc(100dvh - var(--mapp-nav-total) - 10px - var(--mapp-safe-t)) !important;
+}
+
+/* Hide redundant inline search + Explore/Nearby/Saved tabs on home mobile (moved to top pill + bottom nav!) */
+.radar.mobile .panel.explore .home-search,
+.radar.mobile .panel.near .home-search,
+.radar.mobile .panel.saved .home-search,
+.radar.mobile .panel.explore .main-tabs,
+.radar.mobile .panel.near .main-tabs,
+.radar.mobile .panel.saved .main-tabs {
+  display: none !important;
+}
+
+/* Lift map controls + attribution cleanly above the sheet + bottom nav */
+.radar.mobile .map-controls {
+  bottom: calc(var(--inset) + var(--mapp-nav-total) + 22px) !important;
+}
+
+.radar.mobile .panel.mini {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+.radar.mobile .credits {
+  bottom: calc(var(--inset) + var(--mapp-nav-total) + 4px) !important;
+}
+
+.radar.mobile.ride .mapp-top,
+.radar.mobile.ride .mapp-bottom-nav {
+  display: none !important;
+}
+
+.radar.mobile.expanded-sheet .mapp-top {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* Crisp mobile Loko Tools sheet styling matching Android Material 3 bottom sheet */
+.radar.mobile .loko-backdrop {
+  z-index: 50;
+  padding: 0;
+  align-items: flex-end;
+}
+
+.radar.mobile .loko-dialog {
+  width: 100%;
+  max-height: 88dvh;
+  border-radius: 24px 24px 0 0;
+  padding-bottom: var(--mapp-safe-b);
+}

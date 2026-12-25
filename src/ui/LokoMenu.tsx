@@ -605,6 +605,19 @@ export function LokoMenu() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  useEffect(() => {
+    const onOpenTools = (e: Event) => {
+      const catId = (e as CustomEvent<CategoryId | undefined>).detail ?? 'pnr'
+      const target = categories.find((c) => c.id === catId) ?? categories[0]
+      setActiveCat(target.id)
+      setActiveToolId(target.tools[0].id)
+      setResult(null)
+      setOpen(true)
+    }
+    window.addEventListener('trainnow:open-tools', onOpenTools)
+    return () => window.removeEventListener('trainnow:open-tools', onOpenTools)
+  }, [categories])
+
   function openCategory(id: CategoryId) {
     const target = categories.find((c) => c.id === id) ?? categories[0]
     setActiveCat(target.id)

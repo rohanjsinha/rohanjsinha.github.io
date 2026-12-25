@@ -1,9 +1,12 @@
 {
+  "id": "/",
   "name": "TrainNow · India's Railway Map",
   "short_name": "TrainNow",
   "lang": "en-IN",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#eef5fa",
   "background_color": "#eef5fa",
   "icons": [
