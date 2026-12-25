@@ -26,7 +26,6 @@ import { Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
 import { Posters } from './ExploreIndia'
 import { Nearby } from './Nearby'
-import { DailyPhoto } from './Mystery'
 import { PassportLink } from './Passport'
 
 export function Nav() {
@@ -212,7 +211,6 @@ function Explore() {
         </section>
       )}
       {!a.filtered && <Posters />}
-      {!a.filtered && <DailyPhoto />}
       <Heading
         title={
           a.filtered
