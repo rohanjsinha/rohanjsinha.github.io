@@ -81,17 +81,19 @@ export function SeatMapOnly({ r }: { r: Run }) {
     setCoach(idx >= 0 ? idx : 0)
     setAutoPicked(true)
   }, [order, autoPicked])
-  const availableClasses = order
+  const liveClasses = order
     ?.map((c) => coachCodeToClass(c))
     .filter((x): x is CoachClassCode => !!x)
     .filter((v, i, arr) => arr.indexOf(v) === i)
+  const fallbackClasses = expectedClassesForTrain(t.cat, t.name, s.style) as CoachClassCode[]
+  const availableClasses = liveClasses?.length ? liveClasses : fallbackClasses
   const selectedCoachCode = layout?.[coach] ?? order?.[0]
   const coachPosLabel = layout?.length
     ? `${flip ? layout.length - coach : coach + 1}/${layout.length}`
     : undefined
-  const defaultClass: CoachClassCode = ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat)
-    ? 'CC'
-    : '3A'
+  const defaultClass: CoachClassCode = availableClasses[0] ?? (
+    ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat) ? 'CC' : '3A'
+  )
   return (
     <div className="equipment" style={{ paddingTop: 6 }}>
       {!order && !t.regional && t.group !== 7 && (
