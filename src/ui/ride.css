@@ -172,10 +172,10 @@
   gap: 8px;
 }
 .mobile .map-controls .zoom-tools {
-  display: none;
+  display: flex;
 }
 .mobile .map-controls .tool-stack button {
-  height: 41px;
+  height: 39px;
 }
 .mobile .pocket {
   height: var(--tool);

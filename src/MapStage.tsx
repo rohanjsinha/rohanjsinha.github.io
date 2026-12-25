@@ -189,7 +189,8 @@ export function MapStage(props: MapProps) {
   const paintedPassport = useRef<TravelMap | undefined>(undefined)
   const lastUser = useRef(0),
     isAuto = useRef(true),
-    paused = useRef(false)
+    paused = useRef(false),
+    zoomGoal = useRef<number | null>(null)
   const [scale, setScale] = useState<{ width: number; label: string }>()
   const frame = useRef<Run | undefined>(undefined)
   const previousTheme = useRef(props.dark)
@@ -513,7 +514,11 @@ export function MapStage(props: MapProps) {
       )
     }
     updateScale()
-    m.on('zoomend', updateScale)
+    m.on('zoomend', () => {
+      if (zoomGoal.current !== null && Math.abs(m.getZoom() - zoomGoal.current) < 0.08)
+        zoomGoal.current = null
+      updateScale()
+    })
     m.on('rotateend', () => {
       if (!state.current.follow) updateScale()
     })
@@ -528,6 +533,7 @@ export function MapStage(props: MapProps) {
       lastUser.current = performance.now()
       isAuto.current = false
       paused.current = true
+      zoomGoal.current = null
       state.current.onGesture()
     }
     m.on('dragstart', gesture)
@@ -535,7 +541,10 @@ export function MapStage(props: MapProps) {
       if (e.originalEvent) gesture()
     })
     m.on('zoomstart', (e) => {
-      if (e.originalEvent) isAuto.current = false
+      if (e.originalEvent) {
+        isAuto.current = false
+        zoomGoal.current = null
+      }
     })
     m.on('click', (e) => {
       if (performance.now() - lastUser.current < 120) return
@@ -841,7 +850,11 @@ export function MapStage(props: MapProps) {
     }
     const m = map.current
     if (!m) return
-    m.easeTo({ zoom: m.getZoom() + delta, duration: duration(250) })
+    const base = zoomGoal.current ?? m.getZoom()
+    const next = clamp(base + delta, m.getMinZoom(), m.getMaxZoom())
+    zoomGoal.current = next
+    lastUser.current = performance.now()
+    m.easeTo({ zoom: next, duration: duration(220) })
     isAuto.current = false
   }
   return (

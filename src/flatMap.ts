@@ -231,7 +231,7 @@ export function flatMap(
     else a.dismiss()
   }
   const zoomBy = (d: number) => {
-    zoom = clamp(zoom + d, 1.8, 14)
+    zoom = clamp(zoom + d, 1.8, 18)
     draw()
   }
   const wheel = (e: WheelEvent) => {
