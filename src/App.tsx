@@ -227,6 +227,7 @@ export function App({
           angle={a.angle}
           placing={a.placing}
           fullscreen={a.fullscreen}
+          drawerOpen={!a.small && drawerOpen}
           pick={(r) => a.select(r.train, r.day, true)}
           openStation={a.mystery.active ? a.guessStation : a.openStation}
           dismiss={a.dismiss}

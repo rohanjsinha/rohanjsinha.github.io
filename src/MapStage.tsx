@@ -54,6 +54,7 @@ export type MapProps = {
   angle: Camera
   placing: boolean
   fullscreen: boolean
+  drawerOpen?: boolean
   pick: (r: Run) => void
   openStation: (s: string) => void
   dismiss: () => void
@@ -78,7 +79,7 @@ function padding(p: MapProps) {
       bottom: p.fullscreen ? 0 : compact ? 102 : p.small ? 176 : 154,
     }
   }
-  const width = innerWidth > 1050 ? 382 : innerWidth > 855 ? 346 : 316
+  const width = innerWidth > 1050 ? 390 : innerWidth > 855 ? 354 : 320
   // Keep both ends of a route and the selected train away from the row of
   // location controls on the right, including when the panel changes height.
   const fitted =
@@ -86,10 +87,16 @@ function padding(p: MapProps) {
     p.target.kind === 'passport' ||
     (p.target.kind === 'point' && p.target.results)
   return {
-    left: p.small || p.fullscreen ? 0 : Math.min(width + 16, innerWidth * 0.48),
-    right: p.small ? (fitted ? 51 : 0) : 24,
-    top: p.small ? 56 + p.safeTop : 10,
-    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : 42,
+    left: p.small ? 0 : 24,
+    right: p.small
+      ? fitted
+        ? 51
+        : 0
+      : p.fullscreen || p.drawerOpen === false
+        ? 24
+        : Math.min(width + 24, innerWidth * 0.48),
+    top: p.small ? 56 + p.safeTop : 76,
+    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : 78,
   }
 }
 function initial(p: MapProps) {

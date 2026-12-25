@@ -787,3 +787,52 @@
   color: var(--blue);
 }
 
+
+/* Right-aligned cluster in DesktopTopBar (Logo left, all tabs & controls right) */
+.radar:not(.mobile) .desk-right-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.radar:not(.mobile) .desk-right-cluster::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep map zoom/locate buttons clear of Right Drawer when open */
+.radar:not(.mobile):not(.desk-drawer-closed) .map-controls,
+.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-top-right,
+.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-bottom-right {
+  right: 404px !important;
+  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar:not(.mobile) .maplibregl-ctrl-bottom-right {
+  bottom: 84px !important;
+}
+
+.radar:not(.mobile).desk-drawer-closed .maplibregl-ctrl-bottom-right {
+  right: 16px !important;
+  bottom: 84px !important;
+}
+
+.radar:not(.mobile) .maplibregl-ctrl-top-right {
+  top: 76px !important;
+}
+
+.radar:not(.mobile).desk-drawer-closed .maplibregl-ctrl-top-right {
+  right: 16px !important;
+  top: 76px !important;
+}
+
+/* Hide redundant compact search/pills in Editorial V2 drawer on wide screens?
+   No — keep them ultra-clean inside the drawer while slightly tightening top spacing */
+@media (max-width: 1180px) {
+  .radar:not(.mobile) .desk-nav button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
