@@ -58,7 +58,7 @@ export const groups = [
   { name: 'Passenger', color: '#008c80', codes: 'DMU MEMU PAS' },
   { name: 'Suburban', color: '#0a9bba', codes: 'SUB EMU' },
   { name: 'Special', color: '#d34193', codes: 'TOD TRST' },
-  { name: 'Parcel', color: '#82654e', codes: 'PEXP' },
+  { name: 'Parcel', color: '#2563eb', codes: 'PEXP' },
 ]
 export const classes: Record<string, string> = {
   VNDB: 'Vande Bharat',

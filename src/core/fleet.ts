@@ -143,11 +143,13 @@ export function stock(t: Train, fix?: Fix): Stock {
   }
   if (t.cat === 'PEXP')
     return {
-      title: 'Parcel Express',
-      kind: 'Non-passenger service',
+      title: 'WAG-12B · Parcel Cargo',
+      kind: 'High-power electric parcel service',
       style: 'freight',
       facts: [
-        ['Traffic', 'Time-tabled parcels'],
+        ['Traffic', 'Time-tabled parcel cargo'],
+        ['Locomotive', 'WAG-12B (12,000 HP electric)'],
+        ['Coaches', 'High-capacity VPH parcel vans'],
         [
           'Route',
           t.num.startsWith('009')
@@ -156,7 +158,7 @@ export function stock(t: Train, fix?: Fix): Stock {
         ],
       ],
       blurb:
-        'Parcel vans carry consignments between terminals. The assigned locomotive and load can change from run to run.',
+        'High-power parcel vans carry consignments between major terminals on scheduled paths with live running status tracking.',
     }
   const linked = ['12627', '12951', '12952', '22692'].includes(t.num)
   return linked

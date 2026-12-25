@@ -131,7 +131,7 @@ export function nextStopIndex(r: Run) {
   return i
 }
 export const canReport = (t: Train) =>
-  /^\d{5}$/.test(t.num) && t.group !== 7 && !t.regional && !t.external
+  /^\d{5}$/.test(t.num) && !t.regional && !t.external
 export const fresh = (fix: Fix | undefined, ts: number) =>
   !!fix && ts >= fix.stamp - 2 * MIN && ts - fix.stamp <= 30 * MIN
 export const recentEvent = (fix: Fix | undefined, ts: number) =>
