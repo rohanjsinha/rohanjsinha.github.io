@@ -319,7 +319,7 @@ function Journey({ r }: { r: Run }) {
       )}
       <div
         className="actions"
-        style={{ gridTemplateColumns: r.train.group === 7 || r.train.cat === 'PEXP' ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)' }}
+        style={{ gridTemplateColumns: r.train.group === 7 || r.train.cat === 'PEXP' ? '1fr' : 'repeat(2, 1fr)' }}
       >
         <button
           className={a.routeTab === 'stops' ? 'pressed' : ''}
@@ -347,6 +347,7 @@ function Journey({ r }: { r: Run }) {
           disabled={a.waitingForRide || hiddenPosition(r)}
           aria-busy={a.waitingForRide}
           className="solid"
+          style={{ display: 'none' }}
           onClick={() => a.ride()}
         >
           {a.waitingForRide ? <RefreshCw className="spin" /> : <Box />} Ride 3D
