@@ -120,6 +120,9 @@ export function SeatMapOnly({ r }: { r: Run }) {
       <SeatMap
         activeCoach={selectedCoachCode}
         coachPos={coachPosLabel}
+        coachList={layout}
+        selectedCoachIndex={coach}
+        onSelectCoach={setCoach}
         availableClasses={availableClasses}
         defaultClass={defaultClass}
       />

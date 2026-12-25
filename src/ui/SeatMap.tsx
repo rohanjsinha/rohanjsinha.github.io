@@ -278,11 +278,17 @@ const ALL_CODES: CoachClassCode[] = ['1A', '2A', '3A', '3E', 'EC', 'CC', 'SL', '
 export function SeatMap({
   activeCoach,
   coachPos,
+  coachList,
+  selectedCoachIndex,
+  onSelectCoach,
   availableClasses,
   defaultClass,
 }: {
   activeCoach?: string
   coachPos?: string
+  coachList?: string[]
+  selectedCoachIndex?: number
+  onSelectCoach?: (idx: number) => void
   availableClasses?: CoachClassCode[]
   defaultClass?: CoachClassCode
 }) {
@@ -428,29 +434,58 @@ export function SeatMap({
         </div>
       )}
 
-      <div className="seatmap-pills" role="tablist" aria-label="Select coach class layout">
-        {orderedCodes.map((code) => {
-          const isAvail = !!availableClasses?.includes(code)
-          const isActive = selectedClass === code
-          return (
-            <button
-              key={code}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={
-                'seatmap-pill' + (isActive ? ' is-active' : '') + (isAvail ? ' is-avail' : '')
-              }
-              onClick={() => {
-                setSelectedClass(code)
-                setPickedSeat(null)
-                setSeatInput('')
-              }}
-            >
-              {code}
-            </button>
-          )
-        })}
+      <div className="seatmap-pills" role="tablist" aria-label="Select coach position or class">
+        {coachList?.length && onSelectCoach
+          ? coachList.map((code, idx) => {
+              const cls = coachCodeToClass(code)
+              const isActive = selectedCoachIndex === idx
+              const isEngine = /^(ENG|LOCO)$/i.test(code.trim())
+              return (
+                <button
+                  key={`${code}-${idx}`}
+                  type="button"
+                  role="tab"
+                  disabled={isEngine || !cls}
+                  aria-selected={isActive}
+                  title={cls ? `${code} (${cls}) · Position ${idx + 1}` : code}
+                  className={
+                    'seatmap-pill' +
+                    (isActive ? ' is-active' : '') +
+                    (cls && cls !== 'GN' ? ' is-avail' : '')
+                  }
+                  onClick={() => {
+                    onSelectCoach(idx)
+                    if (cls) setSelectedClass(cls)
+                    setPickedSeat(null)
+                    setSeatInput('')
+                  }}
+                >
+                  {code}
+                </button>
+              )
+            })
+          : orderedCodes.map((code) => {
+              const isAvail = !!availableClasses?.includes(code)
+              const isActive = selectedClass === code
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={
+                    'seatmap-pill' + (isActive ? ' is-active' : '') + (isAvail ? ' is-avail' : '')
+                  }
+                  onClick={() => {
+                    setSelectedClass(code)
+                    setPickedSeat(null)
+                    setSeatInput('')
+                  }}
+                >
+                  {code}
+                </button>
+              )
+            })}
       </div>
 
       <div className="seatmap-legend">
