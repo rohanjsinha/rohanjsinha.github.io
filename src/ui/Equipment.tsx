@@ -9,6 +9,7 @@ import { checkFormation } from '../core/reports'
 import { Heading } from './common'
 import { useApp } from './controller'
 import { SourceLink, Facts } from './detailParts'
+import { SeatMap, coachCodeToClass, type CoachClassCode } from './SeatMap'
 
 const chart = 'https://www.irctc.co.in/online-charts/'
 
@@ -122,6 +123,18 @@ export function Equipment({ r }: { r: Run }) {
           </div>
         </div>
       ) : null}
+      <SeatMap
+        activeCoach={layout?.[coach]}
+        availableClasses={
+          layout
+            ?.map((c) => coachCodeToClass(c))
+            .filter((x): x is CoachClassCode => !!x)
+            .filter((v, i, arr) => arr.indexOf(v) === i)
+        }
+        defaultClass={
+          ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat) ? 'CC' : '3A'
+        }
+      />
       {s.source && <SourceLink href={s.source}>{s.sourceName}</SourceLink>}
       {!s.reference && s.title === 'WAP-7' && (
         <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>
