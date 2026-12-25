@@ -836,3 +836,72 @@
     font-size: 12px;
   }
 }
+
+/* =========================================================================
+   Flagship Polish Pass (/web-app-development)
+   • Subtle entrance motion & alive 2D train hover glide
+   • Accessible :focus-visible rings across all desktop interactive controls
+   • Refined light/dark surface depth & reduced-motion respect
+   ========================================================================= */
+
+@keyframes edPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.radar:not(.mobile) .ed-hero-card {
+  box-shadow:
+    0 6px 20px rgba(8, 22, 42, 0.07),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 65%, transparent);
+}
+
+.radar:not(.mobile) .ed-train-art img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.radar:not(.mobile) .ed-hero-card:hover .ed-train-art img {
+  transform: translateX(6px);
+}
+
+.radar:not(.mobile) .ed-hero-card:active {
+  transform: translateY(0) scale(0.992);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar:not(.mobile) .ed-panel {
+    animation: edPanelReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar:not(.mobile) .ed-hero-card,
+  .radar:not(.mobile) .ed-train-art img,
+  .radar:not(.mobile) .panel.desktop {
+    transition: none !important;
+  }
+}
+
+/* Crisp keyboard focus rings for accessibility */
+.radar:not(.mobile) .desk-topbar button:focus-visible,
+.radar:not(.mobile) .ed-panel button:focus-visible,
+.radar:not(.mobile) .legend button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Keep hairline rows tactile on press */
+.radar:not(.mobile) .ed-line-row:active {
+  opacity: 0.72;
+}
+
+/* Hide redundant unused .desk-search rule visually if rendered anywhere */
+.radar:not(.mobile) .desk-topbar .desk-spacer {
+  flex: 1 1 auto;
+}
