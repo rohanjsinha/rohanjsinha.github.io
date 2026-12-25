@@ -23,8 +23,30 @@ const TICKET_CLASSES = [
   { code: 'CC', label: 'Chair Car', facility: 'AC seating · Day-journey intercity chairs', match: (c: string) => /^C\d|^CC$/i.test(c) },
   { code: 'SL', label: 'Sleeper', facility: 'Non-AC sleeper · Open ventilated berths', match: (c: string) => /^S\d|^SL$/i.test(c) },
   { code: '2S', label: 'Second Sitting', facility: 'Non-AC seating · Reserved bench/chair seats', match: (c: string) => /^D\d|^2S$/i.test(c) },
-  { code: 'GN', label: 'General', facility: 'Unreserved · First-come open seating coach', match: (c: string) => /^(GN|GEN|GS|UR|SLR|EOG)/i.test(c) },
+  { code: 'GN', label: 'General', facility: 'Unreserved · First-come open seating coach', match: (c: string) => /^(GN|GEN|GS|UR)\d*$/i.test(c) },
 ]
+
+function expectedClassesForTrain(cat?: string, name?: string, style?: string): string[] {
+  if (style === 'freight') return []
+  const c = (cat || '').toUpperCase()
+  const n = (name || '').toUpperCase()
+  if (c === 'PEXP' || n.includes('PARCEL')) return []
+  if (c === 'VNDS') return ['1A', '2A', '3A']
+  if (c === 'VNDB' || c === 'VNDM' || n.includes('VANDE BHARAT')) return ['EC', 'CC']
+  if (c === 'TEJ' || n.includes('TEJAS')) {
+    return n.includes('RAJDHANI') ? ['1A', '2A', '3A'] : ['EC', 'CC']
+  }
+  if (c === 'RAJ' || n.includes('RAJDHANI')) return ['1A', '2A', '3A']
+  if (c === 'SHT' || n.includes('SHATABDI')) return ['EC', 'CC']
+  if (c === 'JSH' || n.includes('JAN SHATABDI')) return ['CC', '2S']
+  if (c === 'GBR' || n.includes('GARIB RATH')) return ['3A', 'CC']
+  if (n.includes('HUMSAFAR') || n.includes('HAMSAFAR')) return ['3A', 'SL']
+  if (c === 'DRNT' || n.includes('DURONTO')) return ['1A', '2A', '3A', 'SL']
+  if (c === 'AMTB' || n.includes('AMRIT BHARAT')) return ['SL', 'GN']
+  if (style === 'commuter' || c === 'SUB' || c === 'EMU') return ['GN']
+  if (c === 'MEMU' || c === 'DMU' || c === 'PAS') return ['2S', 'GN']
+  return ['1A', '2A', '3A', '3E', 'SL', '2S', 'GN']
+}
 
 export function SeatMapOnly({ r }: { r: Run }) {
   const t = r.train
@@ -183,78 +205,88 @@ export function Equipment({ r }: { r: Run }) {
       {!s.reference && s.title === 'WAP-7' && (
         <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>
       )}
-      <div style={{ marginTop: 14 }}>
-        <Heading title="Coach types & ticket classes" />
-        <p className="note" style={{ marginTop: 0 }}>
-          {layout?.length
-            ? 'Highlighted classes are present in this train’s coach position.'
-            : 'Use “Check coach order” in the Seat map tab to load this train’s coach position and highlight its classes.'}
-        </p>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr',
-            gap: 6,
-            marginTop: 8,
-          }}
-        >
-          {TICKET_CLASSES.map((cls) => {
-            const present = !!layout?.some((code) => cls.match(code))
-            return (
-              <div
-                key={cls.code}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  padding: '8px 10px',
-                  borderRadius: 11,
-                  border: present ? '1px solid var(--blue)' : '1px solid var(--stroke)',
-                  background: present ? 'rgba(11, 99, 229, 0.08)' : 'var(--pill)',
-                }}
-              >
-                <b
-                  style={{
-                    minWidth: 34,
-                    textAlign: 'center',
-                    padding: '4px 6px',
-                    borderRadius: 7,
-                    fontSize: 12,
-                    fontWeight: 800,
-                    background: present ? 'var(--blue)' : 'var(--surface)',
-                    color: present ? '#fff' : 'var(--ink)',
-                    border: present ? 'none' : '1px solid var(--stroke)',
-                  }}
-                >
-                  {cls.code}
-                </b>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>
-                    {cls.label}
-                  </div>
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{cls.facility}</div>
-                </div>
-                {present && (
-                  <span
+      {(() => {
+        const hasOrder = !!layout?.length
+        const allowedCodes = hasOrder ? null : expectedClassesForTrain(t.cat, t.name, s.style)
+        const visibleClasses = hasOrder
+          ? TICKET_CLASSES.filter((cls) => layout!.some((code) => cls.match(code)))
+          : TICKET_CLASSES.filter((cls) => allowedCodes!.includes(cls.code))
+        if (!visibleClasses.length) return null
+        return (
+          <div style={{ marginTop: 14 }}>
+            <Heading title="Coach types & ticket classes" />
+            <p className="note" style={{ marginTop: 0 }}>
+              {hasOrder
+                ? 'Showing only classes present in this train’s coach position.'
+                : 'Typical classes for this train type. Use “Check coach order” in Seat map to verify exact coaches.'}
+            </p>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr',
+                gap: 6,
+                marginTop: 8,
+              }}
+            >
+              {visibleClasses.map((cls) => {
+                const present = hasOrder
+                return (
+                  <div
+                    key={cls.code}
                     style={{
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      color: 'var(--blue)',
-                      background: 'var(--surface)',
-                      padding: '2px 7px',
-                      borderRadius: 999,
-                      border: '1px solid rgba(11, 99, 229, 0.3)',
-                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '8px 10px',
+                      borderRadius: 11,
+                      border: present ? '1px solid var(--blue)' : '1px solid var(--stroke)',
+                      background: present ? 'rgba(11, 99, 229, 0.08)' : 'var(--pill)',
                     }}
                   >
-                    On train
-                  </span>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
+                    <b
+                      style={{
+                        minWidth: 34,
+                        textAlign: 'center',
+                        padding: '4px 6px',
+                        borderRadius: 7,
+                        fontSize: 12,
+                        fontWeight: 800,
+                        background: present ? 'var(--blue)' : 'var(--surface)',
+                        color: present ? '#fff' : 'var(--ink)',
+                        border: present ? 'none' : '1px solid var(--stroke)',
+                      }}
+                    >
+                      {cls.code}
+                    </b>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>
+                        {cls.label}
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{cls.facility}</div>
+                    </div>
+                    {present && (
+                      <span
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          color: 'var(--blue)',
+                          background: 'var(--surface)',
+                          padding: '2px 7px',
+                          borderRadius: 999,
+                          border: '1px solid rgba(11, 99, 229, 0.3)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        On train
+                      </span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )
+      })()}
     </div>
   )
 }
