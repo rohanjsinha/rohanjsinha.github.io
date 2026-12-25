@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react'
 import { TrainFront, Users } from 'lucide-react'
 import { type Run } from '../core/motion'
 import { dayLabel } from '../core/time'
-import { stock, WAP7, classSource } from '../core/fleet'
-import { trainAlbum, enginePhotos, frames } from '../core/photos'
-import { AlbumStrip } from './Photos'
+import { stock } from '../core/fleet'
 import { checkFormation } from '../core/reports'
 import { Heading } from './common'
 import { useApp } from './controller'
-import { SourceLink, Facts } from './detailParts'
+import { SourceLink } from './detailParts'
 import { SeatMap, coachCodeToClass, type CoachClassCode } from './SeatMap'
 import { CoachStrip2D } from './CoachStrip2D'
 
@@ -171,42 +169,11 @@ export function Equipment({ r }: { r: Run }) {
   const t = r.train
   const a = useApp()
   const s = stock(t, r.fix)
-  const archive = trainAlbum(t)
-  const example = frames('Example engine', enginePhotos)
-  const gallery =
-    s.title === 'WAP-7'
-      ? [...frames('Usual class', enginePhotos.slice(0, 3)), ...archive]
-      : s.reference && !archive.length
-        ? example
-        : archive
   const listed = a.formations[t.num]
   const order = s.coaches ?? listed
   const layout = order
   return (
     <div className="equipment">
-      <Heading title={s.title}>
-        {(s.cars || order) && <span className="badge">{order?.length || s.cars} coaches</span>}
-      </Heading>
-      <p className="stock-type">{s.kind}</p>
-      {!!gallery.length && <AlbumStrip frames={gallery} />}
-      <p className="lead">{s.blurb}</p>
-      {s.facts.length > 0 && <Facts facts={s.facts} />}
-      {s.reference && (
-        <details className="reference">
-          <summary>Engine guide · WAP-7</summary>
-          {!!archive.length && <AlbumStrip frames={example} />}{' '}
-          <p className="note">
-            A common passenger locomotive in India. This reference doesn’t identify the engine on
-            this run.
-          </p>
-          <Facts facts={WAP7} />
-          <SourceLink href={classSource}>IRFCA class guide</SourceLink>
-        </details>
-      )}
-      {s.source && <SourceLink href={s.source}>{s.sourceName}</SourceLink>}
-      {!s.reference && s.title === 'WAP-7' && (
-        <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>
-      )}
       {(() => {
         const hasOrder = !!layout?.length
         const allowedCodes = hasOrder ? null : expectedClassesForTrain(t.cat, t.name, s.style)
