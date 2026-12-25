@@ -1,11 +1,14 @@
 /* =========================================================================
-   TrainNow Desktop UI v3 — Option A + Option B Hybrid
-   • Option A: Full-width Top Command Navbar + Collapsible Right Inspector Drawer
-   • Option B: Full-Bleed Map + Centered Floating Bottom Category Dock
+   TrainNow Desktop UI v4 — Left Navy Rail + Full-Bleed Map + Bottom Live Deck
+   • Completely new spatial architecture (no top bar, no right sidebar on home)
+   • 76px deep-navy vertical navigation rail on left
+   • Full-bleed India live map with floating top-left command search pill
+   • Horizontal Bottom Live Deck (dark hero 2D train card + side-by-side trains)
+   • Inspector / details panel slides out cleanly on the LEFT beside the rail
    Scoped strictly to .radar:not(.mobile) so mobile app UI stays 100% untouched.
    ========================================================================= */
 
-/* Hide redundant old desktop chrome now housed in DesktopTopBar */
+/* Hide old desktop chrome replaced by Left Rail + Bottom Deck */
 .radar:not(.mobile):not(.ride) .map-top,
 .radar:not(.mobile) .panel.desktop .titlebar,
 .radar:not(.mobile) .panel.desktop .home-search,
@@ -14,493 +17,381 @@
   display: none !important;
 }
 
-/* 1. Solid Flush Full-Width Top Command Header (Command Studio) */
-.radar:not(.mobile) .desk-topbar {
+/* 1. Deep Slate-Navy Left Vertical Navigation Rail (76px) */
+.radar:not(.mobile) .desk-rail {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 56px;
-  z-index: 20;
+  bottom: 0;
+  width: 76px;
+  z-index: 30;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  padding: 14px 8px 12px;
   gap: 10px;
-  padding: 0 16px 0 18px;
-  border-radius: 0;
-  background: var(--surface);
-  border: 0;
-  border-bottom: 1px solid var(--stroke);
-  box-shadow: none;
+  background: #0f172a;
+  color: #cbd5e1;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.22);
 }
 
-.desk-brand {
-  display: inline-flex;
+.rail-brand {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.rail-brand:hover {
+  transform: translateY(-1px);
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.rail-nav button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border-radius: 12px;
   border: 0;
   background: transparent;
-  padding: 4px 8px 4px 2px;
-  border-radius: 12px;
+  color: #94a3b8;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  color: var(--ink);
-  flex-shrink: 0;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
 }
 
-.desk-brand:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+.rail-nav button:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
 }
 
-.desk-brand .brand-name {
-  font-size: 16px;
-  font-weight: 850;
-  letter-spacing: -0.025em;
+.rail-nav button.is-active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.42);
 }
 
-.desk-search {
+.rail-spacer {
+  flex: 1;
+}
+
+.rail-utils {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rail-icon {
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rail-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.rail-icon.is-active {
+  background: rgba(37, 99, 235, 0.28);
+  color: #93c5fd;
+}
+
+/* 2. Floating Top-Left Command Search Pill (beside dark rail) */
+.radar:not(.mobile) .desk-float-search {
+  position: absolute;
+  top: 16px;
+  left: 92px;
+  z-index: 22;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  min-width: 210px;
-  max-width: 320px;
-  flex: 1 1 260px;
-  padding: 0 10px 0 13px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
-  background: color-mix(in srgb, var(--pill) 80%, transparent);
+  height: 46px;
+  padding: 0 8px 0 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+/* Hide floating search pill when the left drawer slides open over that corner */
+.radar:not(.mobile):not(.desk-drawer-closed) .desk-float-search {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+}
+
+.float-brand-text {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.float-brand-text b {
+  font-weight: 850;
+  color: #2563eb;
+}
+
+.float-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--stroke);
+}
+
+.float-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  min-width: 230px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+  transition: color 0.14s ease, background 0.14s ease;
 }
 
-.desk-search span {
+.float-search-trigger span {
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.desk-search kbd {
+.float-search-trigger:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+.float-search-trigger kbd {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: 5px;
+  background: var(--pill);
   border: 1px solid var(--stroke);
   color: var(--muted);
 }
 
-.desk-search:hover {
-  background: var(--surface);
-  border-color: color-mix(in srgb, var(--blue) 50%, var(--stroke));
-  color: var(--ink);
-  box-shadow: 0 4px 14px rgba(11, 99, 229, 0.12);
-}
-
-.desk-nav {
+.float-live,
+.float-clock {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--pill) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-  flex-shrink: 0;
-}
-
-.desk-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 30px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 650;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.desk-nav button:hover:not(.is-active) {
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--pill) 70%, var(--surface));
   color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-}
-
-.desk-nav button.is-active {
-  background: var(--blue);
-  color: #fff;
-  box-shadow: 0 3px 10px rgba(11, 99, 229, 0.28);
-}
-
-.desk-spacer {
-  flex: 1;
-  min-width: 6px;
-}
-
-.desk-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.desk-live-pill,
-.desk-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
-  background: color-mix(in srgb, var(--surface) 85%, var(--pill));
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.desk-live-pill b,
-.desk-chip b {
+  font-size: 12px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-weight: 750;
-}
-
-.desk-live-pill span,
-.desk-chip span {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.desk-live-pill:hover,
-.desk-chip:hover {
-  border-color: color-mix(in srgb, var(--blue) 45%, var(--stroke));
-  color: var(--blue);
-  background: var(--surface);
-}
-
-.desk-chip.is-preview {
-  border-color: rgba(237, 128, 24, 0.55);
-  background: rgba(237, 128, 24, 0.1);
-}
-
-.desk-icon,
-.desk-drawer-toggle {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 80%, transparent);
-  background: color-mix(in srgb, var(--surface) 80%, var(--pill));
-  color: var(--ink);
-  display: inline-grid;
-  place-items: center;
   cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+  white-space: nowrap;
 }
 
-.desk-icon:hover,
-.desk-drawer-toggle:hover {
-  background: var(--selected);
-  border-color: color-mix(in srgb, var(--blue) 45%, var(--stroke));
-  color: var(--blue);
-  transform: translateY(-1px);
+.float-live:hover,
+.float-clock:hover {
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
-.desk-icon.is-active,
-.desk-drawer-toggle.is-open {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+.float-clock.is-preview {
+  border-color: rgba(237, 128, 24, 0.55);
+  background: rgba(237, 128, 24, 0.12);
 }
 
-/* 2. Dock LokoMenu Tool Strip cleanly at bottom-left inside the map canvas */
+/* 3. Reposition LokoMenu Tool Strip cleanly to top-right over map */
 .radar:not(.mobile) .loko-top-nav {
-  top: auto;
-  bottom: 78px;
-  left: 16px;
-  right: auto;
-  justify-content: flex-start;
-  max-width: calc(100vw - 440px);
-}
-
-.radar:not(.mobile).desk-drawer-closed .loko-top-nav {
-  max-width: calc(100vw - 32px);
+  top: 16px;
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  justify-content: flex-end;
+  max-width: calc(100vw - 560px);
 }
 
 .radar:not(.mobile) .loko-nav-strip {
-  border-radius: 12px;
-  padding: 4px 6px;
+  border-radius: 14px;
+  padding: 5px 8px;
   background: var(--surface);
   border: 1px solid var(--stroke);
-  box-shadow: 0 4px 16px rgba(8, 22, 42, 0.1);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
 }
 
-/* 3. Flush Full-Height Right Inspector Pane (Command Studio) */
+/* 4. Left-Docked Slide-Out Inspector Drawer (beside the 76px dark rail) */
 .radar:not(.mobile) .panel.desktop {
-  top: 56px;
-  right: 0;
-  left: auto;
+  top: 0;
+  left: 76px;
+  right: auto;
   bottom: 0;
-  width: 408px;
+  width: 404px;
   max-height: none;
   border-radius: 0;
   background: var(--surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border: 0;
-  border-left: 1px solid var(--stroke);
-  box-shadow: none;
+  border-right: 1px solid var(--stroke);
+  box-shadow: 12px 0 36px rgba(15, 23, 42, 0.16);
+  z-index: 25;
   overflow: hidden;
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .radar:not(.mobile).desk-drawer-closed .panel.desktop {
-  transform: translateX(100%);
+  transform: translateX(-110%);
   opacity: 0;
   pointer-events: none;
 }
 
-/* 4. Drawer Content & Elevated Cards */
-.radar:not(.mobile) .panel.desktop .sheet {
-  padding: 12px 14px 14px;
-}
-
-.radar:not(.mobile) .panel.desktop .heading {
-  margin: 16px 2px 9px;
-}
-
-.radar:not(.mobile) .panel.desktop .heading:first-child {
-  margin-top: 2px;
-}
-
-.radar:not(.mobile) .panel.desktop .heading h2 {
-  font-size: 11.5px;
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
-  font-weight: 800;
-  color: var(--muted);
-}
-
-.radar:not(.mobile) .panel.desktop .heading .text-btn {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 650;
-  background: color-mix(in srgb, var(--blue) 9%, transparent);
-  color: var(--blue);
-  transition: background 0.15s ease, transform 0.14s ease;
-}
-
-.radar:not(.mobile) .panel.desktop .heading .text-btn:hover {
-  background: color-mix(in srgb, var(--blue) 16%, transparent);
-  transform: translateY(-1px);
-}
-
-.radar:not(.mobile) .panel.desktop .rows {
+/* 5. NEW Horizontal Bottom Live Rail Deck (full-width beside 76px rail) */
+.radar:not(.mobile) .desk-deck {
+  position: absolute;
+  left: 76px;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid var(--stroke);
+  box-shadow: 0 -10px 34px rgba(15, 23, 42, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  animation: deckSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.radar:not(.mobile) .panel.desktop .train-row,
-.radar:not(.mobile) .panel.desktop .station-row {
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 60%, transparent);
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
-  padding: 9px 11px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+@keyframes deckSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.radar:not(.mobile) .panel.desktop .train-row:hover,
-.radar:not(.mobile) .panel.desktop .station-row:hover {
-  transform: translateY(-1.5px);
-  background: var(--surface);
-  border-color: color-mix(in srgb, var(--blue) 40%, var(--stroke));
-  box-shadow: 0 8px 20px rgba(8, 22, 42, 0.09);
+.deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 75%, transparent);
 }
 
-.radar:not(.mobile) .panel.desktop .shortcut-grid {
-  gap: 8px;
-}
-
-.radar:not(.mobile) .panel.desktop .shortcut-grid button {
-  border-radius: 14px;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-  background: color-mix(in srgb, var(--surface) 80%, var(--pill));
-  font-weight: 650;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.radar:not(.mobile) .panel.desktop .shortcut-grid button:hover {
-  transform: translateY(-1.5px);
-  background: var(--selected);
-  border-color: color-mix(in srgb, var(--blue) 40%, var(--stroke));
-  color: var(--blue);
-  box-shadow: 0 6px 16px rgba(11, 99, 229, 0.1);
-}
-
-.radar:not(.mobile) .panel.desktop .delay-explore {
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-  background: color-mix(in srgb, var(--surface) 78%, var(--pill));
-  margin-top: 7px;
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
-}
-
-.radar:not(.mobile) .panel.desktop .delay-explore:hover {
-  transform: translateY(-1px);
-  background: var(--surface);
-  border-color: color-mix(in srgb, var(--blue) 38%, var(--stroke));
-  box-shadow: 0 6px 16px rgba(8, 22, 42, 0.08);
-}
-
-.radar:not(.mobile) .panel.desktop .panel-footer {
-  padding: 9px 14px;
-  border-top: 1px solid color-mix(in srgb, var(--stroke) 60%, transparent);
-  background: color-mix(in srgb, var(--pill) 45%, var(--surface));
-}
-
-.radar:not(.mobile) .panel.desktop .cities button {
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 75%, transparent);
-  background: color-mix(in srgb, var(--surface) 80%, var(--pill));
-  font-weight: 600;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
-}
-
-.radar:not(.mobile) .panel.desktop .cities button:hover {
-  transform: translateY(-1px);
-  background: var(--selected);
-  border-color: color-mix(in srgb, var(--blue) 40%, var(--stroke));
-  color: var(--blue);
-}
-
-/* 5. Docked Bottom Category Bar (centered inside open map canvas) */
-.radar:not(.mobile) .legend {
-  position: absolute;
-  left: calc((100vw - 408px) / 2);
-  right: auto;
-  bottom: 26px;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 440px);
+.deck-cats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  border-radius: 12px;
-  padding: 5px 8px;
-  gap: 3px;
-  background: var(--surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid var(--stroke);
-  box-shadow: 0 6px 20px rgba(8, 22, 42, 0.12);
-  z-index: 18;
-  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 0;
 }
 
-.radar:not(.mobile).desk-drawer-closed .legend {
-  left: 50%;
-  max-width: calc(100vw - 32px);
-}
-
-.radar:not(.mobile) .legend::-webkit-scrollbar {
+.deck-cats::-webkit-scrollbar {
   display: none;
 }
 
-.radar:not(.mobile) .legend button {
-  border-radius: 8px;
-  padding: 6px 11px;
-  font-size: 12px;
-  font-weight: 650;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.radar:not(.mobile) .legend button.chosen {
-  background: var(--blue);
-  color: #fff;
-  box-shadow: none;
-}
-
-.radar:not(.mobile) .legend button.chosen i {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.78);
-}
-
-/* Keep scale bar & attribution cleanly stacked bottom-left, never overlapping bottom dock */
-.radar:not(.mobile) .credits {
-  left: 16px;
-  right: auto;
-  bottom: 4px;
-}
-
-.radar:not(.mobile) .map-scale {
-  left: 16px !important;
-  right: auto !important;
-  bottom: 34px !important;
-}
-
-@media (max-width: 1120px) {
-  .radar:not(.mobile) .desk-live-pill span,
-  .radar:not(.mobile) .desk-chip span {
-    display: none;
-  }
-  .radar:not(.mobile) .desk-search {
-    min-width: 150px;
-  }
-}
-
-@media (max-width: 960px) {
-  .radar:not(.mobile) .desk-live-pill {
-    display: none;
-  }
-  .radar:not(.mobile) .panel.desktop {
-    width: 340px;
-  }
-}
-
-/* 6. Minimal Swiss Editorial Panel (Greeting + Search + Hero 2D Train Card + Hairline Rows) */
-.radar:not(.mobile) .ed-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 6px 2px 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 60%, transparent);
-}
-
-.radar:not(.mobile) .ed-head h1 {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.032em;
-  line-height: 1.12;
-  color: var(--ink);
-  margin: 0;
-}
-
-.radar:not(.mobile) .ed-head p {
-  display: flex;
+.deck-cats button {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--muted);
-  margin: 5px 0 0;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-.radar:not(.mobile) .ed-dot {
+.deck-cats button i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.deck-cats button:hover:not(.is-active) {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+.deck-cats button.is-active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.deck-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.deck-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-right: 4px;
+}
+
+.deck-live-dot {
   display: inline-block;
   width: 7px;
   height: 7px;
@@ -509,587 +400,243 @@
   flex-shrink: 0;
 }
 
-.radar:not(.mobile) .ed-dot.is-live {
+.deck-live-dot.is-live {
   background: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
 }
 
-.radar:not(.mobile) .ed-search-row {
-  display: flex;
+.deck-action-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-}
-
-.radar:not(.mobile) .ed-search-pill {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
   background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 650;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(8, 22, 42, 0.06);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
 
-.radar:not(.mobile) .ed-search-pill:hover {
-  border-color: color-mix(in srgb, var(--blue) 45%, var(--stroke));
-  box-shadow: 0 6px 18px rgba(11, 99, 229, 0.12);
-  color: var(--ink);
+.deck-action-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: var(--selected);
 }
 
-.radar:not(.mobile) .ed-filter-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
-  background: var(--surface);
+.deck-collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
+  background: var(--pill);
   color: var(--ink);
-  display: inline-grid;
+  display: grid;
   place-items: center;
   cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(8, 22, 42, 0.06);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.14s ease, color 0.14s ease;
 }
 
-.radar:not(.mobile) .ed-filter-btn:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+.deck-collapse-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
-.radar:not(.mobile) .ed-pills {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
+/* Horizontal 3-Zone Deck Body */
+.deck-body {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr) 212px;
+  gap: 12px;
+  padding: 12px 16px 14px;
+  align-items: stretch;
 }
 
-.radar:not(.mobile) .ed-pills::-webkit-scrollbar {
-  display: none;
-}
-
-.radar:not(.mobile) .ed-pill {
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.radar:not(.mobile) .ed-pill:hover:not(.is-active) {
-  border-color: var(--ink);
-}
-
-.radar:not(.mobile) .ed-pill.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
-}
-
-/* Visual Hero Train Card displaying REAL 2D side-view engine + coach PNGs */
-.radar:not(.mobile) .ed-hero-card {
+/* Featured Dark Navy Hero 2D Train Card */
+.deck-hero {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  padding: 15px 15px 13px;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--blue) 16%, var(--stroke));
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--surface) 92%, #dbeafe) 0%,
-    color-mix(in srgb, var(--pill) 88%, #bfdbfe) 100%
-  );
+  justify-content: space-between;
+  gap: 5px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: #f8fafc;
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.radar:not(.mobile) .ed-hero-card:hover {
+.deck-hero:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--blue) 42%, var(--stroke));
-  box-shadow: 0 12px 28px rgba(8, 22, 42, 0.12);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
 }
 
-.radar:not(.mobile) .ed-hero-top {
+.deck-hero-top {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.radar:not(.mobile) .ed-hero-top strong {
-  font-size: 14.5px;
+.deck-hero-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.28);
+  color: #93c5fd;
 }
 
-.radar:not(.mobile) .ed-status-pill {
+.deck-hero-speed {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-  font-size: 11.5px;
+  gap: 5px;
+  font-size: 11px;
   font-weight: 650;
-  color: var(--ink);
+  color: #e2e8f0;
 }
 
-.radar:not(.mobile) .ed-train-art {
+.deck-hero-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-hero-art {
   display: flex;
   align-items: flex-end;
-  justify-content: flex-start;
-  gap: 2px;
-  height: 62px;
-  margin: 4px -15px 0;
-  padding-right: 14px;
-  overflow: hidden;
+  justify-content: center;
+  height: 44px;
+  margin: 0 -4px;
 }
 
-.radar:not(.mobile) .ed-train-art img {
-  height: 58px;
-  width: auto;
+.deck-hero-art img {
+  height: 42px;
+  max-width: 56%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 5px 8px rgba(8, 22, 42, 0.16));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.radar:not(.mobile) .ed-art-coach {
-  margin-left: -26px;
+.deck-art-coach {
+  margin-right: -12px;
 }
 
-.radar:not(.mobile) .ed-route-bar {
+.deck-hero:hover .deck-hero-art img {
+  transform: translateX(6px);
+}
+
+.deck-hero-progress {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 2px;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #cbd5e1;
 }
 
-.radar:not(.mobile) .ed-route-bar b {
-  font-size: 12.5px;
+.deck-hero-progress b {
   font-weight: 800;
-  color: var(--ink);
-  letter-spacing: 0.02em;
+  color: #f8fafc;
 }
 
-.radar:not(.mobile) .ed-track {
+.deck-track {
   position: relative;
   flex: 1;
   height: 3px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
 }
 
-.radar:not(.mobile) .ed-track span {
+.deck-track span {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
   border-radius: 999px;
-  background: var(--ink);
+  background: #38bdf8;
 }
 
-.radar:not(.mobile) .ed-track i {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  border: 2px solid var(--surface);
-  transform: translate(-50%, -50%);
+/* Horizontal Live Train Cards */
+.deck-trains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.radar:not(.mobile) .ed-hero-foot {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  color: var(--muted);
-  font-weight: 550;
-}
-
-.radar:not(.mobile) .ed-hero-foot .is-ok,
-.radar:not(.mobile) .ed-line-row .is-ok {
-  color: #16a34a;
-  font-weight: 700;
-}
-
-.radar:not(.mobile) .ed-hero-foot .is-late,
-.radar:not(.mobile) .ed-line-row .is-late {
-  color: #d97706;
-  font-weight: 700;
-}
-
-/* Borderless hairline train rows */
-.radar:not(.mobile) .ed-hairlines {
+.deck-train-card {
   display: flex;
   flex-direction: column;
-  margin-top: 2px;
-}
-
-.radar:not(.mobile) .ed-line-row {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 12px 4px;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 75%, transparent);
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  transition: padding-left 0.14s ease, color 0.14s ease;
-}
-
-.radar:not(.mobile) .ed-line-row:last-child {
-  border-bottom: 0;
-}
-
-.radar:not(.mobile) .ed-line-row strong {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.radar:not(.mobile) .ed-line-row span {
-  font-size: 11.5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.radar:not(.mobile) .ed-line-row:hover {
-  padding-left: 8px;
-}
-
-.radar:not(.mobile) .ed-line-row:hover strong {
-  color: var(--blue);
-}
-
-
-/* Right-aligned cluster in DesktopTopBar (Logo left, all tabs & controls right) */
-.radar:not(.mobile) .desk-right-cluster {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.radar:not(.mobile) .desk-right-cluster::-webkit-scrollbar {
-  display: none;
-}
-
-/* Keep map zoom/locate buttons clear of Right Drawer when open */
-.radar:not(.mobile):not(.desk-drawer-closed) .map-controls,
-.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-top-right,
-.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-bottom-right {
-  right: 404px !important;
-  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.radar:not(.mobile) .maplibregl-ctrl-bottom-right {
-  bottom: 84px !important;
-}
-
-.radar:not(.mobile).desk-drawer-closed .maplibregl-ctrl-bottom-right {
-  right: 16px !important;
-  bottom: 84px !important;
-}
-
-.radar:not(.mobile) .maplibregl-ctrl-top-right {
-  top: 76px !important;
-}
-
-.radar:not(.mobile).desk-drawer-closed .maplibregl-ctrl-top-right {
-  right: 16px !important;
-  top: 76px !important;
-}
-
-/* Hide redundant compact search/pills in Editorial V2 drawer on wide screens?
-   No — keep them ultra-clean inside the drawer while slightly tightening top spacing */
-@media (max-width: 1180px) {
-  .radar:not(.mobile) .desk-nav button {
-    padding: 0 9px;
-    font-size: 12px;
-  }
-}
-
-/* =========================================================================
-   Flagship Polish Pass (/web-app-development)
-   • Subtle entrance motion & alive 2D train hover glide
-   • Accessible :focus-visible rings across all desktop interactive controls
-   • Refined light/dark surface depth & reduced-motion respect
-   ========================================================================= */
-
-@keyframes edPanelReveal {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.radar:not(.mobile) .ed-hero-card {
-  box-shadow:
-    0 6px 20px rgba(8, 22, 42, 0.07),
-    inset 0 1px 0 color-mix(in srgb, #ffffff 65%, transparent);
-}
-
-.radar:not(.mobile) .ed-train-art img {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.radar:not(.mobile) .ed-hero-card:hover .ed-train-art img {
-  transform: translateX(6px);
-}
-
-.radar:not(.mobile) .ed-hero-card:active {
-  transform: translateY(0) scale(0.992);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .radar:not(.mobile) .ed-panel {
-    animation: edPanelReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .radar:not(.mobile) .ed-hero-card,
-  .radar:not(.mobile) .ed-train-art img,
-  .radar:not(.mobile) .panel.desktop {
-    transition: none !important;
-  }
-}
-
-/* Crisp keyboard focus rings for accessibility */
-.radar:not(.mobile) .desk-topbar button:focus-visible,
-.radar:not(.mobile) .ed-panel button:focus-visible,
-.radar:not(.mobile) .legend button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
-/* Keep hairline rows tactile on press */
-.radar:not(.mobile) .ed-line-row:active {
-  opacity: 0.72;
-}
-
-/* Hide redundant unused .desk-search rule visually if rendered anywhere */
-.radar:not(.mobile) .desk-topbar .desk-spacer {
-  flex: 1 1 auto;
-}
-
-/* Keep map zoom/locate buttons clear of flush 408px right pane */
-.radar:not(.mobile):not(.desk-drawer-closed) .map-controls {
-  right: 424px !important;
-  bottom: 86px !important;
-  top: auto !important;
-  transition: right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.radar:not(.mobile).desk-drawer-closed .map-controls {
-  right: 16px !important;
-  bottom: 86px !important;
-  top: auto !important;
-}
-
-.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-top-right,
-.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-bottom-right {
-  right: 424px !important;
-}
-
-.radar:not(.mobile) .ed-train-art {
-  height: 52px;
-  justify-content: center;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.radar:not(.mobile) .ed-train-art img {
-  height: 46px;
-  max-width: 56%;
-}
-
-.radar:not(.mobile) .ed-art-coach {
-  margin-left: 0;
-  margin-right: -12px;
-}
-
-.radar:not(.mobile) .ed-hero-foot {
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.radar:not(.mobile) .ed-hero-foot .is-ok,
-.radar:not(.mobile) .ed-hero-foot .is-late {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.radar:not(.mobile) .ed-foot-route {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Command Studio CTA: Trains between two stations */
-.radar:not(.mobile) .ed-between-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 14px;
   border: 1px solid var(--stroke);
-  background: color-mix(in srgb, var(--pill) 65%, var(--surface));
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
-}
-
-.radar:not(.mobile) .ed-between-btn span {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.radar:not(.mobile) .ed-between-btn:hover {
-  border-color: var(--blue);
-  background: var(--selected);
-  color: var(--blue);
-}
-
-/* Command Studio Tabular Live Departures Board */
-.radar:not(.mobile) .ed-board-wrap {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--stroke);
-  border-radius: 12px;
   background: var(--surface);
-  overflow: hidden;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.radar:not(.mobile) .ed-board-head {
+.deck-train-card:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.deck-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
-  background: color-mix(in srgb, var(--pill) 70%, var(--surface));
-  border-bottom: 1px solid var(--stroke);
+  gap: 6px;
 }
 
-.radar:not(.mobile) .ed-board-head > span {
+.deck-card-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.radar:not(.mobile) .ed-surprise {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  padding: 2px 7px;
   border-radius: 6px;
-  border: 1px solid var(--stroke);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 11.5px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: border-color 0.14s ease, color 0.14s ease;
 }
 
-.radar:not(.mobile) .ed-surprise:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.radar:not(.mobile) .ed-board-wrap .ed-hairlines {
-  margin-top: 0;
-}
-
-.radar:not(.mobile) .ed-board-wrap .ed-line-row {
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
-  transition: background 0.12s ease;
-}
-
-.radar:not(.mobile) .ed-board-wrap .ed-line-row:last-child {
-  border-bottom: 0;
-}
-
-.radar:not(.mobile) .ed-board-wrap .ed-line-row:hover {
-  padding-left: 12px;
-  background: color-mix(in srgb, var(--blue) 6%, var(--surface));
-}
-
-.radar:not(.mobile) .ed-line-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
+.deck-badge {
+  font-size: 11px;
   font-weight: 700;
-  color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 10%, transparent);
-  padding: 3px 6px;
-  border-radius: 5px;
-  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.radar:not(.mobile) .ed-line-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 2px;
+.deck-badge.is-ok {
+  color: #16a34a;
 }
 
-.radar:not(.mobile) .ed-line-main strong {
-  font-size: 12.5px;
-  font-weight: 700;
+.deck-badge.is-late {
+  color: #d97706;
+}
+
+.deck-train-card strong {
+  font-size: 13px;
+  font-weight: 750;
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.radar:not(.mobile) .ed-line-main small {
+.deck-train-card small {
   font-size: 11px;
   color: var(--muted);
   font-weight: 500;
@@ -1098,3 +645,155 @@
   white-space: nowrap;
 }
 
+/* Compact 2x2 Quick Jump Grid */
+.deck-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.deck-quick button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--pill) 65%, var(--surface));
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.deck-quick button:hover {
+  border-color: #2563eb;
+  background: var(--selected);
+  color: #2563eb;
+}
+
+/* 6. Map controls, scale bar & credits positioned cleanly with ZERO overlap */
+.radar:not(.mobile) .map-controls,
+.radar:not(.mobile) .maplibregl-ctrl-bottom-right {
+  right: 16px !important;
+  top: auto !important;
+  bottom: 24px !important;
+  transition: bottom 0.22s ease;
+}
+
+.radar:not(.mobile).desk-deck-open .map-controls,
+.radar:not(.mobile).desk-deck-open .maplibregl-ctrl-bottom-right {
+  bottom: 210px !important;
+}
+
+.radar:not(.mobile).desk-deck-collapsed .map-controls,
+.radar:not(.mobile).desk-deck-collapsed .maplibregl-ctrl-bottom-right {
+  bottom: 62px !important;
+}
+
+.radar:not(.mobile) .credits {
+  left: 92px;
+  right: auto;
+  bottom: 6px;
+  transition: bottom 0.22s ease, left 0.22s ease;
+}
+
+.radar:not(.mobile):not(.desk-drawer-closed) .credits {
+  left: 496px;
+}
+
+.radar:not(.mobile).desk-deck-open .credits {
+  bottom: 196px;
+}
+
+.radar:not(.mobile).desk-deck-collapsed .credits {
+  bottom: 52px;
+}
+
+.radar:not(.mobile) .map-scale {
+  left: 92px !important;
+  right: auto !important;
+  bottom: 26px !important;
+}
+
+.radar:not(.mobile).desk-deck-open .map-scale {
+  bottom: 216px !important;
+}
+
+.radar:not(.mobile).desk-deck-collapsed .map-scale {
+  bottom: 72px !important;
+}
+
+.radar:not(.mobile):not(.desk-drawer-closed) .map-scale {
+  left: 496px !important;
+}
+
+/* Bottom category legend when a non-home panel (like Delays/Search/Train) is open */
+.radar:not(.mobile) .legend {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: 16px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  padding: 5px 8px;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  z-index: 18;
+}
+
+.radar:not(.mobile):not(.desk-drawer-closed) .legend {
+  left: calc(480px + (100vw - 480px) / 2);
+  max-width: calc(100vw - 512px);
+  overflow-x: auto;
+}
+
+.radar:not(.mobile) .legend button {
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.radar:not(.mobile) .legend button.chosen {
+  background: #0f172a;
+  color: #fff;
+}
+
+/* 7. Accessible focus rings & reduced motion */
+.radar:not(.mobile) .desk-rail button:focus-visible,
+.radar:not(.mobile) .desk-float-search button:focus-visible,
+.radar:not(.mobile) .desk-deck button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar:not(.mobile) .desk-deck,
+  .radar:not(.mobile) .deck-hero-art img,
+  .radar:not(.mobile) .panel.desktop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Responsive tightening for smaller laptops */
+@media (max-width: 1180px) {
+  .deck-body {
+    grid-template-columns: 270px minmax(0, 1fr) 170px;
+  }
+  .deck-trains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deck-trains .deck-train-card:nth-child(3) {
+    display: none;
+  }
+  .float-search-trigger {
+    min-width: 170px;
+  }
+}

@@ -15,6 +15,7 @@ import { PassportPanel } from './ui/Passport'
 import { StationPanel } from './ui/StationPanel'
 import { LokoMenu } from './ui/LokoMenu'
 import { DesktopTopBar } from './ui/DesktopTopBar'
+import { DesktopBottomDeck } from './ui/DesktopBottomDeck'
 import { MobileTopBar, MobileBottomNav } from './ui/MobileAppBar'
 import { RideControls } from './ui/RideControls'
 import { Titlebar } from './ui/common'
@@ -181,7 +182,16 @@ export function App({
   const tracks = phase === 'ready'
   const a = useDashboard(phase, priority)
   const studio = a.three && (!!a.journey || a.angle !== 'free')
-  const [drawerOpen, setDrawerOpen] = useState(true)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [deckOpen, setDeckOpen] = useState(true)
+  const isDeskHome =
+    !a.small &&
+    a.page.kind === 'explore' &&
+    !a.selected &&
+    !a.station &&
+    !a.mystery.active &&
+    !a.passport.active &&
+    !a.delays.pins
   useEffect(() => {
     if (!a.small && (a.page.kind !== 'explore' || a.selected || a.station)) {
       setDrawerOpen(true)
@@ -194,6 +204,9 @@ export function App({
           'radar' +
           (a.small ? ' mobile' : '') +
           (!a.small && !drawerOpen ? ' desk-drawer-closed' : '') +
+          (isDeskHome && deckOpen ? ' desk-deck-open' : '') +
+          (isDeskHome && !deckOpen ? ' desk-deck-collapsed' : '') +
+          (isDeskHome ? ' desk-is-home' : '') +
           (a.three ? ' ride' : '') +
           (a.fullscreen ? ' cinema' : '') +
           (studio ? ' voyage' : '') +
@@ -262,9 +275,13 @@ export function App({
             <LokoMenu />
             {a.small && <MobileTopBar onFilter={() => a.show('filters')} />}
             {!a.small &&
+              !isDeskHome &&
               !a.mystery.active &&
               !a.passport.active &&
               (a.delays.pins ? <DelayKey /> : <Legend />)}
+            {isDeskHome && !drawerOpen && (
+              <DesktopBottomDeck open={deckOpen} onToggle={() => setDeckOpen((v) => !v)} />
+            )}
             <Panel />
             {a.small && <MobileBottomNav />}
           </>

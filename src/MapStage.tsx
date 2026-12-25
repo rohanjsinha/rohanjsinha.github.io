@@ -87,16 +87,14 @@ function padding(p: MapProps) {
     p.target.kind === 'passport' ||
     (p.target.kind === 'point' && p.target.results)
   return {
-    left: p.small ? 0 : 24,
+    left: p.small ? 0 : p.fullscreen ? 24 : p.drawerOpen ? 76 + width + 16 : 92,
     right: p.small
       ? fitted
         ? 51
         : 0
-      : p.fullscreen || p.drawerOpen === false
-        ? 24
-        : Math.min(width + 16, innerWidth * 0.48),
-    top: p.small ? 56 + p.safeTop : 56,
-    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : 72,
+      : 24,
+    top: p.small ? 56 + p.safeTop : 74,
+    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : p.drawerOpen ? 72 : 206,
   }
 }
 function initial(p: MapProps) {
