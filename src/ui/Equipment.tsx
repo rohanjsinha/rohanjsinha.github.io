@@ -30,22 +30,87 @@ export function SeatMapOnly({ r }: { r: Run }) {
   const a = useApp()
   const s = stock(t, r.fix)
   const listed = a.formations[t.num]
+  const [loading, setLoading] = useState(false)
+  const [none, setNone] = useState(false)
+  async function check() {
+    setLoading(true)
+    try {
+      const coaches = await checkFormation(t, r.day)
+      a.setFormations((prev) => ({ ...prev, [t.num]: coaches }))
+    } catch {
+      setNone(true)
+    } finally {
+      setLoading(false)
+    }
+  }
   const order = s.coaches ?? listed
+  const [coach, setCoach] = useState(0)
+  const [flip, setFlip] = useState(false)
+  const layout = flip ? order?.slice().reverse() : order
   const availableClasses = order
     ?.map((c) => coachCodeToClass(c))
     .filter((x): x is CoachClassCode => !!x)
     .filter((v, i, arr) => arr.indexOf(v) === i)
-  const firstReservedCoach = order?.find((c) => {
+  const firstReservedIdx = layout?.findIndex((c) => {
     const cls = coachCodeToClass(c)
     return cls && cls !== 'GN'
   })
+  const selectedCoachCode =
+    layout?.[coach] ?? (firstReservedIdx != null && firstReservedIdx >= 0 ? layout?.[firstReservedIdx] : order?.[0])
   const defaultClass: CoachClassCode = ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat)
     ? 'CC'
     : '3A'
   return (
     <div className="equipment" style={{ paddingTop: 6 }}>
+      {!order && !t.regional && t.group !== 7 && (
+        <button className="secondary wide" disabled={loading || none} onClick={check}>
+          <TrainFront size={15} />
+          {loading ? 'Checking formation…' : none ? 'No coach order returned' : 'Check coach order'}
+        </button>
+      )}
+      {layout?.length ? (
+        <div style={{ marginBottom: 4 }}>
+          <Heading title="Coach order">
+            <button
+              className="text-btn"
+              onClick={() => {
+                setFlip(!flip)
+                setCoach(layout.length - 1 - coach)
+              }}
+            >
+              Reverse view
+            </button>
+          </Heading>
+          <p className="note">
+            {listed && !s.coaches ? 'Listed by Loko. ' : ''}Usual order from {t.from}. Tap any coach
+            to open its seat map.
+          </p>
+          <div className="coach-grid">
+            {layout.map((c, i) => (
+              <button
+                key={i}
+                aria-pressed={coach === i}
+                title={coachName(c)}
+                onClick={() => setCoach(i)}
+                className={'coach ' + (coach === i ? 'chosen' : '')}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <div className="car-label">
+            <Cover frames={coachAlbum(layout[coach])} small />
+            <span>
+              {layout[coach]} · {coachName(layout[coach])}
+            </span>
+            <b>
+              {flip ? layout.length - coach : coach + 1} of {layout.length}
+            </b>
+          </div>
+        </div>
+      ) : null}
       <SeatMap
-        activeCoach={firstReservedCoach ?? order?.[0]}
+        activeCoach={selectedCoachCode}
         availableClasses={availableClasses}
         defaultClass={defaultClass}
       />
@@ -90,23 +155,8 @@ export function Equipment({ r }: { r: Run }) {
         ? example
         : archive
   const listed = a.formations[t.num]
-  const [loading, setLoading] = useState(false)
-  const [none, setNone] = useState(false)
-  async function check() {
-    setLoading(true)
-    try {
-      const coaches = await checkFormation(t, r.day)
-      a.setFormations((prev) => ({ ...prev, [t.num]: coaches }))
-    } catch {
-      setNone(true)
-    } finally {
-      setLoading(false)
-    }
-  }
   const order = s.coaches ?? listed
-  const [coach, setCoach] = useState(0)
-  const [flip, setFlip] = useState(false)
-  const layout = flip ? order?.slice().reverse() : order
+  const layout = order
   return (
     <div className="equipment">
       <Heading title={s.title}>
@@ -128,53 +178,6 @@ export function Equipment({ r }: { r: Run }) {
           <SourceLink href={classSource}>IRFCA class guide</SourceLink>
         </details>
       )}
-      {!order && !t.regional && t.group !== 7 && (
-        <button className="secondary wide" disabled={loading || none} onClick={check}>
-          <TrainFront size={15} />
-          {loading ? 'Checking formation…' : none ? 'No coach order returned' : 'Check coach order'}
-        </button>
-      )}
-      {layout?.length ? (
-        <div>
-          <Heading title="Coach order">
-            <button
-              className="text-btn"
-              onClick={() => {
-                setFlip(!flip)
-                setCoach(layout.length - 1 - coach)
-              }}
-            >
-              Reverse view
-            </button>
-          </Heading>
-          <p className="note">
-            {listed && !s.coaches ? 'Listed by Loko. ' : ''}Usual order from {t.from}. Formations
-            can change.
-          </p>
-          <div className="coach-grid">
-            {layout.map((c, i) => (
-              <button
-                key={i}
-                aria-pressed={coach === i}
-                title={coachName(c)}
-                onClick={() => setCoach(i)}
-                className={'coach ' + (coach === i ? 'chosen' : '')}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          <div className="car-label">
-            <Cover frames={coachAlbum(layout[coach])} small />
-            <span>
-              {layout[coach]} · {coachName(layout[coach])}
-            </span>
-            <b>
-              {flip ? layout.length - coach : coach + 1} of {layout.length}
-            </b>
-          </div>
-        </div>
-      ) : null}
       {s.source && <SourceLink href={s.source}>{s.sourceName}</SourceLink>}
       {!s.reference && s.title === 'WAP-7' && (
         <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>
@@ -183,8 +186,8 @@ export function Equipment({ r }: { r: Run }) {
         <Heading title="Coach types & ticket classes" />
         <p className="note" style={{ marginTop: 0 }}>
           {layout?.length
-            ? 'Highlighted classes are present in this train’s coach position above.'
-            : 'Tap “Check coach order” above to load this train’s coach position and highlight its classes.'}
+            ? 'Highlighted classes are present in this train’s coach position.'
+            : 'Use “Check coach order” in the Seat map tab to load this train’s coach position and highlight its classes.'}
         </p>
         <div
           style={{
