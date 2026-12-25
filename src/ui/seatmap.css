@@ -410,3 +410,310 @@
   line-height: 1.4;
   padding: 0 2px;
 }
+
+/* ===== Coach Position Coupled Rail Strip (Light Theme) ===== */
+.coachpos-card {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coachpos-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.coachpos-head strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.coachpos-head small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.coachpos-rev {
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+
+.coachpos-rev:hover {
+  background: #dbeafe;
+}
+
+.coachpos-rev:active {
+  transform: scale(0.95);
+}
+
+.coachpos-dir {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0 2px;
+}
+
+.coachpos-track-wrap {
+  position: relative;
+  overflow-x: auto;
+  padding: 6px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.coachpos-track-wrap::-webkit-scrollbar {
+  height: 4px;
+}
+
+.coachpos-track-wrap::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+
+.coachpos-rail {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  min-width: 100%;
+  padding-bottom: 5px;
+  border-bottom: 2.5px solid #94a3b8;
+  background-image: repeating-linear-gradient(
+    to right,
+    #cbd5e1 0px,
+    #cbd5e1 3px,
+    transparent 3px,
+    transparent 12px
+  );
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+.coachpos-coupler {
+  width: 6px;
+  height: 3px;
+  background: #64748b;
+  margin-bottom: 13px;
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+.coachpos-car {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 38px;
+  border-radius: 7px 7px 4px 4px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 6px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  margin-bottom: 4px;
+  overflow: visible;
+}
+
+.coachpos-car::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 5px 5px 0 0;
+  background: var(--car-accent, #64748b);
+}
+
+/* Twin bogie wheels resting on the rail */
+.coachpos-wheels {
+  position: absolute;
+  bottom: -6px;
+  left: 7px;
+  right: 7px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.coachpos-wheels i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #334155;
+  border: 1.5px solid #e2e8f0;
+  display: block;
+}
+
+.coachpos-car b {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.coachpos-car small {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #64748b;
+  line-height: 1;
+}
+
+.coachpos-car:hover {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+.coachpos-car.is-active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), 0 4px 10px rgba(37, 99, 235, 0.18);
+  transform: translateY(-3px);
+  z-index: 2;
+}
+
+.coachpos-car.is-active small {
+  color: #1d4ed8;
+}
+
+/* Locomotive nose styling */
+.coachpos-car.is-engine {
+  min-width: 48px;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border-color: #991b1b;
+  color: #ffffff;
+  border-radius: 14px 7px 4px 4px;
+  cursor: default;
+}
+
+.coachpos-car.is-engine.is-flipped {
+  border-radius: 7px 14px 4px 4px;
+}
+
+.coachpos-car.is-engine::before {
+  display: none;
+}
+
+.coachpos-car.is-engine small {
+  color: #fecaca;
+}
+
+/* Class accent stripe variables */
+.cp-1A { --car-accent: #4f46e5; }
+.cp-2A { --car-accent: #1d4ed8; }
+.cp-3A { --car-accent: #0284c7; }
+.cp-3E { --car-accent: #0891b2; }
+.cp-EC,
+.cp-CC { --car-accent: #0d9488; }
+.cp-SL { --car-accent: #16a34a; }
+.cp-2S { --car-accent: #d97706; }
+.cp-PC { --car-accent: #ea580c; }
+.cp-GN { --car-accent: #64748b; }
+
+.coachpos-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  padding: 0 2px;
+}
+
+.coachpos-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.coachpos-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.coachpos-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.coachpos-banner-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.coachpos-banner-text strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1e3a8a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coachpos-banner-text small {
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.coachpos-pos-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
