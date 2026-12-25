@@ -1,4 +1,20 @@
-import { Bookmark, Compass, LayoutGrid, LocateFixed, Search, SlidersHorizontal } from 'lucide-react'
+import {
+  Activity,
+  Bookmark,
+  Clock,
+  Compass,
+  Info,
+  Layers,
+  LayoutGrid,
+  LocateFixed,
+  MapPin,
+  Route,
+  Search,
+  SlidersHorizontal,
+  Ticket,
+} from 'lucide-react'
+import { name, point } from '../core/catalog'
+import { clock } from '../core/time'
 import { useApp } from './controller'
 import './mobile-app.css'
 
@@ -8,8 +24,13 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
   const countLabel =
     count >= 1000 ? `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(count)
 
+  const openTool = (cat: string) =>
+    window.dispatchEvent(new CustomEvent('trainnow:open-tools', { detail: cat }))
+
+  const activeStation = a.page.kind === 'near' ? a.page.label : ''
+
   return (
-    <header className="mapp-top" aria-label="TrainNow search bar">
+    <header className="mapp-top" aria-label="TrainNow search and quick actions">
       <div className="mapp-search-pill">
         <button
           type="button"
@@ -32,10 +53,11 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
           }}
         >
           <Search size={17} className="mapp-search-ico" />
-          <span>Search train, station, PNR…</span>
+          <span>Search train or station</span>
         </button>
 
-        <span
+        <button
+          type="button"
           className="mapp-live-chip"
           title={`${count} trains currently shown`}
           onClick={() => {
@@ -45,7 +67,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
         >
           <i className="mapp-live-dot" />
           {countLabel}
-        </span>
+        </button>
 
         <button
           type="button"
@@ -55,6 +77,67 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
         >
           <SlidersHorizontal size={18} />
           {a.filtered && <span className="mapp-filter-dot" />}
+        </button>
+      </div>
+
+      {/* Google Maps-style floating quick-action chips (keeps Layers/Time/PNR/Stations 1-tap on mobile) */}
+      <div className="mapp-chip-row" role="toolbar" aria-label="Quick map actions">
+        <button type="button" className="mapp-chip mapp-chip-accent" onClick={() => openTool('pnr')}>
+          <Ticket size={14} />
+          PNR
+        </button>
+
+        <button type="button" className="mapp-chip" onClick={() => a.show('layers')}>
+          <Layers size={14} />
+          Layers
+        </button>
+
+        <button type="button" className="mapp-chip" onClick={() => a.show('clock')}>
+          <Clock size={14} />
+          {clock(a.now)}
+        </button>
+
+        <button
+          type="button"
+          className="mapp-chip"
+          onClick={() => a.navigate({ kind: 'between' }, { snap: 'full' })}
+        >
+          <Route size={14} />
+          Routes
+        </button>
+
+        <button
+          type="button"
+          className={'mapp-chip' + (activeStation === name('PNBE') ? ' is-active' : '')}
+          onClick={() => {
+            a.pin(point('PNBE'), name('PNBE'))
+            a.setSnap('half')
+          }}
+        >
+          <MapPin size={14} />
+          PNBE
+        </button>
+
+        <button
+          type="button"
+          className={'mapp-chip' + (activeStation === name('ARA') ? ' is-active' : '')}
+          onClick={() => {
+            a.pin(point('ARA'), name('ARA'))
+            a.setSnap('half')
+          }}
+        >
+          <MapPin size={14} />
+          ARA
+        </button>
+
+        <button type="button" className="mapp-chip" onClick={() => openTool('service')}>
+          <Activity size={14} />
+          Status
+        </button>
+
+        <button type="button" className="mapp-chip" onClick={() => a.show('about')}>
+          <Info size={14} />
+          About
         </button>
       </div>
     </header>
