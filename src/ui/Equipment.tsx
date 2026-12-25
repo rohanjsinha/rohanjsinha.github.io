@@ -25,6 +25,34 @@ const TICKET_CLASSES = [
   { code: 'GN', label: 'General', facility: 'Unreserved · First-come open seating coach', match: (c: string) => /^(GN|GEN|GS|UR|SLR|EOG)/i.test(c) },
 ]
 
+export function SeatMapOnly({ r }: { r: Run }) {
+  const t = r.train
+  const a = useApp()
+  const s = stock(t, r.fix)
+  const listed = a.formations[t.num]
+  const order = s.coaches ?? listed
+  const availableClasses = order
+    ?.map((c) => coachCodeToClass(c))
+    .filter((x): x is CoachClassCode => !!x)
+    .filter((v, i, arr) => arr.indexOf(v) === i)
+  const firstReservedCoach = order?.find((c) => {
+    const cls = coachCodeToClass(c)
+    return cls && cls !== 'GN'
+  })
+  const defaultClass: CoachClassCode = ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat)
+    ? 'CC'
+    : '3A'
+  return (
+    <div className="equipment" style={{ paddingTop: 6 }}>
+      <SeatMap
+        activeCoach={firstReservedCoach ?? order?.[0]}
+        availableClasses={availableClasses}
+        defaultClass={defaultClass}
+      />
+    </div>
+  )
+}
+
 export function Equipment({ r }: { r: Run }) {
   const t = r.train
   const a = useApp()
@@ -123,18 +151,6 @@ export function Equipment({ r }: { r: Run }) {
           </div>
         </div>
       ) : null}
-      <SeatMap
-        activeCoach={layout?.[coach]}
-        availableClasses={
-          layout
-            ?.map((c) => coachCodeToClass(c))
-            .filter((x): x is CoachClassCode => !!x)
-            .filter((v, i, arr) => arr.indexOf(v) === i)
-        }
-        defaultClass={
-          ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat) ? 'CC' : '3A'
-        }
-      />
       {s.source && <SourceLink href={s.source}>{s.sourceName}</SourceLink>}
       {!s.reference && s.title === 'WAP-7' && (
         <SourceLink href={classSource}>IRFCA · Class guide</SourceLink>

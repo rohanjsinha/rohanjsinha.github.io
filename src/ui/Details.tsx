@@ -34,7 +34,7 @@ import { spriteUrl } from '../markers'
 import { Back, More, iconStyle } from './common'
 import { useApp } from './controller'
 import { enquiryUrl, delayTone, readable, SourceLink } from './detailParts'
-import { Equipment } from './Equipment'
+import { Equipment, SeatMapOnly } from './Equipment'
 import { TrainStats } from './TrainStats'
 import { Story } from './Story'
 
@@ -726,9 +726,14 @@ export function TrainPanel() {
       ) : tab === 'stats' ? (
         <TrainStats r={r} />
       ) : tab === 'info' ? (
-        <TrainInfo r={r} />
+        <>
+          <TrainInfo r={r} />
+          <div style={{ marginTop: 14 }}>
+            <Equipment r={r} />
+          </div>
+        </>
       ) : (
-        <Equipment r={r} />
+        <SeatMapOnly r={r} />
       )}
     </>
   )
