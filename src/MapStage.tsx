@@ -79,7 +79,7 @@ function padding(p: MapProps) {
       bottom: p.fullscreen ? 0 : compact ? 102 : p.small ? 176 : 154,
     }
   }
-  const width = innerWidth > 1050 ? 390 : innerWidth > 855 ? 354 : 320
+  const width = innerWidth > 960 ? 408 : 340
   // Keep both ends of a route and the selected train away from the row of
   // location controls on the right, including when the panel changes height.
   const fitted =
@@ -94,9 +94,9 @@ function padding(p: MapProps) {
         : 0
       : p.fullscreen || p.drawerOpen === false
         ? 24
-        : Math.min(width + 24, innerWidth * 0.48),
-    top: p.small ? 56 + p.safeTop : 76,
-    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : 78,
+        : Math.min(width + 16, innerWidth * 0.48),
+    top: p.small ? 56 + p.safeTop : 56,
+    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : 72,
   }
 }
 function initial(p: MapProps) {

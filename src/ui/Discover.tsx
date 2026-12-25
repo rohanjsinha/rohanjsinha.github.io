@@ -8,9 +8,7 @@ import {
   Landmark,
   LocateFixed,
   Route,
-  Search,
   Shuffle,
-  SlidersHorizontal,
   Sparkles,
   TrendingUp,
   Tickets,
@@ -87,49 +85,15 @@ function Explore() {
             </p>
           </div>
 
-          <div className="ed-search-row">
-            <button
-              type="button"
-              className="ed-search-pill"
-              onClick={() => a.find()}
-              aria-label="Search train number, station, or route"
-            >
-              <Search size={15} />
-              <span>Search train, station…</span>
-            </button>
-            <button
-              type="button"
-              className="ed-filter-btn"
-              onClick={() => a.show('filters')}
-              title="Filters"
-              aria-label="Filters"
-            >
-              <SlidersHorizontal size={15} />
-            </button>
-          </div>
-
-          <div className="ed-pills" role="tablist" aria-label="Quick sections">
-            <button
-              type="button"
-              className="ed-pill is-active"
-              onClick={() => a.choose({ kind: 'explore' })}
-            >
-              Explore
-            </button>
-            <button
-              type="button"
-              className="ed-pill"
-              onClick={() => a.choose({ kind: 'near' })}
-            >
-              Nearby
-            </button>
-            <button type="button" className="ed-pill" onClick={() => a.showDelays()}>
-              Delays
-            </button>
-            <button type="button" className="ed-pill" onClick={a.openPassport}>
-              Passport
-            </button>
-          </div>
+          <button
+            type="button"
+            className="ed-between-btn"
+            onClick={() => a.navigate({ kind: 'between' })}
+          >
+            <Route size={15} />
+            <span>Trains between two stations</span>
+            <ChevronRight size={15} />
+          </button>
 
           {hero && (
             <button
@@ -185,70 +149,91 @@ function Explore() {
           )}
 
           {list.length > 1 && (
-            <div className="ed-hairlines">
-              {list.slice(1, 5).map((r) => {
-                const late = !!r.fix?.delay && r.fix.delay > 0
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    className="ed-line-row"
-                    onClick={() => a.select(r.train, r.day)}
-                  >
-                    <strong>
-                      {r.train.num} {r.train.name}
-                    </strong>
-                    <span className={late ? 'is-late' : 'is-ok'}>
-                      {late ? `+${r.fix?.delay}m delay` : `● ${speedText(r)}`}
-                    </span>
-                  </button>
-                )
-              })}
+            <div className="ed-board-wrap">
+              <div className="ed-board-head">
+                <span>Live departures</span>
+                <button
+                  type="button"
+                  className="ed-surprise"
+                  onClick={surprise}
+                  title="Pick a train at random"
+                >
+                  <Shuffle size={12} /> Surprise
+                </button>
+              </div>
+              <div className="ed-hairlines">
+                {list.slice(1, 5).map((r) => {
+                  const late = !!r.fix?.delay && r.fix.delay > 0
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className="ed-line-row"
+                      onClick={() => a.select(r.train, r.day)}
+                    >
+                      <span className="ed-line-num">{r.train.num}</span>
+                      <span className="ed-line-main">
+                        <strong>{r.train.name}</strong>
+                        <small>
+                          {r.train.from} → {r.train.to}
+                        </small>
+                      </span>
+                      <span className={late ? 'is-late' : 'is-ok'}>
+                        {late ? `+${r.fix?.delay}m` : speedText(r)}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           )}
         </section>
       )}
-      <Heading
-        title={
-          a.filtered
-            ? a.allowed.length === 1
-              ? groups[a.allowed[0]].name
-              : 'Matching trains'
-            : 'On the move'
-        }
-      >
-        {a.filtered ? (
-          <button className="text-btn" onClick={a.clearFilters}>
-            Clear filters
-          </button>
-        ) : (
-          <button
-            title="Pick a train at random"
-            aria-label="Surprise me"
-            className="text-btn"
-            onClick={surprise}
-          >
-            <Shuffle size={13} /> Surprise me
-          </button>
-        )}
-      </Heading>
-      <div className="rows">
-        {list.slice(0, limit).map((r) => (
-          <Row key={r.id} r={r} featured />
-        ))}
-        {!list.length && (
-          <Hint
-            title="No matching trains"
-            action={
-              <button className="primary" onClick={a.clearFilters}>
-                Show all trains
-              </button>
+      {(a.small || a.filtered) && (
+        <>
+          <Heading
+            title={
+              a.filtered
+                ? a.allowed.length === 1
+                  ? groups[a.allowed[0]].name
+                  : 'Matching trains'
+                : 'On the move'
             }
           >
-            Try another service type or time.
-          </Hint>
-        )}
-      </div>
+            {a.filtered ? (
+              <button className="text-btn" onClick={a.clearFilters}>
+                Clear filters
+              </button>
+            ) : (
+              <button
+                title="Pick a train at random"
+                aria-label="Surprise me"
+                className="text-btn"
+                onClick={surprise}
+              >
+                <Shuffle size={13} /> Surprise me
+              </button>
+            )}
+          </Heading>
+          <div className="rows">
+            {list.slice(0, limit).map((r) => (
+              <Row key={r.id} r={r} featured />
+            ))}
+            {!list.length && (
+              <Hint
+                title="No matching trains"
+                action={
+                  <button className="primary" onClick={a.clearFilters}>
+                    Show all trains
+                  </button>
+                }
+              >
+                Try another service type or time.
+              </Hint>
+            )}
+          </div>
+        </>
+      )}
       {a.filtered && (
         <More
           count={list.length - limit}

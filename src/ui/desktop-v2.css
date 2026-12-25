@@ -14,27 +14,23 @@
   display: none !important;
 }
 
-/* 1. Full-Width Floating Top Command Navbar (Option A) */
+/* 1. Solid Flush Full-Width Top Command Header (Command Studio) */
 .radar:not(.mobile) .desk-topbar {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  right: 14px;
-  height: 54px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
   z-index: 20;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px 0 14px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
-  box-shadow:
-    0 12px 32px rgba(8, 22, 42, 0.13),
-    0 2px 6px rgba(8, 22, 42, 0.05),
-    inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent);
+  padding: 0 16px 0 18px;
+  border-radius: 0;
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--stroke);
+  box-shadow: none;
 }
 
 .desk-brand {
@@ -231,52 +227,49 @@
   color: #fff;
 }
 
-/* 2. Reposition LokoMenu Tool Strip cleanly under top-left navbar (zero overlap) */
+/* 2. Dock LokoMenu Tool Strip cleanly at bottom-left inside the map canvas */
 .radar:not(.mobile) .loko-top-nav {
-  top: 76px;
-  left: 14px;
+  top: auto;
+  bottom: 70px;
+  left: 16px;
   right: auto;
   justify-content: flex-start;
-  max-width: calc(100vw - 420px);
+  max-width: calc(100vw - 440px);
 }
 
 .radar:not(.mobile).desk-drawer-closed .loko-top-nav {
-  max-width: calc(100vw - 28px);
+  max-width: calc(100vw - 32px);
 }
 
 .radar:not(.mobile) .loko-nav-strip {
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 4px 6px;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
-  box-shadow: 0 10px 26px rgba(8, 22, 42, 0.12);
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 4px 16px rgba(8, 22, 42, 0.1);
 }
 
-/* 3. Collapsible Right Inspector Drawer (Option A) */
+/* 3. Flush Full-Height Right Inspector Pane (Command Studio) */
 .radar:not(.mobile) .panel.desktop {
-  top: 76px;
-  right: 14px;
+  top: 56px;
+  right: 0;
   left: auto;
-  bottom: 78px;
-  width: 374px;
-  max-height: calc(100vh - 154px);
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid color-mix(in srgb, var(--stroke) 90%, transparent);
-  box-shadow:
-    0 20px 50px rgba(8, 22, 42, 0.16),
-    0 4px 12px rgba(8, 22, 42, 0.06),
-    inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent);
+  bottom: 0;
+  width: 408px;
+  max-height: none;
+  border-radius: 0;
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-left: 1px solid var(--stroke);
+  box-shadow: none;
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .radar:not(.mobile).desk-drawer-closed .panel.desktop {
-  transform: translateX(calc(100% + 28px));
+  transform: translateX(100%);
   opacity: 0;
   pointer-events: none;
 }
@@ -397,27 +390,31 @@
   color: var(--blue);
 }
 
-/* 5. Centered Floating Bottom Category Dock (Option B) */
+/* 5. Docked Bottom Category Bar (centered inside open map canvas) */
 .radar:not(.mobile) .legend {
   position: absolute;
-  left: 50%;
+  left: calc((100vw - 408px) / 2);
   right: auto;
-  bottom: 18px;
+  bottom: 16px;
   transform: translateX(-50%);
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 440px);
   overflow-x: auto;
   scrollbar-width: none;
-  border-radius: 999px;
-  padding: 6px 10px;
-  gap: 4px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid color-mix(in srgb, var(--stroke) 85%, transparent);
-  box-shadow:
-    0 14px 36px rgba(8, 22, 42, 0.16),
-    inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent);
+  border-radius: 12px;
+  padding: 5px 8px;
+  gap: 3px;
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--stroke);
+  box-shadow: 0 6px 20px rgba(8, 22, 42, 0.12);
   z-index: 18;
+  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar:not(.mobile).desk-drawer-closed .legend {
+  left: 50%;
+  max-width: calc(100vw - 32px);
 }
 
 .radar:not(.mobile) .legend::-webkit-scrollbar {
@@ -425,32 +422,34 @@
 }
 
 .radar:not(.mobile) .legend button {
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
   font-weight: 650;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
-}
-
-.radar:not(.mobile) .legend button:hover {
-  transform: translateY(-1px);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .radar:not(.mobile) .legend button.chosen {
   background: var(--blue);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(11, 99, 229, 0.28);
+  box-shadow: none;
 }
 
 .radar:not(.mobile) .legend button.chosen i {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.78);
 }
 
-/* Keep map controls & attribution clear of top navbar & centered bottom dock */
+/* Keep scale bar & attribution cleanly stacked bottom-left, never overlapping bottom dock */
 .radar:not(.mobile) .credits {
   left: 16px;
   right: auto;
   bottom: 6px;
+}
+
+.radar:not(.mobile) .map-scale {
+  left: 16px !important;
+  right: auto !important;
+  bottom: 26px !important;
 }
 
 @media (max-width: 1120px) {
@@ -907,12 +906,12 @@
   flex: 1 1 auto;
 }
 
-/* Live Screenshot Audit Fixes (zero overlap, zero clipping, crisp 1-line layout) */
+/* Keep map zoom/locate buttons clear of flush 408px right pane */
 .radar:not(.mobile):not(.desk-drawer-closed) .map-controls {
-  right: 404px !important;
+  right: 424px !important;
   bottom: 86px !important;
   top: auto !important;
-  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .radar:not(.mobile).desk-drawer-closed .map-controls {
@@ -921,27 +920,9 @@
   top: auto !important;
 }
 
-.radar:not(.mobile) .ed-search-pill {
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.radar:not(.mobile) .ed-search-pill span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.radar:not(.mobile) .ed-pills {
-  justify-content: space-between;
-  gap: 5px;
-}
-
-.radar:not(.mobile) .ed-pill {
-  flex: 1 0 auto;
-  text-align: center;
-  padding: 6px 10px;
-  font-size: 11.5px;
+.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-top-right,
+.radar:not(.mobile):not(.desk-drawer-closed) .maplibregl-ctrl-bottom-right {
+  right: 424px !important;
 }
 
 .radar:not(.mobile) .ed-train-art {
@@ -977,3 +958,143 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Command Studio CTA: Trains between two stations */
+.radar:not(.mobile) .ed-between-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--pill) 65%, var(--surface));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.radar:not(.mobile) .ed-between-btn span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar:not(.mobile) .ed-between-btn:hover {
+  border-color: var(--blue);
+  background: var(--selected);
+  color: var(--blue);
+}
+
+/* Command Studio Tabular Live Departures Board */
+.radar:not(.mobile) .ed-board-wrap {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.radar:not(.mobile) .ed-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--pill) 70%, var(--surface));
+  border-bottom: 1px solid var(--stroke);
+}
+
+.radar:not(.mobile) .ed-board-head > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.radar:not(.mobile) .ed-surprise {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.radar:not(.mobile) .ed-surprise:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.radar:not(.mobile) .ed-board-wrap .ed-hairlines {
+  margin-top: 0;
+}
+
+.radar:not(.mobile) .ed-board-wrap .ed-line-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
+  transition: background 0.12s ease;
+}
+
+.radar:not(.mobile) .ed-board-wrap .ed-line-row:last-child {
+  border-bottom: 0;
+}
+
+.radar:not(.mobile) .ed-board-wrap .ed-line-row:hover {
+  padding-left: 12px;
+  background: color-mix(in srgb, var(--blue) 6%, var(--surface));
+}
+
+.radar:not(.mobile) .ed-line-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  padding: 3px 6px;
+  border-radius: 5px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.radar:not(.mobile) .ed-line-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.radar:not(.mobile) .ed-line-main strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar:not(.mobile) .ed-line-main small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
