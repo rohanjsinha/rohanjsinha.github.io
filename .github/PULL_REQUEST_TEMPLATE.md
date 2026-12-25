@@ -1,4 +1,4 @@
-## What changes for someone using TrainRadar?
+## What changes for someone using TrainNow?
 
 Include a train number, station code or public link if useful. Link the issue or source.
 

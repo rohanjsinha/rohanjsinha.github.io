@@ -10,7 +10,7 @@ body:
     id: reproduce
     attributes:
       label: How can we reproduce it?
-      description: Include a public TrainRadar link or train number, the date and time in IST, and the steps you took.
+      description: Include a public TrainNow link or train number, the date and time in IST, and the steps you took.
     validations:
       required: true
   - type: textarea

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { prepare } from '../scripts/keep-assets.mjs'
 
 test('updates preserve lazy assets for existing tabs without recirculating old files', () => {
-  const temp = mkdtempSync(join(tmpdir(), 'trainradar-build-'))
+  const temp = mkdtempSync(join(tmpdir(), 'trainnow-build-'))
   try {
     const cache = join(temp, 'cache')
     function make(i) {

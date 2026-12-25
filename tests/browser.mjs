@@ -135,7 +135,7 @@ async function exercise(browser, engine, small) {
       ctx.drawImage(img, 0, 0, 720, 720)
       return window.jsQR(ctx.getImageData(0, 0, 720, 720).data, 720, 720)?.data
     }, png)
-    assert.equal(url, 'https://trainradar.co.in/' + expected)
+    assert.equal(url, 'https://rohanjsinha.github.io/' + expected)
     await snap('card-' + (new URL(url).searchParams.keys().next().value || 'map'))
     await click('dialog [aria-label="Close menu"]')
     await absent('dialog')
@@ -168,7 +168,7 @@ async function exercise(browser, engine, small) {
     await page.unroute('**/data/snapshot.json')
     assert.equal(
       await loc(small ? '.pocket .brand-name' : '.identity .brand-name').textContent(),
-      'TrainRadar',
+      'TrainNow',
     )
     if (small) {
       for (const width of [320, 360, 381, 390, 430]) {
@@ -194,8 +194,8 @@ async function exercise(browser, engine, small) {
       await click('.mini-brand')
       await visible('.dialog.about')
       const creator = loc('.dialog.about .about-id a')
-      assert.equal(await creator.textContent(), 'Sarthak Aggarwal')
-      assert.equal(await creator.getAttribute('href'), 'https://x.com/_sarthak4')
+      assert.equal(await creator.textContent(), '@rohanjsinha')
+      assert.equal(await creator.getAttribute('href'), 'https://x.com/rohanjsinha')
       await press('Escape')
       await click('.pocket .count')
       await visible('.dialog.counts')
@@ -204,7 +204,7 @@ async function exercise(browser, engine, small) {
     if (liveTiles) await page.waitForLoadState('networkidle', { timeout: 20000 })
     await snap('home')
     if (small) await click('.mini-brand')
-    await click('[aria-label="Share TrainRadar"]')
+    await click('[aria-label="Share TrainNow"]')
     await card('')
     await click('.search-btn')
     const input = loc('input[aria-label="Search trains or stations"]')

@@ -304,8 +304,8 @@ async function features(browser, engine, width) {
     await checkTicket(
       '.result-preview img',
       '.result-links [download]',
-      'TrainRadar-mystery-2026-12-17.png',
-      'https://trainradar.co.in/?mystery=2026-12-17',
+      'TrainNow-mystery-2026-12-17.png',
+      'https://rohanjsinha.github.io/?mystery=2026-12-17',
       'ticket',
     )
     await snap('export')

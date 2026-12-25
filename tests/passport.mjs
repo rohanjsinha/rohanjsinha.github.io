@@ -134,8 +134,8 @@ export async function passportChecks({
   await checkTicket(
     'img.rail-ticket',
     '.railTicket a[download]',
-    'TrainRadar-2026-Rail-Passport.png',
-    'https://trainradar.co.in/?passport=1',
+    'TrainNow-2026-Rail-Passport.png',
+    'https://rohanjsinha.github.io/?passport=1',
     'passport-ticket',
   )
   await snap('passport-share')

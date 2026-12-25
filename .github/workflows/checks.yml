@@ -1,4 +1,4 @@
-name: Check TrainRadar
+name: Check TrainNow
 
 on:
   pull_request:

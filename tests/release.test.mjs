@@ -34,7 +34,7 @@ test('private working files and embedded local details stay out of the public tr
 })
 
 test('the sharing check catches a sensitive staged copy without printing its value', () => {
-  const root = mkdtempSync(join(tmpdir(), 'trainradar-git-test-'))
+  const root = mkdtempSync(join(tmpdir(), 'trainnow-git-test-'))
   try {
     const git = (...args) => execFileSync('git', args, { cwd: root })
     git('init', '-q')
@@ -76,7 +76,7 @@ test('documentation links must match the case and paths that Git publishes', () 
 })
 
 test('map setup rejects corrupted bytes before writing any layers', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'trainradar-map-test-'))
+  const dir = mkdtempSync(join(tmpdir(), 'trainnow-map-test-'))
   try {
     mkdirSync(join(dir, 'public/data'), { recursive: true })
     mkdirSync(join(dir, 'src'))

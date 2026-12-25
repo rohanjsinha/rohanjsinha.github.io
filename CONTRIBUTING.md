@@ -1,8 +1,8 @@
-# Contributing to TrainRadar
+# Contributing to TrainNow
 
 Start with a small change someone can try on the map. A clear example from a station you know is as useful as a code change.
 
-TrainRadar welcomes [issues](https://github.com/CodeSarthak/trainradar/issues/new/choose) and pull requests. Please open an issue to discuss big changes before starting. Small corrections and focused fixes can go straight to a pull request.
+TrainNow welcomes [issues](https://github.com/rohanjsinha/rohanjsinha.github.io/issues/new/choose) and pull requests. Please open an issue to discuss big changes before starting. Small corrections and focused fixes can go straight to a pull request.
 
 Contribute original code and software documentation under the [MIT License](LICENSE). For data, photos or other assets, include the source, reuse terms and attribution. See the [copyright and third-party notices](NOTICE.md).
 
@@ -10,8 +10,8 @@ Contribute original code and software documentation under the [MIT License](LICE
 
 | If you know… | A useful contribution |
 | --- | --- |
-| A station or service | Suggest a [railway story](docs/roadmap.md#1-railway-stories) with a train number or station code, a primary source and one place on the map to open. |
-| Local languages | Check a nameboard and search aliases. Include the local spelling, transliteration and a public source. See [station name corrections](scripts/README.md#correct-a-station-name). |
+| A station or service | Suggest a railway story with a train number or station code, a primary source and one place on the map to open. |
+| Local languages | Check a nameboard and search aliases. Include the local spelling, transliteration and a public source. |
 | Timetables | Give the number, **origin date**, station, observed event and IST time. Include the source and distinguish scheduled, expected and reported times. |
 | Maps or 3D | Name the route, direction, camera and nearest station. Check whether detailed scenery loaded in **About this view**. |
 | Accessibility or design | Try a phone-sized window, keyboard navigation and reduced motion. Record the shortest steps that reproduce the issue. |
@@ -22,7 +22,7 @@ Use a public station as the test location. Remove coordinates of homes, private 
 
 ## Local development
 
-Use [Node.js 24](https://nodejs.org/) and npm. To submit a pull request, fork [TrainRadar](https://github.com/CodeSarthak/trainradar), clone your fork and create a branch. Run the following commands from the project root after reading the [map terms](docs/map-data.md).
+Use [Node.js 24](https://nodejs.org/) and npm. To submit a pull request, fork [TrainNow](https://github.com/rohanjsinha/rohanjsinha.github.io), clone your fork and create a branch. Run the following commands from the project root.
 
 ```sh
 npm ci
@@ -30,12 +30,12 @@ npm run setup:map
 npm run dev
 ```
 
-The [architecture guide](docs/architecture.md) maps each visible feature to its files. No credentials are needed. Use the sample timetable and local photos. Keep raw imports, generated scenes, browser profiles and any personal settings out of Git.
+No credentials are needed. Use the sample timetable and local photos. Keep raw imports, generated scenes, browser profiles and any personal settings out of Git.
 
 - Keep changes focused. For a new behaviour, include a test that demonstrates it. Preserve the project’s two-space TypeScript style, single quotes and explicit types at module boundaries.
 - Keep time calculations in [time.ts](src/core/time.ts). A train number alone does not identify an overnight run. Use the origin day as well.
 - Keep animation independent of network requests. Use fixtures in tests. A stale or missing report must leave the timetable usable.
-- Update the source of generated assets. For photos, record the photographer, original link and licence in [photographs.json](src/core/photographs.json), include the correctly sized local files and run `npm run credits`. For railway data and Blender exports see the [rebuild guide](scripts/README.md).
+- Update the source of generated assets. For photos, record the photographer, original link and licence in [photographs.json](src/core/photographs.json), include the correctly sized local files and run `npm run credits`.
 - For a [railway story](src/core/stories.json), link a reliable source, use the exact station code or service numbers and check the route in both directions. Write the story in your own words. For a [photo clue](src/core/mystery.json), include a sourced story for the reveal and a description that works without the image. Check that the crop hides the station name at every size.
 
 ## Test the change
