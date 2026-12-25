@@ -12,7 +12,57 @@
   gap: 10px;
 }
 
-/* Hero Finder Card */
+.seatmap-compact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.seatmap-compact-head strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.seatmap-compact-head small {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.seatmap-coach-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  white-space: nowrap;
+}
+
+.seatmap-hero-close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seatmap-hero-close:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* Hero Finder Card (shown only when a seat is clicked or searched) */
 .seatmap-hero {
   border-radius: 15px;
   padding: 13px 14px;

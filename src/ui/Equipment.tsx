@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { TrainFront, Users } from 'lucide-react'
 import { type Run } from '../core/motion'
 import { dayLabel } from '../core/time'
@@ -46,17 +46,25 @@ export function SeatMapOnly({ r }: { r: Run }) {
   const order = s.coaches ?? listed
   const [coach, setCoach] = useState(0)
   const [flip, setFlip] = useState(false)
+  const [autoPicked, setAutoPicked] = useState(false)
   const layout = flip ? order?.slice().reverse() : order
+  useEffect(() => {
+    if (!order?.length || autoPicked) return
+    const idx = order.findIndex((c) => {
+      const cls = coachCodeToClass(c)
+      return cls && cls !== 'GN'
+    })
+    setCoach(idx >= 0 ? idx : 0)
+    setAutoPicked(true)
+  }, [order, autoPicked])
   const availableClasses = order
     ?.map((c) => coachCodeToClass(c))
     .filter((x): x is CoachClassCode => !!x)
     .filter((v, i, arr) => arr.indexOf(v) === i)
-  const firstReservedIdx = layout?.findIndex((c) => {
-    const cls = coachCodeToClass(c)
-    return cls && cls !== 'GN'
-  })
-  const selectedCoachCode =
-    layout?.[coach] ?? (firstReservedIdx != null && firstReservedIdx >= 0 ? layout?.[firstReservedIdx] : order?.[0])
+  const selectedCoachCode = layout?.[coach] ?? order?.[0]
+  const coachPosLabel = layout?.length
+    ? `${flip ? layout.length - coach : coach + 1}/${layout.length}`
+    : undefined
   const defaultClass: CoachClassCode = ['SHT', 'JSH', 'VNDB', 'VNDM', 'TEJ'].includes(t.cat)
     ? 'CC'
     : '3A'
@@ -83,7 +91,7 @@ export function SeatMapOnly({ r }: { r: Run }) {
           </Heading>
           <p className="note">
             {listed && !s.coaches ? 'Listed by Loko. ' : ''}Usual order from {t.from}. Tap any coach
-            to open its seat map.
+            to reflect its seat map below.
           </p>
           <div className="coach-grid">
             {layout.map((c, i) => (
@@ -111,6 +119,7 @@ export function SeatMapOnly({ r }: { r: Run }) {
       ) : null}
       <SeatMap
         activeCoach={selectedCoachCode}
+        coachPos={coachPosLabel}
         availableClasses={availableClasses}
         defaultClass={defaultClass}
       />

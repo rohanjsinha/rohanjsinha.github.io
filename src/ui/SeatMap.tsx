@@ -277,10 +277,12 @@ const ALL_CODES: CoachClassCode[] = ['1A', '2A', '3A', '3E', 'EC', 'CC', 'SL', '
 
 export function SeatMap({
   activeCoach,
+  coachPos,
   availableClasses,
   defaultClass,
 }: {
   activeCoach?: string
+  coachPos?: string
   availableClasses?: CoachClassCode[]
   defaultClass?: CoachClassCode
 }) {
@@ -295,6 +297,7 @@ export function SeatMap({
     if (coachCls) {
       setSelectedClass(coachCls)
       setPickedSeat(null)
+      setSeatInput('')
     }
   }, [activeCoach, coachCls])
 
@@ -310,6 +313,11 @@ export function SeatMap({
       ]),
     [bays],
   )
+
+  const orderedCodes = useMemo(() => {
+    if (!availableClasses?.length) return ALL_CODES
+    return [...availableClasses, ...ALL_CODES.filter((c) => !availableClasses.includes(c))]
+  }, [availableClasses])
 
   function findSeat(val: string) {
     setSeatInput(val)
@@ -342,64 +350,86 @@ export function SeatMap({
 
   return (
     <section className="seatmap-card" aria-label="Coach seat map">
-      <div className="seatmap-hero">
-        <div className="seatmap-hero-top">
-          <div>
-            <div className="seatmap-hero-eyebrow">
-              {pickedSeat ? `Selected Seat · ${selectedClass}` : `${selectedClass} · ${meta.name}`}
-            </div>
-            <div className="seatmap-hero-num">
-              {pickedSeat ? `Seat #${pickedSeat.num}` : 'Tap any seat'}
-            </div>
-            <div className="seatmap-hero-sub">
-              {pickedSeat
-                ? `${TYPE_LABEL[pickedSeat.type]} · ${pickedSeat.bay}`
-                : activeCoach && coachCls === selectedClass
-                  ? `Coach ${activeCoach} · ${meta.total}`
-                  : `${meta.total} · Standard Indian Railways layout`}
-            </div>
-          </div>
-          {activeCoach && coachCls === selectedClass && (
-            <span className="seatmap-hero-badge">{activeCoach}</span>
+      <div className="seatmap-compact-head">
+        <div>
+          <strong>
+            {selectedClass} · {meta.name}
+          </strong>
+          <small>
+            {activeCoach && coachCls === selectedClass
+              ? `Coach ${activeCoach}${coachPos ? ` (${coachPos})` : ''} · ${meta.total}`
+              : `${meta.total} · Tap any seat for details`}
+          </small>
+        </div>
+        {activeCoach && coachCls === selectedClass && (
+          <span className="seatmap-coach-badge">
+            {activeCoach}
+            {coachPos ? ` · ${coachPos}` : ''}
+          </span>
+        )}
+      </div>
+
+      {selectedClass !== 'GN' && (
+        <div className="seatmap-find">
+          <Search size={15} />
+          <input
+            type="text"
+            inputMode="numeric"
+            placeholder={`Enter seat / berth no. (1–${allSeats.length})`}
+            value={seatInput}
+            onChange={(e) => findSeat(e.target.value)}
+          />
+          {seatInput && (
+            <button
+              type="button"
+              className="seatmap-clear"
+              onClick={() => {
+                setSeatInput('')
+                setPickedSeat(null)
+              }}
+            >
+              Clear
+            </button>
           )}
         </div>
+      )}
 
-        {pickedSeat && (
+      {pickedSeat && (
+        <div className="seatmap-hero">
+          <div className="seatmap-hero-top">
+            <div>
+              <div className="seatmap-hero-eyebrow">
+                {activeCoach && coachCls === selectedClass
+                  ? `Coach ${activeCoach} · ${selectedClass}`
+                  : `Selected Seat · ${selectedClass}`}
+              </div>
+              <div className="seatmap-hero-num">Seat #{pickedSeat.num}</div>
+              <div className="seatmap-hero-sub">
+                {TYPE_LABEL[pickedSeat.type]} · {pickedSeat.bay}
+              </div>
+            </div>
+            <button
+              type="button"
+              className="seatmap-hero-close"
+              onClick={() => {
+                setPickedSeat(null)
+                setSeatInput('')
+              }}
+              aria-label="Close seat details"
+            >
+              Close
+            </button>
+          </div>
           <div className="seatmap-hero-tags">
             <span>{pickedSeat.label}</span>
             <span>{seatFeatureLabel(pickedSeat.type)}</span>
             <span>{pickedSeat.bay}</span>
           </div>
-        )}
-
-        {selectedClass !== 'GN' && (
-          <div className="seatmap-find">
-            <Search size={15} />
-            <input
-              type="text"
-              inputMode="numeric"
-              placeholder={`Enter seat / berth no. (1–${allSeats.length})`}
-              value={seatInput}
-              onChange={(e) => findSeat(e.target.value)}
-            />
-            {seatInput && (
-              <button
-                type="button"
-                className="seatmap-clear"
-                onClick={() => {
-                  setSeatInput('')
-                  setPickedSeat(null)
-                }}
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="seatmap-pills" role="tablist" aria-label="Select coach class layout">
-        {ALL_CODES.map((code) => {
+        {orderedCodes.map((code) => {
           const isAvail = !!availableClasses?.includes(code)
           const isActive = selectedClass === code
           return (
