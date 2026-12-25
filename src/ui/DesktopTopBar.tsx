@@ -3,6 +3,7 @@ import {
   Bookmark,
   Clock3,
   Compass,
+  Download,
   Info,
   Layers,
   LocateFixed,
@@ -135,6 +136,16 @@ export function DesktopTopBar({
           >
             <Share size={16} />
           </button>
+          <a
+            href="/downloads/TrainNow.apk"
+            download="TrainNow.apk"
+            className="rail-icon"
+            title="Download Android App (APK)"
+            aria-label="Download Android App"
+            style={{ textDecoration: 'none' }}
+          >
+            <Download size={17} />
+          </a>
           <button
             type="button"
             className="rail-icon"

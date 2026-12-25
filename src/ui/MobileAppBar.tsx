@@ -3,6 +3,7 @@ import {
   Bookmark,
   Clock,
   Compass,
+  Download,
   Info,
   Layers,
   LayoutGrid,
@@ -134,6 +135,17 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
           <Activity size={14} />
           Status
         </button>
+
+        <a
+          href="/downloads/TrainNow.apk"
+          download="TrainNow.apk"
+          className="mapp-chip"
+          aria-label="Download Android APK"
+          style={{ textDecoration: 'none' }}
+        >
+          <Download size={14} />
+          APK
+        </a>
 
         <button type="button" className="mapp-chip" onClick={() => a.show('about')}>
           <Info size={14} />
