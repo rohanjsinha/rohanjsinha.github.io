@@ -3,7 +3,7 @@
 // directly along the moving direction (track tangent) at 2° precision while
 // flipping horizontally on westbound headings so the train always stays upright.
 
-type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam'
+type SpriteKey = 'vande' | 'wap7' | 'express' | 'steam' | 'local'
 
 // baseDeg = measured compass bearing of each sprite's unflipped nose/rail axis
 // scale = safe fit inside the 256×256 tile so no nose or shadow clips at 45°
@@ -13,6 +13,7 @@ const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: numb
   wap7: { url: '/sprites/wap7.png?v=2', scale: 0.88, baseDeg: 108.8, dy: 0.9 },
   express: { url: '/sprites/express.png?v=2', scale: 0.88, baseDeg: 107.8, dy: -1.9 },
   steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
+  local: { url: '/sprites/local.png?v=1', scale: 0.84, baseDeg: 111.8, dy: 13.6 },
 }
 
 const images: Partial<Record<SpriteKey, HTMLImageElement>> = {}
@@ -21,8 +22,9 @@ const cache = new Map<number, HTMLCanvasElement>()
 function groupToSprite(group: number): SpriteKey {
   if (group === 0) return 'vande' // Vande Bharat
   if (group === 1 || group === 2) return 'wap7' // Rajdhani & Shatabdi
+  if (group === 5) return 'local' // Suburban / Local EMU
   if (group === 6) return 'steam' // Special heritage
-  return 'express' // Express, Passenger, Suburban, Parcel
+  return 'express' // Express, Passenger, Parcel
 }
 
 let startedLoading = false
