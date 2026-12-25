@@ -36,7 +36,7 @@ const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: numb
   memu: { url: '/sprites/memu.png?v=3', scale: 0.84, baseDeg: 111.5, dy: 2.4 },
   local: { url: '/sprites/local.png?v=3', scale: 0.84, baseDeg: 111.6, dy: 1.7 },
   steam: { url: '/sprites/steam.png?v=2', scale: 0.8, baseDeg: 115.7, dy: 10.6 },
-  parcel: { url: '/sprites/parcel.png?v=1', scale: 0.88, baseDeg: 109.0, dy: 12.0 },
+  parcel: { url: '/sprites/parcel.png?v=2', scale: 0.88, baseDeg: 109.1, dy: 13.0 },
 }
 
 const spriteOrder: SpriteKey[] = [
