@@ -6,7 +6,20 @@ export type EngineStyle = 'bullet' | 'wap7' | 'wap4' | 'amrit' | 'emu' | 'steam'
 export type TrainLivery = {
   id: string
   label: string
-  pngKey?: 'vande' | 'rajdhani' | 'shatabdi' | 'amrit' | 'tejas' | 'duronto' | 'superfast'
+  pngKey?:
+    | 'vande'
+    | 'rajdhani'
+    | 'shatabdi'
+    | 'amrit'
+    | 'tejas'
+    | 'duronto'
+    | 'garibrath'
+    | 'humsafar'
+    | 'superfast'
+    | 'express'
+    | 'memu'
+    | 'local'
+    | 'steam'
   engineStyle: EngineStyle
   locoTop: string
   locoBot: string
@@ -35,6 +48,7 @@ export function resolveTrainLivery(
     return {
       id: 'humsafar',
       label: 'Humsafar Express',
+      pngKey: 'humsafar',
       engineStyle: 'wap7',
       locoTop: '#60a5fa',
       locoBot: '#1d4ed8',
@@ -160,6 +174,7 @@ export function resolveTrainLivery(
     return {
       id: 'garibrath',
       label: 'Garib Rath',
+      pngKey: 'garibrath',
       engineStyle: 'wap7',
       locoTop: '#166534',
       locoBot: '#15803d',
@@ -177,6 +192,7 @@ export function resolveTrainLivery(
     return {
       id: 'steam',
       label: 'Special Heritage',
+      pngKey: 'steam',
       engineStyle: 'steam',
       locoTop: '#1e293b',
       locoBot: '#0f172a',
@@ -194,6 +210,7 @@ export function resolveTrainLivery(
     return {
       id: 'local',
       label: 'Local / Suburban',
+      pngKey: 'local',
       engineStyle: 'emu',
       locoTop: '#f8fafc',
       locoBot: '#e2e8f0',
@@ -211,6 +228,7 @@ export function resolveTrainLivery(
     return {
       id: 'memu',
       label: 'Passenger / MEMU',
+      pngKey: 'memu',
       engineStyle: 'emu',
       locoTop: '#f1f5f9',
       locoBot: '#e2e8f0',
@@ -245,7 +263,7 @@ export function resolveTrainLivery(
   return {
     id: 'express',
     label: 'Mail / Express',
-    pngKey: 'superfast',
+    pngKey: 'express',
     engineStyle: 'wap7',
     locoTop: '#f8fafc',
     locoBot: '#e2e8f0',
