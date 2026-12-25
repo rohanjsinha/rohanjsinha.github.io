@@ -175,7 +175,20 @@
 }
 .actions .pressed {
   background: var(--blue);
-  color: var(--surface);
+  border-color: var(--blue);
+  color: #fff;
+}
+@media (hover: hover) {
+  .panel .actions button:not(.pressed):not(:disabled):hover {
+    background: var(--selected);
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--stroke));
+    color: var(--blue);
+  }
+  .panel .actions button.pressed:not(:disabled):hover {
+    background: color-mix(in srgb, var(--blue) 88%, #000);
+    border-color: color-mix(in srgb, var(--blue) 88%, #000);
+    color: #fff;
+  }
 }
 .report,
 .notice {
