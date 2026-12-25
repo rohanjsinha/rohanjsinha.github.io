@@ -5,8 +5,8 @@ import { resolve } from 'node:path'
 import { installNetwork } from '../src/core/catalog.ts'
 import { installRails } from '../src/core/geometry.ts'
 
-export const dir = process.env.TRAINRADAR_DATA
-  ? pathToFileURL(resolve(process.env.TRAINRADAR_DATA) + '/')
+export const dir = process.env.TRAINNOW_DATA
+  ? pathToFileURL(resolve(process.env.TRAINNOW_DATA) + '/')
   : new URL('../public/data/', import.meta.url)
 export const file = (name) => readFileSync(new URL(name, dir))
 export const read = (name) => JSON.parse(gunzipSync(file(name + '.bin')))

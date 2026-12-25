@@ -17,10 +17,10 @@ import {
 import { exampleTrains, firstView } from '../src/core/places.ts'
 const lookouts = new Map(Object.entries(tracksidePhotos).map(([site, id]) => [id, site]))
 // Standalone archive and fallback pages use the same local fonts as the map.
-const data = process.env.TRAINRADAR_DATA ?? 'public/data'
+const data = process.env.TRAINNOW_DATA ?? 'public/data'
 const gallery = join(data, '../photos')
 mkdirSync(gallery, { recursive: true })
-if (!process.env.TRAINRADAR_DATA) {
+if (!process.env.TRAINNOW_DATA) {
   mkdirSync('public/brand', { recursive: true })
   for (const family of ['inter', 'manrope']) {
     const src = 'node_modules/@fontsource-variable/' + family

@@ -183,7 +183,7 @@ def build(args):
     hashes = {str(f.relative_to(cache)): digest(f) for f in files + inputs}
     (stage / 'inputs.json').write_text(json.dumps(hashes, indent=2))
     data = stage / 'data'
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TRAINRADAR_DATA=str(data))
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TRAINNOW_DATA=str(data))
 
     def run(*cmd, cwd=stage):
         print('Running', ' '.join(str(c) for c in cmd), flush=True)
