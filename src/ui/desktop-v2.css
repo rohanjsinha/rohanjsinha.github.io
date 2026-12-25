@@ -680,13 +680,13 @@
 .radar:not(.mobile) .maplibregl-ctrl-bottom-right {
   right: 16px !important;
   top: auto !important;
-  bottom: 24px !important;
+  bottom: 28px !important;
   transition: bottom 0.22s ease;
 }
 
 .radar:not(.mobile).desk-deck-open .map-controls,
 .radar:not(.mobile).desk-deck-open .maplibregl-ctrl-bottom-right {
-  bottom: 210px !important;
+  bottom: 220px !important;
 }
 
 .radar:not(.mobile).desk-deck-collapsed .map-controls,
@@ -697,7 +697,7 @@
 .radar:not(.mobile) .credits {
   left: 92px;
   right: auto;
-  bottom: 6px;
+  bottom: 4px;
   transition: bottom 0.22s ease, left 0.22s ease;
 }
 
@@ -706,7 +706,7 @@
 }
 
 .radar:not(.mobile).desk-deck-open .credits {
-  bottom: 196px;
+  bottom: 212px;
 }
 
 .radar:not(.mobile).desk-deck-collapsed .credits {
@@ -716,11 +716,11 @@
 .radar:not(.mobile) .map-scale {
   left: 92px !important;
   right: auto !important;
-  bottom: 26px !important;
+  bottom: 34px !important;
 }
 
 .radar:not(.mobile).desk-deck-open .map-scale {
-  bottom: 216px !important;
+  bottom: 230px !important;
 }
 
 .radar:not(.mobile).desk-deck-collapsed .map-scale {
@@ -736,7 +736,7 @@
   position: absolute;
   left: 50%;
   right: auto;
-  bottom: 16px;
+  bottom: 26px;
   transform: translateX(-50%);
   border-radius: 12px;
   padding: 5px 8px;
