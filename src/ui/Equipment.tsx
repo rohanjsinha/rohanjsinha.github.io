@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { TrainFront, Users } from 'lucide-react'
 import { type Run } from '../core/motion'
 import { dayLabel } from '../core/time'
-import { stock, coachName, WAP7, classSource } from '../core/fleet'
-import { trainAlbum, enginePhotos, frames, coachAlbum } from '../core/photos'
-import { AlbumStrip, Cover } from './Photos'
+import { stock, WAP7, classSource } from '../core/fleet'
+import { trainAlbum, enginePhotos, frames } from '../core/photos'
+import { AlbumStrip } from './Photos'
 import { checkFormation } from '../core/reports'
 import { Heading } from './common'
 import { useApp } from './controller'
 import { SourceLink, Facts } from './detailParts'
 import { SeatMap, coachCodeToClass, type CoachClassCode } from './SeatMap'
+import { CoachStrip2D } from './CoachStrip2D'
 
 const chart = 'https://www.irctc.co.in/online-charts/'
 
@@ -78,175 +79,42 @@ export function SeatMapOnly({ r }: { r: Run }) {
         </button>
       )}
       {layout?.length ? (
-        <div className="coachpos-card">
-          <div className="coachpos-head">
-            <div>
-              <strong>
-                Coach Position · {t.num} {t.name.split(/\s+/).slice(0, 2).join(' ')}
-              </strong>
-              <small>
-                {listed && !s.coaches ? 'Live order · ' : `Usual order from ${t.from} · `}
-                Tap any coach to open its seat map.
-              </small>
-            </div>
-            <button
-              type="button"
-              className="coachpos-rev"
-              onClick={() => {
-                setFlip(!flip)
-                setCoach(layout.length - 1 - coach)
-              }}
-            >
-              ⇄ Reverse
-            </button>
-          </div>
-
-          <div className="coachpos-dir">
-            <span>{flip ? '◀ Guard / Rear' : '◀ Engine Front'}</span>
-            <span>{flip ? 'Engine Front ▶' : 'Guard / Rear ▶'}</span>
-          </div>
-
-          <div className="coachpos-track-wrap">
-            <div className="coachpos-rail" role="list" aria-label="Train coach position order">
-              {!flip && (
-                <>
-                  <div className="coachpos-car is-engine" title="Locomotive / Engine">
-                    <b>ENG</b>
-                    <small>LOCO</small>
-                    <span className="coachpos-wheels" aria-hidden="true">
-                      <i />
-                      <i />
-                    </span>
-                  </div>
-                  <span className="coachpos-coupler" aria-hidden="true" />
-                </>
-              )}
-              {layout.map((c, i) => {
-                const isEngineCode = /^(ENG|LOCO)$/i.test(c.trim())
-                const cls = coachCodeToClass(c)
-                const isPantry = /^PC$/i.test(c.trim())
-                const accent = isPantry ? 'PC' : cls ?? 'GN'
-                const posNum = flip ? layout.length - i : i + 1
-                return (
-                  <div key={`${c}-${i}`} style={{ display: 'inline-flex', alignItems: 'flex-end' }}>
-                    <button
-                      type="button"
-                      role="listitem"
-                      disabled={isEngineCode}
-                      aria-pressed={coach === i}
-                      title={`${c} · ${coachName(c)} (Position ${posNum})`}
-                      onClick={() => setCoach(i)}
-                      className={
-                        'coachpos-car cp-' +
-                        accent +
-                        (coach === i ? ' is-active' : '') +
-                        (isEngineCode ? ' is-engine' : '')
-                      }
-                    >
-                      <b>{c}</b>
-                      <small>#{posNum}</small>
-                      <span className="coachpos-wheels" aria-hidden="true">
-                        <i />
-                        <i />
-                      </span>
-                    </button>
-                    {i < layout.length - 1 && (
-                      <span className="coachpos-coupler" aria-hidden="true" />
-                    )}
-                  </div>
-                )
-              })}
-              {flip && (
-                <>
-                  <span className="coachpos-coupler" aria-hidden="true" />
-                  <div className="coachpos-car is-engine is-flipped" title="Locomotive / Engine">
-                    <b>ENG</b>
-                    <small>LOCO</small>
-                    <span className="coachpos-wheels" aria-hidden="true">
-                      <i />
-                      <i />
-                    </span>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="coachpos-legend" aria-hidden="true">
-            {availableClasses?.includes('1A') && (
-              <span>
-                <i style={{ background: '#4f46e5' }} />
-                1A
-              </span>
-            )}
-            {availableClasses?.includes('2A') && (
-              <span>
-                <i style={{ background: '#1d4ed8' }} />
-                2A
-              </span>
-            )}
-            {availableClasses?.includes('3A') && (
-              <span>
-                <i style={{ background: '#0284c7' }} />
-                3A
-              </span>
-            )}
-            {availableClasses?.includes('3E') && (
-              <span>
-                <i style={{ background: '#0891b2' }} />
-                3E
-              </span>
-            )}
-            {(availableClasses?.includes('EC') || availableClasses?.includes('CC')) && (
-              <span>
-                <i style={{ background: '#0d9488' }} />
-                EC/CC
-              </span>
-            )}
-            {availableClasses?.includes('SL') && (
-              <span>
-                <i style={{ background: '#16a34a' }} />
-                SL
-              </span>
-            )}
-            {availableClasses?.includes('2S') && (
-              <span>
-                <i style={{ background: '#d97706' }} />
-                2S
-              </span>
-            )}
-            {layout.some((c) => /^PC$/i.test(c.trim())) && (
-              <span>
-                <i style={{ background: '#ea580c' }} />
-                PC
-              </span>
-            )}
-            <span>
-              <i style={{ background: '#64748b' }} />
-              GN/SLR
-            </span>
-          </div>
-
-          <div className="coachpos-banner">
-            <Cover frames={coachAlbum(layout[coach])} small />
-            <div className="coachpos-banner-text">
-              <strong>Coach {layout[coach]}</strong>
-              <small>{coachName(layout[coach])}</small>
-            </div>
-            <span className="coachpos-pos-pill">
-              Pos {flip ? layout.length - coach : coach + 1} / {layout.length}
-            </span>
-          </div>
+        <div className="merged-2d-card">
+          <CoachStrip2D
+            trainNum={t.num}
+            trainName={t.name}
+            cat={t.cat}
+            motionClass={t.motionClass}
+            sourceLabel={listed && !s.coaches ? 'Live order' : `Usual order from ${t.from}`}
+            layout={layout}
+            selectedIdx={coach}
+            flip={flip}
+            onToggleFlip={() => {
+              setFlip(!flip)
+              setCoach(layout.length - 1 - coach)
+            }}
+            onSelectCoach={setCoach}
+          />
+          <SeatMap
+            embedded
+            activeCoach={selectedCoachCode}
+            coachPos={coachPosLabel}
+            coachList={layout}
+            onSelectCoach={setCoach}
+            availableClasses={availableClasses}
+            defaultClass={defaultClass}
+          />
         </div>
-      ) : null}
-      <SeatMap
-        activeCoach={selectedCoachCode}
-        coachPos={coachPosLabel}
-        coachList={layout}
-        onSelectCoach={setCoach}
-        availableClasses={availableClasses}
-        defaultClass={defaultClass}
-      />
+      ) : (
+        <SeatMap
+          activeCoach={selectedCoachCode}
+          coachPos={coachPosLabel}
+          coachList={layout}
+          onSelectCoach={setCoach}
+          availableClasses={availableClasses}
+          defaultClass={defaultClass}
+        />
+      )}
       {s.style !== 'commuter' && s.style !== 'freight' && (
         <div style={{ marginTop: 14 }}>
           <Heading title="Seats & berths" />

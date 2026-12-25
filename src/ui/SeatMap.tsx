@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { DoorOpen, Search } from 'lucide-react'
 import './seatmap.css'
 
 export type CoachClassCode = '1A' | '2A' | '3A' | '3E' | 'EC' | 'CC' | 'SL' | '2S' | 'GN'
@@ -276,6 +276,7 @@ function buildBays(cls: CoachClassCode): BayRow[] {
 const ALL_CODES: CoachClassCode[] = ['1A', '2A', '3A', '3E', 'EC', 'CC', 'SL', '2S', 'GN']
 
 export function SeatMap({
+  embedded = false,
   activeCoach,
   coachPos,
   coachList,
@@ -283,6 +284,7 @@ export function SeatMap({
   availableClasses,
   defaultClass,
 }: {
+  embedded?: boolean
   activeCoach?: string
   coachPos?: string
   coachList?: string[]
@@ -352,24 +354,26 @@ export function SeatMap({
       (s) => s.num === pickedSeat.num,
     )
 
+  const isSeater = selectedClass === 'EC' || selectedClass === 'CC' || selectedClass === '2S'
+
   return (
-    <section className="seatmap-card" aria-label="Coach seat map">
+    <section
+      className={'seatmap-card' + (embedded ? ' is-embedded' : '')}
+      aria-label="Coach seat map"
+    >
       <div className="seatmap-compact-head">
         <div>
           <strong>
-            {selectedClass} · {meta.name}
+            {activeCoach && coachCls === selectedClass
+              ? `Coach ${activeCoach} · ${meta.name}`
+              : `${selectedClass} · ${meta.name}`}
           </strong>
           <small>
-            {activeCoach && coachCls === selectedClass
-              ? `Coach ${activeCoach}${coachPos ? ` (${coachPos})` : ''} · ${meta.total}`
-              : `${meta.total} · Tap any seat for details`}
+            {meta.total} · Overhead 2D view · Tap any seat for details
           </small>
         </div>
-        {activeCoach && coachCls === selectedClass && (
-          <span className="seatmap-coach-badge">
-            {activeCoach}
-            {coachPos ? ` · ${coachPos}` : ''}
-          </span>
+        {coachPos && activeCoach && coachCls === selectedClass && (
+          <span className="seatmap-coach-badge">Pos {coachPos}</span>
         )}
       </div>
 
@@ -432,37 +436,39 @@ export function SeatMap({
         </div>
       )}
 
-      <div className="seatmap-pills" role="tablist" aria-label="Select seat class layout">
-        {(availableClasses?.length
-          ? ALL_CODES.filter((c) => availableClasses.includes(c))
-          : orderedCodes
-        ).map((code) => {
-          const isAvail = !!availableClasses?.includes(code)
-          const isActive = selectedClass === code
-          return (
-            <button
-              key={code}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={
-                'seatmap-pill' + (isActive ? ' is-active' : '') + (isAvail ? ' is-avail' : '')
-              }
-              onClick={() => {
-                setSelectedClass(code)
-                setPickedSeat(null)
-                setSeatInput('')
-                if (coachList?.length && onSelectCoach) {
-                  const matchIdx = coachList.findIndex((c) => coachCodeToClass(c) === code)
-                  if (matchIdx >= 0) onSelectCoach(matchIdx)
+      {!embedded && (
+        <div className="seatmap-pills" role="tablist" aria-label="Select seat class layout">
+          {(availableClasses?.length
+            ? ALL_CODES.filter((c) => availableClasses.includes(c))
+            : orderedCodes
+          ).map((code) => {
+            const isAvail = !!availableClasses?.includes(code)
+            const isActive = selectedClass === code
+            return (
+              <button
+                key={code}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={
+                  'seatmap-pill' + (isActive ? ' is-active' : '') + (isAvail ? ' is-avail' : '')
                 }
-              }}
-            >
-              {code}
-            </button>
-          )
-        })}
-      </div>
+                onClick={() => {
+                  setSelectedClass(code)
+                  setPickedSeat(null)
+                  setSeatInput('')
+                  if (coachList?.length && onSelectCoach) {
+                    const matchIdx = coachList.findIndex((c) => coachCodeToClass(c) === code)
+                    if (matchIdx >= 0) onSelectCoach(matchIdx)
+                  }
+                }}
+              >
+                {code}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       <div className="seatmap-legend">
         {meta.legend.map((t) => (
@@ -473,85 +479,36 @@ export function SeatMap({
         ))}
       </div>
 
-      <div className="seatmap-end">
-        <span>← Engine / Front</span>
-        <span>Door / WC</span>
-      </div>
+      <div className="sm2d-viewport">
+        <div className="sm2d-vestibule" aria-hidden="true" />
+        <div className="sm2d-shell">
+          <div className="sm2d-end-zone">
+            <span className="sm2d-chip">WC</span>
+            <span>▲ Engine End</span>
+            <span className="sm2d-chip">
+              <DoorOpen size={11} /> Door
+            </span>
+          </div>
 
-      <div className="seatmap-bays">
-        {bays.map((bay) => {
-          const isYours = bayHasPicked(bay)
-          return (
-            <div className={'seatmap-bay' + (isYours ? ' is-your-bay' : '')} key={bay.id}>
-              <div className="seatmap-bay-title">
-                <span>{bay.title}</span>
-                {isYours && <span className="your-bay-pill">Your bay</span>}
-              </div>
-              <div className="seatmap-grid">
-                <div className="seatmap-side">
-                  <div className="seatmap-row">
-                    {bay.leftTop.map((seat, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        disabled={seat.num === 0}
-                        className={
-                          `seat-btn t-${seat.type}` +
-                          (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
-                        }
-                        onClick={() => {
-                          if (seat.num > 0) {
-                            setPickedSeat(seat)
-                            setSeatInput(String(seat.num))
-                          }
-                        }}
-                        title={
-                          seat.num
-                            ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`
-                            : 'Unreserved bench'
-                        }
-                      >
-                        <b>{seat.num || 'GN'}</b>
-                        <small>{seat.label}</small>
-                      </button>
-                    ))}
+          <div className="sm2d-bay-stack">
+            {bays.map((bay) => {
+              const isYours = bayHasPicked(bay)
+              return (
+                <div className={'sm2d-bay' + (isYours ? ' is-your-bay' : '')} key={bay.id}>
+                  <div className="seatmap-bay-title">
+                    <span>{bay.title}</span>
+                    {isYours && <span className="your-bay-pill">Your bay</span>}
                   </div>
-                  {bay.leftBottom && (
-                    <div className="seatmap-row">
-                      {bay.leftBottom.map((seat, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className={
-                            `seat-btn t-${seat.type}` +
-                            (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
-                          }
-                          onClick={() => {
-                            setPickedSeat(seat)
-                            setSeatInput(String(seat.num))
-                          }}
-                          title={`Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`}
-                        >
-                          <b>{seat.num}</b>
-                          <small>{seat.label}</small>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {bay.rightTop.length > 0 && (
-                  <>
-                    <div className="seatmap-aisle" aria-hidden="true" />
-                    <div className="seatmap-side seatmap-right">
+                  <div className="seatmap-grid">
+                    <div className="seatmap-side">
                       <div className="seatmap-row">
-                        {bay.rightTop.map((seat, i) => (
+                        {bay.leftTop.map((seat, i) => (
                           <button
                             key={i}
                             type="button"
                             disabled={seat.num === 0}
                             className={
-                              `seat-btn t-${seat.type}` +
+                              `sm2d-berth top-face t-${seat.type}` +
                               (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                             }
                             onClick={() => {
@@ -571,14 +528,14 @@ export function SeatMap({
                           </button>
                         ))}
                       </div>
-                      {bay.rightBottom && (
+                      {bay.leftBottom && (
                         <div className="seatmap-row">
-                          {bay.rightBottom.map((seat, i) => (
+                          {bay.leftBottom.map((seat, i) => (
                             <button
                               key={i}
                               type="button"
                               className={
-                                `seat-btn t-${seat.type}` +
+                                `sm2d-berth bot-face t-${seat.type}` +
                                 (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                               }
                               onClick={() => {
@@ -594,17 +551,82 @@ export function SeatMap({
                         </div>
                       )}
                     </div>
-                  </>
-                )}
-              </div>
-            </div>
-          )
-        })}
-      </div>
 
-      <div className="seatmap-end">
-        <span>Rear / Guard →</span>
-        <span>Door / WC</span>
+                    {bay.rightTop.length > 0 && (
+                      <>
+                        <div className="sm2d-aisle" aria-hidden="true">
+                          AISLE
+                        </div>
+                        <div className={'seatmap-side seatmap-right' + (isSeater ? ' is-seater' : '')}>
+                          <div className="seatmap-row">
+                            {bay.rightTop.map((seat, i) => (
+                              <button
+                                key={i}
+                                type="button"
+                                disabled={seat.num === 0}
+                                className={
+                                  `sm2d-berth top-face t-${seat.type}` +
+                                  (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
+                                }
+                                onClick={() => {
+                                  if (seat.num > 0) {
+                                    setPickedSeat(seat)
+                                    setSeatInput(String(seat.num))
+                                  }
+                                }}
+                                title={
+                                  seat.num
+                                    ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`
+                                    : 'Unreserved bench'
+                                }
+                              >
+                                <b>{seat.num || 'GN'}</b>
+                                <small>{seat.label}</small>
+                              </button>
+                            ))}
+                          </div>
+                          {bay.rightBottom && (
+                            <div className="seatmap-row">
+                              {bay.rightBottom.map((seat, i) => (
+                                <button
+                                  key={i}
+                                  type="button"
+                                  className={
+                                    `sm2d-berth bot-face t-${seat.type}` +
+                                    (pickedSeat?.num && pickedSeat.num === seat.num
+                                      ? ' is-picked'
+                                      : '')
+                                  }
+                                  onClick={() => {
+                                    setPickedSeat(seat)
+                                    setSeatInput(String(seat.num))
+                                  }}
+                                  title={`Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`}
+                                >
+                                  <b>{seat.num}</b>
+                                  <small>{seat.label}</small>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="sm2d-end-zone is-bottom">
+            <span className="sm2d-chip">
+              <DoorOpen size={11} /> Door
+            </span>
+            <span>Guard End ▼</span>
+            <span className="sm2d-chip">WC</span>
+          </div>
+        </div>
+        <div className="sm2d-vestibule is-bottom" aria-hidden="true" />
       </div>
 
       <p className="seatmap-note">{meta.note}</p>
