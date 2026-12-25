@@ -322,19 +322,80 @@ export function SeatMap({
     setPickedSeat(found)
   }
 
+  const seatFeatureLabel = (t: SeatSlot['type']) => {
+    if (t === 'LB') return 'Lower · Easy access'
+    if (t === 'SL') return 'Side Lower · Window'
+    if (t === 'SU') return 'Side Upper · Window'
+    if (t === 'W') return 'Window seat'
+    if (t === 'MB') return 'Middle berth'
+    if (t === 'UB') return 'Upper berth'
+    if (t === 'A') return 'Aisle seat'
+    if (t === 'M') return 'Middle seat'
+    return 'Open bench'
+  }
+
+  const bayHasPicked = (bay: BayRow) =>
+    !!pickedSeat?.num &&
+    [...bay.leftTop, ...(bay.leftBottom ?? []), ...bay.rightTop, ...(bay.rightBottom ?? [])].some(
+      (s) => s.num === pickedSeat.num,
+    )
+
   return (
     <section className="seatmap-card" aria-label="Coach seat map">
-      <div className="seatmap-head">
-        <div>
-          <strong>
-            Seat map · {selectedClass} ({meta.name})
-          </strong>
-          <small>
-            {activeCoach && coachCls === selectedClass
-              ? `Selected coach ${activeCoach} · ${meta.total}`
-              : `${meta.total} · Standard Indian Railways layout`}
-          </small>
+      <div className="seatmap-hero">
+        <div className="seatmap-hero-top">
+          <div>
+            <div className="seatmap-hero-eyebrow">
+              {pickedSeat ? `Selected Seat · ${selectedClass}` : `${selectedClass} · ${meta.name}`}
+            </div>
+            <div className="seatmap-hero-num">
+              {pickedSeat ? `Seat #${pickedSeat.num}` : 'Tap any seat'}
+            </div>
+            <div className="seatmap-hero-sub">
+              {pickedSeat
+                ? `${TYPE_LABEL[pickedSeat.type]} · ${pickedSeat.bay}`
+                : activeCoach && coachCls === selectedClass
+                  ? `Coach ${activeCoach} · ${meta.total}`
+                  : `${meta.total} · Standard Indian Railways layout`}
+            </div>
+          </div>
+          {activeCoach && coachCls === selectedClass && (
+            <span className="seatmap-hero-badge">{activeCoach}</span>
+          )}
         </div>
+
+        {pickedSeat && (
+          <div className="seatmap-hero-tags">
+            <span>{pickedSeat.label}</span>
+            <span>{seatFeatureLabel(pickedSeat.type)}</span>
+            <span>{pickedSeat.bay}</span>
+          </div>
+        )}
+
+        {selectedClass !== 'GN' && (
+          <div className="seatmap-find">
+            <Search size={15} />
+            <input
+              type="text"
+              inputMode="numeric"
+              placeholder={`Enter seat / berth no. (1–${allSeats.length})`}
+              value={seatInput}
+              onChange={(e) => findSeat(e.target.value)}
+            />
+            {seatInput && (
+              <button
+                type="button"
+                className="seatmap-clear"
+                onClick={() => {
+                  setSeatInput('')
+                  setPickedSeat(null)
+                }}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="seatmap-pills" role="tablist" aria-label="Select coach class layout">
@@ -362,55 +423,29 @@ export function SeatMap({
         })}
       </div>
 
-      {selectedClass !== 'GN' && (
-        <div className="seatmap-find">
-          <Search size={14} />
-          <input
-            type="text"
-            inputMode="numeric"
-            placeholder={`Find seat/berth no. (1–${allSeats.length})`}
-            value={seatInput}
-            onChange={(e) => findSeat(e.target.value)}
-          />
-          {seatInput && (
-            <button
-              type="button"
-              className="seatmap-clear"
-              onClick={() => {
-                setSeatInput('')
-                setPickedSeat(null)
-              }}
-            >
-              Clear
-            </button>
-          )}
-        </div>
-      )}
-
-      {pickedSeat && (
-        <div className="seatmap-picked">
-          <span className={`seat-tag t-${pickedSeat.type}`}>{pickedSeat.label}</span>
-          <span>
-            <b>Seat {pickedSeat.num}</b> · {TYPE_LABEL[pickedSeat.type]} · {pickedSeat.bay}
-          </span>
-        </div>
-      )}
-
       <div className="seatmap-legend">
         {meta.legend.map((t) => (
           <span key={t}>
             <i className={`t-${t}`} />
-            {t === 'OPEN' ? 'Open Bench' : `${t} ${TYPE_LABEL[t].split(' ')[0]}`}
+            {t === 'OPEN' ? 'Open Bench' : `${t} · ${TYPE_LABEL[t].split(' ')[0]}`}
           </span>
         ))}
       </div>
 
-      <div className="seatmap-shell">
-        <div className="seatmap-end">← Engine / Front end</div>
-        <div className="seatmap-bays">
-          {bays.map((bay) => (
-            <div className="seatmap-bay" key={bay.id}>
-              <div className="seatmap-bay-title">{bay.title}</div>
+      <div className="seatmap-end">
+        <span>← Engine / Front</span>
+        <span>Door / WC</span>
+      </div>
+
+      <div className="seatmap-bays">
+        {bays.map((bay) => {
+          const isYours = bayHasPicked(bay)
+          return (
+            <div className={'seatmap-bay' + (isYours ? ' is-your-bay' : '')} key={bay.id}>
+              <div className="seatmap-bay-title">
+                <span>{bay.title}</span>
+                {isYours && <span className="your-bay-pill">Your bay</span>}
+              </div>
               <div className="seatmap-grid">
                 <div className="seatmap-side">
                   <div className="seatmap-row">
@@ -423,8 +458,17 @@ export function SeatMap({
                           `seat-btn t-${seat.type}` +
                           (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                         }
-                        onClick={() => seat.num > 0 && setPickedSeat(seat)}
-                        title={seat.num ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}` : 'Unreserved bench'}
+                        onClick={() => {
+                          if (seat.num > 0) {
+                            setPickedSeat(seat)
+                            setSeatInput(String(seat.num))
+                          }
+                        }}
+                        title={
+                          seat.num
+                            ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`
+                            : 'Unreserved bench'
+                        }
                       >
                         <b>{seat.num || 'GN'}</b>
                         <small>{seat.label}</small>
@@ -441,7 +485,10 @@ export function SeatMap({
                             `seat-btn t-${seat.type}` +
                             (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                           }
-                          onClick={() => setPickedSeat(seat)}
+                          onClick={() => {
+                            setPickedSeat(seat)
+                            setSeatInput(String(seat.num))
+                          }}
                           title={`Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`}
                         >
                           <b>{seat.num}</b>
@@ -466,8 +513,17 @@ export function SeatMap({
                               `seat-btn t-${seat.type}` +
                               (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                             }
-                            onClick={() => seat.num > 0 && setPickedSeat(seat)}
-                            title={seat.num ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}` : 'Unreserved bench'}
+                            onClick={() => {
+                              if (seat.num > 0) {
+                                setPickedSeat(seat)
+                                setSeatInput(String(seat.num))
+                              }
+                            }}
+                            title={
+                              seat.num
+                                ? `Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`
+                                : 'Unreserved bench'
+                            }
                           >
                             <b>{seat.num || 'GN'}</b>
                             <small>{seat.label}</small>
@@ -484,7 +540,10 @@ export function SeatMap({
                                 `seat-btn t-${seat.type}` +
                                 (pickedSeat?.num && pickedSeat.num === seat.num ? ' is-picked' : '')
                               }
-                              onClick={() => setPickedSeat(seat)}
+                              onClick={() => {
+                                setPickedSeat(seat)
+                                setSeatInput(String(seat.num))
+                              }}
                               title={`Seat ${seat.num} · ${TYPE_LABEL[seat.type]}`}
                             >
                               <b>{seat.num}</b>
@@ -498,9 +557,13 @@ export function SeatMap({
                 )}
               </div>
             </div>
-          ))}
-        </div>
-        <div className="seatmap-end">Rear / Guard end →</div>
+          )
+        })}
+      </div>
+
+      <div className="seatmap-end">
+        <span>Rear / Guard →</span>
+        <span>Door / WC</span>
       </div>
 
       <p className="seatmap-note">{meta.note}</p>
