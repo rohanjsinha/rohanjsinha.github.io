@@ -2,10 +2,12 @@ import { useState, type ReactNode } from 'react'
 import {
   Armchair,
   ArrowRight,
+  BarChart3,
   Box,
   ChevronUp,
   ChevronRight,
   Clock3,
+  Info,
   MapPin,
   Navigation,
   RefreshCw,
@@ -343,6 +345,28 @@ function Journey({ r }: { r: Run }) {
           onClick={() => a.ride()}
         >
           {a.waitingForRide ? <RefreshCw className="spin" /> : <Box />} Ride 3D
+        </button>
+      </div>
+      <div className="actions" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+        <button
+          className={a.routeTab === 'stats' ? 'pressed' : ''}
+          onClick={() => {
+            a.setRouteTab('stats')
+            if (a.small) a.setSnap('full')
+          }}
+          title="Train speed, delay & journey statistics"
+        >
+          <BarChart3 /> Stats
+        </button>
+        <button
+          className={a.routeTab === 'info' ? 'pressed' : ''}
+          onClick={() => {
+            a.setRouteTab('info')
+            if (a.small) a.setSnap('full')
+          }}
+          title="Train details, engine info & ticket classes"
+        >
+          <Info /> Info
         </button>
       </div>
       {a.spotlight && (
@@ -749,27 +773,6 @@ export function TrainPanel() {
         }
       />
       <Journey r={r} />
-      <nav className="tabs sticky-tabs" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-        {(
-          [
-            ['equipment', 'Seat map'],
-            ['stats', 'Stats'],
-            ['info', 'Info'],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            className={id === tab ? 'chosen' : ''}
-            key={id}
-            style={{ fontSize: 12.5, paddingLeft: 4, paddingRight: 4, whiteSpace: 'nowrap' }}
-            onClick={() => {
-              a.setRouteTab(id)
-              if (a.small) a.setSnap('full')
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
       {tab === 'stops' ? (
         <>
           <Story train={r.train} day={r.day} />
