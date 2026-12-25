@@ -20,6 +20,7 @@ import { Titlebar } from './ui/common'
 import { name } from './core/catalog'
 import { clamp } from './core/geometry'
 import { type LoadPhase } from './core/transfer'
+import './ui/desktop-v2.css'
 
 function Panel() {
   const a = useApp()
