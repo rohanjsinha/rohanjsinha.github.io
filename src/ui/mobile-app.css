@@ -236,9 +236,9 @@
 }
 
 /* Hide redundant inline search + Explore/Nearby/Saved tabs on home mobile (moved to top pill + bottom nav!) */
-.radar.mobile .panel.explore .home-search,
-.radar.mobile .panel.near .home-search,
-.radar.mobile .panel.saved .home-search,
+.radar.mobile .panel.explore .search-area,
+.radar.mobile .panel.near .search-area,
+.radar.mobile .panel.saved .search-area,
 .radar.mobile .panel.explore .main-tabs,
 .radar.mobile .panel.near .main-tabs,
 .radar.mobile .panel.saved .main-tabs {
