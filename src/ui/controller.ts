@@ -717,11 +717,9 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
     )
   }
   function radiusZoom(r: number) {
-    if (r <= 10) return 11.1
-    if (r <= 20) return 10.1
-    if (r <= 30) return 9.5
-    if (r <= 40) return 9.1
-    return 8.7
+    const base =
+      r <= 10 ? 11.1 : r <= 20 ? 10.1 : r <= 30 ? 9.5 : r <= 40 ? 9.1 : 8.7
+    return small ? base - 1.35 : base
   }
   function updateRadius(r: number) {
     setRadius(r)

@@ -63,7 +63,7 @@
   flex-shrink: 0;
 }
 
-/* Mobile positioning: sits neatly beneath the top pocket header */
+/* Mobile positioning: sits neatly beneath the top pocket header with swipe hint */
 .radar.mobile .loko-top-nav {
   top: calc(var(--gap) + 52px + env(safe-area-inset-top, 0px));
   left: var(--gap);
@@ -73,14 +73,20 @@
 
 .radar.mobile .loko-nav-strip {
   width: 100%;
-  padding: 3px;
-  border-radius: 13px;
+  padding: 4px 18px 4px 4px;
+  gap: 3px;
+  border-radius: 14px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
 }
 
 .radar.mobile .loko-nav-btn {
-  height: 30px;
-  padding: 0 9px;
+  height: 35px;
+  padding: 0 10px;
   font-size: 12px;
+  scroll-snap-align: start;
 }
 
 /* Drawer / modal overlay */
