@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { ChevronUp, X } from 'lucide-react'
 import { ScenicPlayer } from './ui/ScenicPlayer'
 import { MapStage } from './MapStage'
@@ -14,6 +14,7 @@ import { MysteryPanel } from './ui/Mystery'
 import { PassportPanel } from './ui/Passport'
 import { StationPanel } from './ui/StationPanel'
 import { LokoMenu } from './ui/LokoMenu'
+import { DesktopTopBar } from './ui/DesktopTopBar'
 import { MobileTopBar, MobileBottomNav } from './ui/MobileAppBar'
 import { RideControls } from './ui/RideControls'
 import { Titlebar } from './ui/common'
@@ -180,12 +181,19 @@ export function App({
   const tracks = phase === 'ready'
   const a = useDashboard(phase, priority)
   const studio = a.three && (!!a.journey || a.angle !== 'free')
+  const [drawerOpen, setDrawerOpen] = useState(true)
+  useEffect(() => {
+    if (!a.small && (a.page.kind !== 'explore' || a.selected || a.station)) {
+      setDrawerOpen(true)
+    }
+  }, [a.small, a.page.kind, a.selected, a.station])
   return (
     <DashboardContext.Provider value={a}>
       <main
         className={
           'radar' +
           (a.small ? ' mobile' : '') +
+          (!a.small && !drawerOpen ? ' desk-drawer-closed' : '') +
           (a.three ? ' ride' : '') +
           (a.fullscreen ? ' cinema' : '') +
           (studio ? ' voyage' : '') +
@@ -243,6 +251,12 @@ export function App({
           <RideControls />
         ) : (
           <>
+            {!a.small && (
+              <DesktopTopBar
+                drawerOpen={drawerOpen}
+                onToggleDrawer={() => setDrawerOpen((open) => !open)}
+              />
+            )}
             <MapTop loading={phase === 'preview' || phase === 'timetable' ? percent : undefined} />
             <LokoMenu />
             {a.small && <MobileTopBar onFilter={() => a.show('filters')} />}
