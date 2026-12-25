@@ -315,8 +315,15 @@ function Journey({ r }: { r: Run }) {
         </div>
       )}
       <div className="actions" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
-        <button onClick={a.fullRoute}>
-          <Route /> Route
+        <button
+          className={a.routeTab === 'stops' ? 'pressed' : ''}
+          onClick={() => {
+            a.fullRoute()
+            a.setRouteTab('stops')
+          }}
+          title="Show full route on map & stops timetable"
+        >
+          <Route /> Route / Stops
         </button>
         <button
           disabled={a.waitingForRide || hiddenPosition(r)}
@@ -697,39 +704,26 @@ export function TrainPanel() {
       <TrainTitle
         r={r}
         right={
-          <button
-            type="button"
-            disabled={!inProgress(r)}
-            className={a.follow ? 'pressed' : ''}
-            onClick={a.focus}
-            title={a.follow ? 'Stop following' : 'Follow train'}
-            aria-pressed={a.follow}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              padding: '6px 11px',
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-              cursor: inProgress(r) ? 'pointer' : 'not-allowed',
-              border: a.follow ? '1px solid var(--blue)' : '1px solid var(--stroke)',
-              background: a.follow ? 'var(--blue)' : 'var(--pill)',
-              color: a.follow ? '#ffffff' : 'var(--ink)',
-              opacity: inProgress(r) ? 1 : 0.45,
-            }}
-          >
-            <Navigation size={13} fill={a.follow ? 'currentColor' : 'none'} />
-            {a.follow ? 'Following' : 'Follow'}
-          </button>
+          <div className="actions" style={{ marginBottom: 0 }}>
+            <button
+              type="button"
+              disabled={!inProgress(r)}
+              className={a.follow ? 'pressed' : ''}
+              onClick={a.focus}
+              title={a.follow ? 'Stop following' : 'Follow train'}
+              aria-pressed={a.follow}
+              style={{ padding: '7px 12px', flex: '0 0 auto' }}
+            >
+              <Navigation fill={a.follow ? 'currentColor' : 'none'} />{' '}
+              {a.follow ? 'Following' : 'Follow'}
+            </button>
+          </div>
         }
       />
       <Journey r={r} />
-      <nav className="tabs sticky-tabs" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+      <nav className="tabs sticky-tabs" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
         {(
           [
-            ['stops', 'Stops'],
             ['equipment', 'Seat map'],
             ['stats', 'Stats'],
             ['info', 'Info'],
