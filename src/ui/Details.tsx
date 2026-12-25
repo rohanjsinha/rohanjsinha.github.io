@@ -69,7 +69,7 @@ export function TrainTitle({
         </div>
         <h1>{r.train.name}</h1>
       </div>
-      {right && <div style={{ flexShrink: 0, alignSelf: 'flex-start', marginLeft: 4 }}>{right}</div>}
+      {right && <div style={{ flexShrink: 0, alignSelf: 'center', marginLeft: 4 }}>{right}</div>}
     </div>
   )
 }
@@ -704,7 +704,15 @@ export function TrainPanel() {
       <TrainTitle
         r={r}
         right={
-          <div className="actions" style={{ marginBottom: 0 }}>
+          <div
+            className="actions"
+            style={{
+              marginBottom: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             <button
               type="button"
               disabled={!inProgress(r)}
@@ -712,10 +720,19 @@ export function TrainPanel() {
               onClick={a.focus}
               title={a.follow ? 'Stop following' : 'Follow train'}
               aria-pressed={a.follow}
-              style={{ padding: '7px 12px', flex: '0 0 auto' }}
+              style={{
+                display: 'inline-flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6,
+                padding: '7px 12px',
+                flex: '0 0 auto',
+                whiteSpace: 'nowrap',
+              }}
             >
-              <Navigation fill={a.follow ? 'currentColor' : 'none'} />{' '}
-              {a.follow ? 'Following' : 'Follow'}
+              <Navigation size={15} fill={a.follow ? 'currentColor' : 'none'} />
+              <span>{a.follow ? 'Following' : 'Follow'}</span>
             </button>
           </div>
         }
