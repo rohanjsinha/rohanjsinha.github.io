@@ -66,6 +66,75 @@ function Explore() {
   }
   return (
     <>
+      {!a.small && !a.filtered && (
+        <section className="desk-hero" aria-label="TrainNow overview">
+          <div className="desk-hero-copy">
+            <h1>Where are you travelling?</h1>
+            <p>Live trains, coach positions &amp; seat maps across India.</p>
+          </div>
+          <div className="desk-hero-stats">
+            <div>
+              <b>{numberFormat(a.runs.length)}</b>
+              <span>Live now</span>
+            </div>
+            <div>
+              <b>8,400+</b>
+              <span>Stations</span>
+            </div>
+            <div>
+              <b>14</b>
+              <span>Liveries</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="desk-route-cta"
+            onClick={() => a.navigate({ kind: 'between' })}
+          >
+            <Route size={15} />
+            <span>Find trains between two stations</span>
+            <ChevronRight size={15} />
+          </button>
+          <div className="desk-bento">
+            <button
+              type="button"
+              className="desk-bento-card is-blue"
+              onClick={() => a.choose({ kind: 'near' })}
+            >
+              <LocateFixed size={16} />
+              <b>Nearby Tracks</b>
+              <small>20 – 50 km GPS</small>
+            </button>
+            <button
+              type="button"
+              className="desk-bento-card is-amber"
+              onClick={() => a.showDelays()}
+            >
+              <Activity size={16} />
+              <b>Station Delays</b>
+              <small>7-day live map</small>
+            </button>
+            <button
+              type="button"
+              className="desk-bento-card is-teal"
+              onClick={() => a.navigate({ kind: 'rank', sort: 'speed' }, { snap: 'full' })}
+            >
+              <TrendingUp size={16} />
+              <b>Fastest Now</b>
+              <small>Top live speeds</small>
+            </button>
+            <button
+              type="button"
+              className="desk-bento-card is-rose"
+              onClick={a.openPassport}
+            >
+              <Tickets size={16} />
+              <b>Rail Passport</b>
+              <small>Log my journeys</small>
+            </button>
+          </div>
+        </section>
+      )}
       {!a.filtered && <Posters />}
       {!a.filtered && <DailyPhoto />}
       <Heading

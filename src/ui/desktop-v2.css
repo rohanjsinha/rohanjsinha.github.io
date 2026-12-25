@@ -470,3 +470,147 @@
     width: 340px;
   }
 }
+
+/* 6. Desktop Bento Editorial Homepage Hero (Option F inspired inside Right Drawer) */
+.radar:not(.mobile) .desk-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 65%, transparent);
+}
+
+.radar:not(.mobile) .desk-hero-copy h1 {
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  color: var(--ink);
+  margin: 0;
+}
+
+.radar:not(.mobile) .desk-hero-copy p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 3px 0 0;
+  line-height: 1.38;
+}
+
+.radar:not(.mobile) .desk-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.radar:not(.mobile) .desk-hero-stats > div {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pill) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
+}
+
+.radar:not(.mobile) .desk-hero-stats b {
+  display: block;
+  font-size: 15px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.radar:not(.mobile) .desk-hero-stats span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.radar:not(.mobile) .desk-route-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(11, 99, 229, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.radar:not(.mobile) .desk-route-cta span {
+  flex: 1;
+  text-align: left;
+}
+
+.radar:not(.mobile) .desk-route-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(11, 99, 229, 0.32);
+}
+
+.radar:not(.mobile) .desk-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.radar:not(.mobile) .desk-bento-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--pill);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.radar:not(.mobile) .desk-bento-card b {
+  font-size: 12.5px;
+  font-weight: 750;
+  margin-top: 2px;
+}
+
+.radar:not(.mobile) .desk-bento-card small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.radar:not(.mobile) .desk-bento-card.is-blue {
+  background: rgba(11, 99, 229, 0.08);
+  border-color: rgba(11, 99, 229, 0.22);
+}
+.radar:not(.mobile) .desk-bento-card.is-blue svg { color: #0b63e5; }
+
+.radar:not(.mobile) .desk-bento-card.is-amber {
+  background: rgba(217, 119, 6, 0.09);
+  border-color: rgba(217, 119, 6, 0.24);
+}
+.radar:not(.mobile) .desk-bento-card.is-amber svg { color: #d97706; }
+
+.radar:not(.mobile) .desk-bento-card.is-teal {
+  background: rgba(13, 148, 136, 0.09);
+  border-color: rgba(13, 148, 136, 0.24);
+}
+.radar:not(.mobile) .desk-bento-card.is-teal svg { color: #0d9488; }
+
+.radar:not(.mobile) .desk-bento-card.is-rose {
+  background: rgba(225, 29, 72, 0.08);
+  border-color: rgba(225, 29, 72, 0.22);
+}
+.radar:not(.mobile) .desk-bento-card.is-rose svg { color: #e11d48; }
+
+.radar:not(.mobile) .desk-bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(8, 22, 42, 0.1);
+}
