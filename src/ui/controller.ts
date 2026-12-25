@@ -21,7 +21,7 @@ import {
 } from '../core/motion'
 import { timeAt, sights } from '../core/sights'
 import { exampleTrains, firstView, viewingLead } from '../core/places'
-import { route, clamp } from '../core/geometry'
+import { route, clamp, km } from '../core/geometry'
 import { answer, type Question, type Regions } from '../core/questions'
 import { instant, realTime, simulation, today, MIN, start } from '../core/time'
 import { useServiceChanges } from './useServiceChanges'
@@ -132,7 +132,8 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
   const [location, setLocation] = useState<Point>()
   const [placing, setPlacing] = useState(false)
   const [locating, setLocating] = useState(false)
-  const [radius, setRadius] = useState(5)
+  const [radius, setRadius] = useState(20)
+  const [onlyNearby, setOnlyNearby] = useState(true)
   const [message, setMessage] = useState('')
   const [fullscreen, setFullscreen] = useState(false)
   const [journey, setJourney] = useState<Ride>()
@@ -209,16 +210,16 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
   const filters = useServiceFilters(all)
   const { listed } = filters
   const scope = page.kind === 'search' ? page.scope : undefined
-  const runs = useMemo(
-    () =>
-      scope
-        ? answer(scope.question, listed, scope.regions, location).slice(
-            0,
-            scope.question.limit ?? Infinity,
-          )
-        : listed,
-    [scope, listed, location],
-  )
+  const runs = useMemo(() => {
+    const base = scope
+      ? answer(scope.question, listed, scope.regions, location).slice(
+          0,
+          scope.question.limit ?? Infinity,
+        )
+      : listed
+    if (mark && onlyNearby) return base.filter((r) => km(mark, r.position) <= radius)
+    return base
+  }, [scope, listed, location, mark, onlyNearby, radius])
   const current = instant(clock)
   const day = today(now)
   const mobileInset = sheetInset(size.height, snap, {
@@ -715,10 +716,22 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
       { maximumAge: 60_000, enableHighAccuracy: true, timeout: 9500 },
     )
   }
+  function radiusZoom(r: number) {
+    if (r <= 10) return 11.1
+    if (r <= 20) return 10.1
+    if (r <= 30) return 9.5
+    if (r <= 40) return 9.1
+    return 8.7
+  }
+  function updateRadius(r: number) {
+    setRadius(r)
+    if (mark) setView({ kind: 'point', p: mark, z: radiusZoom(r) })
+  }
   function pin(p: Point, label = 'Dropped pin') {
+    setOnlyNearby(true)
     navigate(
       { kind: 'near', p, label },
-      { replace: page.kind === 'near', target: { kind: 'point', p, z: 11.6 } },
+      { replace: page.kind === 'near', target: { kind: 'point', p, z: radiusZoom(radius) } },
     )
   }
   async function missing(n: string, runDay?: number) {
@@ -992,7 +1005,9 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
     drop,
     placing,
     radius,
-    setRadius,
+    setRadius: updateRadius,
+    onlyNearby,
+    setOnlyNearby,
     notify,
     message,
     dismiss,

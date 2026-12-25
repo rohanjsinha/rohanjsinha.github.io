@@ -206,7 +206,7 @@ export function App({
           radius={a.mark ? a.radius : undefined}
           settings={a.settings}
           dark={a.mapDark}
-          filtered={!!a.scope || a.filtered}
+          filtered={!!a.scope || a.filtered || (!!a.mark && a.onlyNearby)}
           tracks={tracks}
           small={a.small}
           safeTop={a.size.safeTop}
