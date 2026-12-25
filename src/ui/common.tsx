@@ -12,14 +12,14 @@ import {
   Clock3,
   MapPin,
 } from 'lucide-react'
-import { stationImage, trainAlbum, photos } from '../core/photos'
+import { stationImage } from '../core/photos'
 import { Photograph } from './Photos'
 import { moment, shortName } from '../core/sights'
-import { groups, stations, name, stationRole, type Train, unitArt } from '../core/catalog'
+import { groups, stations, name, stationRole, type Train } from '../core/catalog'
 import { type Run, speedText } from '../core/motion'
 import { dayLabel, fmt } from '../core/time'
 import { Wordmark } from '../Wordmark'
-import { TrainArt } from '../TrainArt'
+import { spriteUrl } from '../markers'
 import { brand, useApp } from './controller'
 
 export function Brand() {
@@ -164,7 +164,6 @@ export function Row({
   const a = useApp()
   const t = train || r!.train
   const run = r || a.viewRun(t, day)
-  const feature = art && trainAlbum(t)[0]
   const first = run.fix?.first ?? 0,
     last = run.fix?.last ?? t.stops.length - 1
   const from = first ? name(t.stops[first][0]) : t.from
@@ -175,12 +174,19 @@ export function Row({
       onClick={action || (() => a.select(t, day ?? run.day))}
       style={iconStyle(t)}
     >
-      {feature ? (
-        <span className="photo-thumb" title={feature.subject + ' · ' + photos[feature.id].caption}>
-          <Photograph id={feature.id} small alt="" fallback={<TrainArt group={unitArt(t)} />} />
-        </span>
-      ) : art ? (
-        <TrainArt group={unitArt(t)} />
+      {art ? (
+        <img
+          src={spriteUrl(t.group, t.cat, t.motionClass)}
+          alt=""
+          loading="lazy"
+          style={{
+            width: 56,
+            height: 56,
+            objectFit: 'contain',
+            flexShrink: 0,
+            filter: 'drop-shadow(0 3px 5px rgba(8, 24, 48, 0.2))',
+          }}
+        />
       ) : (
         <i className="side-marker" />
       )}

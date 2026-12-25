@@ -21,13 +21,13 @@ type SpriteKey =
 // scale = safe fit inside the 256×256 tile so no nose or shadow clips at 45°
 // dy = vertical pixel offset so the locomotive body center rides directly on the rail
 const spriteSpecs: Record<SpriteKey, { url: string; scale: number; baseDeg: number; dy: number }> = {
-  vande: { url: '/sprites/vande.png?v=2', scale: 0.86, baseDeg: 111.9, dy: -0.8 },
-  wap7: { url: '/sprites/wap7.png?v=2', scale: 0.88, baseDeg: 108.8, dy: 0.9 },
-  shatabdi: { url: '/sprites/shatabdi.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.2 },
+  vande: { url: '/sprites/vande.png?v=3', scale: 0.86, baseDeg: 112.0, dy: 0.9 },
+  wap7: { url: '/sprites/wap7.png?v=3', scale: 0.88, baseDeg: 108.7, dy: 12.7 },
+  shatabdi: { url: '/sprites/shatabdi.png?v=3', scale: 0.88, baseDeg: 109.1, dy: 13.4 },
   amrit: { url: '/sprites/amrit.png?v=1', scale: 0.88, baseDeg: 108.7, dy: 0.8 },
-  tejas: { url: '/sprites/tejas.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 0.6 },
-  duronto: { url: '/sprites/duronto.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 0.8 },
-  garibrath: { url: '/sprites/garibrath.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.4 },
+  tejas: { url: '/sprites/tejas.png?v=3', scale: 0.88, baseDeg: 108.6, dy: 12.5 },
+  duronto: { url: '/sprites/duronto.png?v=3', scale: 0.88, baseDeg: 108.7, dy: 12.7 },
+  garibrath: { url: '/sprites/garibrath.png?v=3', scale: 0.88, baseDeg: 109.1, dy: 13.5 },
   superfast: { url: '/sprites/superfast.png?v=1', scale: 0.88, baseDeg: 108.8, dy: 1.2 },
   express: { url: '/sprites/express.png?v=2', scale: 0.88, baseDeg: 107.8, dy: -1.9 },
   memu: { url: '/sprites/memu.png?v=1', scale: 0.84, baseDeg: 111.9, dy: 15.0 },
@@ -76,6 +76,10 @@ function resolveSprite(group: number, cat?: string, motionClass?: string): Sprit
   if (group === 5) return 'local'
   if (group === 6) return 'steam'
   return 'express'
+}
+
+export function spriteUrl(group: number, cat?: string, motionClass?: string) {
+  return spriteSpecs[resolveSprite(group, cat, motionClass)].url
 }
 
 let startedLoading = false

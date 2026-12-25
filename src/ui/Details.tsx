@@ -14,7 +14,7 @@ import {
   TicketPlus,
   Play,
 } from 'lucide-react'
-import { name, stations, numberFormat, unitArt, numbered } from '../core/catalog'
+import { name, stations, numberFormat, numbered } from '../core/catalog'
 import {
   type Run,
   inProgress,
@@ -30,9 +30,7 @@ import {
 } from '../core/motion'
 import { route } from '../core/geometry'
 import { duration, relative, clock, fmt, delayLabel, dayLabel, today } from '../core/time'
-import { trainAlbum } from '../core/photos'
-import { Cover } from './Photos'
-import { TrainArt } from '../TrainArt'
+import { spriteUrl } from '../markers'
 import { Back, More, iconStyle } from './common'
 import { useApp } from './controller'
 import { enquiryUrl, delayTone, readable, SourceLink } from './detailParts'
@@ -41,10 +39,20 @@ import { TrainStats } from './TrainStats'
 import { Story } from './Story'
 
 export function TrainTitle({ r, compact = false }: { r: Run; compact?: boolean }) {
-  const images = compact ? [] : trainAlbum(r.train)
+  const thumb = spriteUrl(r.train.group, r.train.cat, r.train.motionClass)
   return (
     <div className={'train-title' + (compact ? ' compact' : '')} style={iconStyle(r.train)}>
-      {images.length ? <Cover frames={images} small /> : <TrainArt group={unitArt(r.train)} />}
+      <img
+        src={thumb}
+        alt={r.train.name}
+        style={{
+          width: compact ? 52 : 76,
+          height: compact ? 52 : 76,
+          objectFit: 'contain',
+          flexShrink: 0,
+          filter: 'drop-shadow(0 4px 6px rgba(8, 24, 48, 0.24))',
+        }}
+      />
       <div className="body">
         <div className="train-id">
           <b className="service">{r.train.num}</b>
