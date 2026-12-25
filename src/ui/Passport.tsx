@@ -15,7 +15,7 @@ import { name, numberFormat } from '../core/catalog'
 import { tripKey, type RailTrip } from '../core/passport'
 import { dayLabel, today } from '../core/time'
 import { useApp } from './controller'
-import { Heading, More } from './common'
+import { Back, Heading, More } from './common'
 
 export function PassportLink() {
   const { openPassport, passport } = useApp()
@@ -141,13 +141,17 @@ export function PassportPanel() {
   const [limit, setLimit] = useState(20)
   if (error)
     return (
-      <p role="alert" className="notice">
-        {error}
-      </p>
+      <>
+        <Back label="Back" />
+        <p role="alert" className="notice">
+          {error}
+        </p>
+      </>
     )
   if (!longest)
     return (
       <>
+        <Back label="Back" />
         <div className="passport-cover empty">
           <span>Rail Passport</span>
           <strong>India by rail</strong>
@@ -165,6 +169,7 @@ export function PassportPanel() {
     )
   return (
     <>
+      <Back label="Back" />
       <div className="passport-cover">
         <div className="split">
           <span>My journeys</span>

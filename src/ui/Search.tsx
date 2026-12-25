@@ -139,6 +139,7 @@ export function FindPanel() {
   }
   return (
     <>
+      <Back label="Back" />
       <div className="search-area active-search">
         <div className="input-inner">
           <Search size={18} />

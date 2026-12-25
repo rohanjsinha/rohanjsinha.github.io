@@ -19,7 +19,7 @@ import { speedText } from '../core/motion'
 import { clock } from '../core/time'
 import { resolveTrainLivery } from './CoachStrip2D'
 import { useApp } from './controller'
-import { Heading, Hint, Row, StationRow, More } from './common'
+import { Back, Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
 import { Nearby } from './Nearby'
 import { PassportLink } from './Passport'
@@ -330,9 +330,13 @@ function Saved() {
 export function Landing() {
   const a = useApp()
   return a.page.kind === 'near' ? (
-    <Nearby />
+    <>
+      <Back label="Back" />
+      <Nearby />
+    </>
   ) : a.page.kind === 'saved' ? (
     <>
+      <Back label="Back" />
       <PassportLink />
       <Saved />
     </>

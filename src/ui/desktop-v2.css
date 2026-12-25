@@ -12,7 +12,7 @@
 .radar:not(.mobile):not(.ride) .map-top,
 .radar:not(.mobile) .panel.desktop .titlebar,
 .radar:not(.mobile) .panel.desktop .home-search,
-.radar:not(.mobile) .panel.desktop .search-area,
+.radar:not(.mobile) .panel.desktop .search-area:not(.active-search),
 .radar:not(.mobile) .panel.desktop .tabs.main-tabs {
   display: none !important;
 }

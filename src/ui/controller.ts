@@ -911,8 +911,22 @@ export function useDashboard(phase: LoadPhase, priority?: readonly string[]) {
         else updateMap({ mode: dark ? 'light' : 'dark' })
       }
     }
+    ;(window as unknown as { __trainnowBack?: () => boolean }).__trainnowBack = () => {
+      if (fullscreen) {
+        setFullscreen(false)
+        return true
+      }
+      if (menu || placing || three || page.kind !== 'explore' || stack.current.length > 0) {
+        back()
+        return true
+      }
+      return false
+    }
     window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
+    return () => {
+      window.removeEventListener('keydown', key)
+      delete (window as unknown as { __trainnowBack?: () => boolean }).__trainnowBack
+    }
   })
   return {
     phase,

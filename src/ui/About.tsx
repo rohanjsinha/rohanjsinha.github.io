@@ -73,6 +73,21 @@ export function About() {
           <b>{numberFormat(stationList.length)}</b> stations
         </span>
       </div>
+      <a
+        href="/downloads/TrainNow.apk"
+        download="TrainNow.apk"
+        className="primary wide"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
+          marginTop: '10px',
+          textDecoration: 'none',
+        }}
+      >
+        <TrainFront size={16} /> Download Android APK (TrainNow.apk)
+      </a>
       <h3>How the map works</h3>
       <p>
         Opening the map checks service changes, positions and completed journeys via{' '}
