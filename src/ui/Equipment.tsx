@@ -49,6 +49,30 @@ export function SeatMapOnly({ r }: { r: Run }) {
         availableClasses={availableClasses}
         defaultClass={defaultClass}
       />
+      {s.style !== 'commuter' && s.style !== 'freight' && (
+        <div style={{ marginTop: 14 }}>
+          <Heading title="Seats & berths" />
+          <p className="lead">
+            IRCTC lists vacant reserved berths by coach and segment after charting. Total passengers
+            aboard aren’t reported.
+          </p>
+          <div className="chart-link">
+            <Users size={18} />
+            <span>
+              <b>Train {t.num}</b>
+              <small>
+                {dayLabel(r.day)} · {t.stops[Math.min(t.stops.length - 2, r.index + 1)][0]}
+              </small>
+            </span>
+            <SourceLink href={chart}>IRCTC charts</SourceLink>
+          </div>
+          {!order?.length && (
+            <SourceLink href={'https://railcore.tech/tools/coach-position/' + t.num}>
+              Look up coach positions
+            </SourceLink>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -227,30 +251,6 @@ export function Equipment({ r }: { r: Run }) {
           })}
         </div>
       </div>
-      {s.style !== 'commuter' && s.style !== 'freight' && (
-        <>
-          <Heading title="Seats & berths" />
-          <p className="lead">
-            IRCTC lists vacant reserved berths by coach and segment after charting. Total passengers
-            aboard aren’t reported.
-          </p>
-          <div className="chart-link">
-            <Users size={18} />
-            <span>
-              <b>Train {t.num}</b>
-              <small>
-                {dayLabel(r.day)} · {t.stops[Math.min(t.stops.length - 2, r.index + 1)][0]}
-              </small>
-            </span>
-            <SourceLink href={chart}>IRCTC charts</SourceLink>
-          </div>
-          {!layout && (
-            <SourceLink href={'https://railcore.tech/tools/coach-position/' + t.num}>
-              Look up coach positions
-            </SourceLink>
-          )}
-        </>
-      )}
     </div>
   )
 }
