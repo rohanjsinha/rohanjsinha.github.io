@@ -317,7 +317,10 @@ function Journey({ r }: { r: Run }) {
           )}
         </div>
       )}
-      <div className="actions" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <div
+        className="actions"
+        style={{ gridTemplateColumns: r.train.group === 7 || r.train.cat === 'PEXP' ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)' }}
+      >
         <button
           className={a.routeTab === 'stops' ? 'pressed' : ''}
           onClick={() => {
@@ -328,16 +331,18 @@ function Journey({ r }: { r: Run }) {
         >
           <Route /> Route / Stops
         </button>
-        <button
-          className={a.routeTab === 'equipment' ? 'pressed' : ''}
-          onClick={() => {
-            a.setRouteTab('equipment')
-            if (a.small) a.setSnap('full')
-          }}
-          title="Coach position & seat map"
-        >
-          <Armchair /> Seat map
-        </button>
+        {r.train.group !== 7 && r.train.cat !== 'PEXP' && (
+          <button
+            className={a.routeTab === 'equipment' ? 'pressed' : ''}
+            onClick={() => {
+              a.setRouteTab('equipment')
+              if (a.small) a.setSnap('full')
+            }}
+            title="Coach position & seat map"
+          >
+            <Armchair /> Seat map
+          </button>
+        )}
         <button
           disabled={a.waitingForRide || hiddenPosition(r)}
           aria-busy={a.waitingForRide}
@@ -786,6 +791,11 @@ export function TrainPanel() {
           <div style={{ marginTop: 14 }}>
             <Equipment r={r} />
           </div>
+        </>
+      ) : r.train.group === 7 || r.train.cat === 'PEXP' ? (
+        <>
+          <Story train={r.train} day={r.day} />
+          <StopTable r={r} />
         </>
       ) : (
         <SeatMapOnly r={r} />
