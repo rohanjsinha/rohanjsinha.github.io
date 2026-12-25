@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import {
+  Armchair,
   ArrowRight,
   Box,
   ChevronUp,
@@ -314,7 +315,7 @@ function Journey({ r }: { r: Run }) {
           )}
         </div>
       )}
-      <div className="actions" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+      <div className="actions" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
         <button
           className={a.routeTab === 'stops' ? 'pressed' : ''}
           onClick={() => {
@@ -324,6 +325,16 @@ function Journey({ r }: { r: Run }) {
           title="Show full route on map & stops timetable"
         >
           <Route /> Route / Stops
+        </button>
+        <button
+          className={a.routeTab === 'equipment' ? 'pressed' : ''}
+          onClick={() => {
+            a.setRouteTab('equipment')
+            if (a.small) a.setSnap('full')
+          }}
+          title="Coach position & seat map"
+        >
+          <Armchair /> Seat map
         </button>
         <button
           disabled={a.waitingForRide || hiddenPosition(r)}

@@ -37,6 +37,7 @@ export function SeatMapOnly({ r }: { r: Run }) {
     try {
       const coaches = await checkFormation(t, r.day)
       a.setFormations((prev) => ({ ...prev, [t.num]: coaches }))
+      setAutoPicked(false)
     } catch {
       setNone(true)
     } finally {
@@ -121,7 +122,6 @@ export function SeatMapOnly({ r }: { r: Run }) {
         activeCoach={selectedCoachCode}
         coachPos={coachPosLabel}
         coachList={layout}
-        selectedCoachIndex={coach}
         onSelectCoach={setCoach}
         availableClasses={availableClasses}
         defaultClass={defaultClass}
