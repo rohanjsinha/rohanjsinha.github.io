@@ -230,7 +230,7 @@
 /* 2. Dock LokoMenu Tool Strip cleanly at bottom-left inside the map canvas */
 .radar:not(.mobile) .loko-top-nav {
   top: auto;
-  bottom: 70px;
+  bottom: 78px;
   left: 16px;
   right: auto;
   justify-content: flex-start;
@@ -395,7 +395,7 @@
   position: absolute;
   left: calc((100vw - 408px) / 2);
   right: auto;
-  bottom: 16px;
+  bottom: 26px;
   transform: translateX(-50%);
   max-width: calc(100vw - 440px);
   overflow-x: auto;
@@ -443,13 +443,13 @@
 .radar:not(.mobile) .credits {
   left: 16px;
   right: auto;
-  bottom: 6px;
+  bottom: 4px;
 }
 
 .radar:not(.mobile) .map-scale {
   left: 16px !important;
   right: auto !important;
-  bottom: 26px !important;
+  bottom: 34px !important;
 }
 
 @media (max-width: 1120px) {
