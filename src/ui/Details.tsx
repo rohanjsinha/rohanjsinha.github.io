@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   ArrowRight,
   Box,
@@ -38,7 +38,15 @@ import { Equipment, SeatMapOnly } from './Equipment'
 import { TrainStats } from './TrainStats'
 import { Story } from './Story'
 
-export function TrainTitle({ r, compact = false }: { r: Run; compact?: boolean }) {
+export function TrainTitle({
+  r,
+  compact = false,
+  right,
+}: {
+  r: Run
+  compact?: boolean
+  right?: ReactNode
+}) {
   const thumb = spriteUrl(r.train.group, r.train.cat, r.train.motionClass, r.train.name)
   return (
     <div className={'train-title' + (compact ? ' compact' : '')} style={iconStyle(r.train)}>
@@ -53,7 +61,7 @@ export function TrainTitle({ r, compact = false }: { r: Run; compact?: boolean }
           filter: 'drop-shadow(0 4px 6px rgba(8, 24, 48, 0.24))',
         }}
       />
-      <div className="body">
+      <div className="body" style={{ flex: 1, minWidth: 0 }}>
         <div className="train-id">
           <b className="service">{r.train.num}</b>
           {(!r.train.external || r.fix?.cancelled) && <span>{dayLabel(r.day)}</span>}
@@ -61,6 +69,7 @@ export function TrainTitle({ r, compact = false }: { r: Run; compact?: boolean }
         </div>
         <h1>{r.train.name}</h1>
       </div>
+      {right && <div style={{ flexShrink: 0, alignSelf: 'flex-start', marginLeft: 4 }}>{right}</div>}
     </div>
   )
 }
@@ -305,18 +314,9 @@ function Journey({ r }: { r: Run }) {
           )}
         </div>
       )}
-      <div className="actions">
+      <div className="actions" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
         <button onClick={a.fullRoute}>
           <Route /> Route
-        </button>
-        <button
-          disabled={!inProgress(r)}
-          className={a.follow ? 'pressed' : ''}
-          onClick={a.focus}
-          title={a.follow ? 'Stop following' : 'Follow train'}
-        >
-          <Navigation fill={a.follow ? 'currentColor' : 'none'} />{' '}
-          {a.follow ? 'Following' : 'Follow'}
         </button>
         <button
           disabled={a.waitingForRide || hiddenPosition(r)}
@@ -694,7 +694,37 @@ export function TrainPanel() {
           )
         }
       />
-      <TrainTitle r={r} />
+      <TrainTitle
+        r={r}
+        right={
+          <button
+            type="button"
+            disabled={!inProgress(r)}
+            className={a.follow ? 'pressed' : ''}
+            onClick={a.focus}
+            title={a.follow ? 'Stop following' : 'Follow train'}
+            aria-pressed={a.follow}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              padding: '6px 11px',
+              borderRadius: 999,
+              fontSize: 12,
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+              cursor: inProgress(r) ? 'pointer' : 'not-allowed',
+              border: a.follow ? '1px solid var(--blue)' : '1px solid var(--stroke)',
+              background: a.follow ? 'var(--blue)' : 'var(--pill)',
+              color: a.follow ? '#ffffff' : 'var(--ink)',
+              opacity: inProgress(r) ? 1 : 0.45,
+            }}
+          >
+            <Navigation size={13} fill={a.follow ? 'currentColor' : 'none'} />
+            {a.follow ? 'Following' : 'Follow'}
+          </button>
+        }
+      />
       <Journey r={r} />
       <nav className="tabs sticky-tabs" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
         {(
