@@ -236,6 +236,111 @@
   color: #1d4ed8;
 }
 
+/* Real transparent 2D PNG Engine & Coach units */
+.cp2d-img-car {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  margin: 0 -2px;
+  background: transparent;
+  cursor: pointer;
+  height: 58px;
+  flex-shrink: 0;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.cp2d-img-car.is-engine {
+  cursor: default;
+}
+
+.cp2d-img-car img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cp2d-img-car:not(.is-engine):hover img {
+  filter: drop-shadow(0 3px 6px rgba(37, 99, 235, 0.32));
+}
+
+.cp2d-img-car.is-active img {
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.55));
+}
+
+.cp2d-img-car.is-active::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #2563eb;
+}
+
+.cp2d-img-badge {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #334155;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+  line-height: 1.05;
+  min-width: 38px;
+}
+
+.cp2d-img-badge b {
+  font-size: 11px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.cp2d-img-badge small {
+  font-size: 7.2px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cp2d-img-badge.is-active {
+  background: #2563eb;
+  border-color: #1d4ed8;
+}
+
+.cp2d-img-badge.is-active b {
+  color: #ffffff;
+}
+
+.cp2d-img-tag {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
 /* ===== Compact Seat Map Header & Search ===== */
 .seatmap-compact-head {
   display: flex;
