@@ -55,7 +55,7 @@ export function DesktopTopBar({
           title="TrainNow — Show all India"
           aria-label="TrainNow home"
         >
-          <img width="30" height="27" src="/radar.svg" alt="" />
+          <img width="32" height="32" src="/radar.svg?v=1a" alt="" style={{ borderRadius: 9 }} />
         </button>
 
         <nav className="rail-nav" aria-label="Primary">

@@ -42,7 +42,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
             a.setSnap('mini')
           }}
         >
-          <img src="/radar.svg?v=2" width="28" height="28" alt="TrainNow" />
+          <img src="/radar.svg?v=1a" width="28" height="28" alt="TrainNow" />
         </button>
 
         <button

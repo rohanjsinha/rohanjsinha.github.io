@@ -5,22 +5,26 @@
   --mapp-safe-b: env(safe-area-inset-bottom, 0px);
   --mapp-safe-t: env(safe-area-inset-top, 0px);
   --mapp-nav-total: calc(var(--mapp-nav-h) + var(--mapp-safe-b));
-  --mapp-accent: #0b63e5;
-  --mapp-pill-bg: #dcebff;
-  --mapp-glass: color-mix(in srgb, var(--surface) 93%, transparent);
+  --mapp-accent: #0284c7;
+  --mapp-pill-bg: #e0f2fe;
+  --mapp-navy: #0f172a;
+  --mapp-sky: #38bdf8;
+  --mapp-saffron: #f97316;
+  --mapp-live: #22c55e;
+  --mapp-glass: color-mix(in srgb, var(--surface) 94%, transparent);
   --mapp-glass-solid: color-mix(in srgb, var(--surface) 98%, transparent);
   --mapp-shadow:
-    0 6px 22px rgba(8, 28, 56, 0.14),
-    0 1px 4px rgba(8, 28, 56, 0.08);
+    0 8px 24px rgba(15, 23, 42, 0.16),
+    0 1px 4px rgba(15, 23, 42, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   .radar.mobile {
-    --mapp-accent: #6daeff;
-    --mapp-pill-bg: rgba(74, 148, 255, 0.24);
+    --mapp-accent: #38bdf8;
+    --mapp-pill-bg: rgba(56, 189, 248, 0.22);
     --mapp-shadow:
-      0 8px 26px rgba(0, 0, 0, 0.42),
-      0 1px 4px rgba(0, 0, 0, 0.28);
+      0 8px 28px rgba(0, 0, 0, 0.48),
+      0 1px 4px rgba(0, 0, 0, 0.32);
   }
 }
 

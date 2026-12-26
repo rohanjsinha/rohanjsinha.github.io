@@ -6,15 +6,15 @@
 <link rel="author" href="https://x.com/rohanjsinha">
 <meta name="twitter:creator" content="@rohanjsinha">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f9fb">
+<meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TrainNow">
-<link rel="icon" href="/radar-16.png" type="image/png" sizes="16x16">
-<link rel="icon" href="/radar-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="icon" href="/radar.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/radar-180.png?v=2">
+<link rel="icon" href="/radar-16.png?v=1a" type="image/png" sizes="16x16">
+<link rel="icon" href="/radar-32.png?v=1a" type="image/png" sizes="32x32">
+<link rel="icon" href="/radar.svg?v=1a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/radar-180.png?v=1a">
 <link rel="canonical" href="https://rohanjsinha.github.io/">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/data/snapshot.json" as="fetch" crossorigin>
@@ -38,16 +38,15 @@
 <style>
 /* Render the brand before scripts or map data arrive. */
 body{margin:0}
-.boarding{--line:#b3cff5;--rail:#0762da;--bg:#f6f9ff;position:fixed;inset:0;padding:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(29px,5vh);text-align:center;background:radial-gradient(ellipse at center,#fff,var(--bg) 80%);color:#0c2442;font:14px/1.5 system-ui,sans-serif}
-.boarding-view{width:min(510px,91vw,105vh);aspect-ratio:2.25;flex-shrink:0;border-radius:clamp(15px,4vw,25px);overflow:hidden;box-shadow:0 16px 46px #0820411f}
+.boarding{--line:#334155;--rail:#38bdf8;--bg:#0f172a;position:fixed;inset:0;padding:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(29px,5vh);text-align:center;background:radial-gradient(ellipse at center,#1e293b,var(--bg) 78%);color:#f8fafc;font:14px/1.5 system-ui,sans-serif}
+.boarding-view{width:min(510px,91vw,105vh);aspect-ratio:2.25;flex-shrink:0;border-radius:clamp(15px,4vw,25px);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,0.45);border:1px solid rgba(56,189,248,0.22)}
 .boarding img{display:block;width:100%;height:auto}
 .boarding-logo{width:min(250px,65vw,60vh);aspect-ratio:4.97}
 .boarding-track{height:2px;background:var(--line);border-radius:3px;width:min(176px,40vw);position:relative;display:flex;justify-content:space-between;align-items:center}
 .boarding-track i{width:7px;height:7px;background:var(--bg);border:2px solid var(--line);box-sizing:border-box;border-radius:50%}
-.boarding-track:after{content:"";position:absolute;left:0;height:10px;width:42px;transform:translateX(-100%);border-radius:20px;background:radial-gradient(circle at calc(100% - 5px) 50%,#ff731e 0 4.5px,transparent 5px),linear-gradient(90deg,transparent,var(--rail)) left center / 90% 3px no-repeat}
+.boarding-track:after{content:"";position:absolute;left:0;height:10px;width:42px;transform:translateX(-100%);border-radius:20px;background:radial-gradient(circle at calc(100% - 5px) 50%,#fb923c 0 4.5px,transparent 5px),linear-gradient(90deg,transparent,var(--rail)) left center / 90% 3px no-repeat}
 .slow-link{position:absolute;bottom:3vh;padding:7px;visibility:hidden;color:var(--rail);text-underline-offset:3px;animation:link-in 0s 13s forwards}
 @keyframes link-in{to{visibility:visible}}
-@media(prefers-color-scheme:dark){.boarding{--bg:#07172a;--line:#314f74;--rail:#76b7ff;background:radial-gradient(ellipse at center,#192f4a,var(--bg) 85%);color:#f4f8ff}}
 @media(prefers-reduced-motion:no-preference){
  .boarding-track:after{animation:station-run 2s ease-in-out infinite}
  @keyframes station-run{0%{left:5px;opacity:0}9%{opacity:1}83%{opacity:1}100%{left:calc(100% + 1px);opacity:0}}
@@ -60,13 +59,9 @@ body{margin:0}
 <div id="root">
   <main class="boarding" aria-label="TrainNow">
     <picture class="boarding-view">
-      <source media="(prefers-color-scheme: dark)" srcset="/art/india-map-night.jpg">
-      <img src="/art/india-map.jpg" width="675" height="300" alt="" fetchpriority="low">
+      <img src="/art/india-map-night.jpg" width="675" height="300" alt="" fetchpriority="low">
     </picture>
-    <picture class="boarding-logo">
-      <source media="(prefers-color-scheme: dark)" srcset="/brand/trainnow-dark.svg">
-      <img src="/brand/trainnow-light.svg" width="250" height="50" alt="TrainNow">
-    </picture>
+    <img src="/radar.svg?v=1a" width="112" height="112" alt="TrainNow" style="border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,0.4)">
     <div class="boarding-track" role="status" aria-label="Loading the railway map"><i></i><i></i><i></i><i></i></div>
     <noscript>Enable JavaScript to explore the map and train schedules.</noscript>
     <a href="" class="slow-link">Taking a while? Reload the map</a>

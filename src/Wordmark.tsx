@@ -21,9 +21,9 @@ export function Wordmark() {
           fill="currentColor"
         >
           Train
-          <tspan fill="#ff671d">Now</tspan>
+          <tspan fill="#38bdf8">Now</tspan>
         </text>
-        <circle cx="149" cy="11" r="4.5" fill="#18d47b" />
+        <circle cx="149" cy="11" r="4.5" fill="#22c55e" />
       </svg>
     </span>
   )

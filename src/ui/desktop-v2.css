@@ -51,8 +51,8 @@
 
 .rail-brand:hover {
   transform: translateY(-1px);
-  background: rgba(59, 130, 246, 0.18);
-  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
 .rail-nav {
@@ -84,14 +84,15 @@
 }
 
 .rail-nav button:hover:not(.is-active) {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(56, 189, 248, 0.1);
   color: #f8fafc;
 }
 
 .rail-nav button.is-active {
-  background: #2563eb;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.42);
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #0f172a;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.38);
 }
 
 .rail-spacer {
@@ -127,8 +128,8 @@
 }
 
 .rail-icon.is-active {
-  background: rgba(37, 99, 235, 0.28);
-  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.24);
+  color: #38bdf8;
 }
 
 /* 2. Floating Top-Left Command Search Pill (beside dark rail) */
@@ -170,7 +171,7 @@
 
 .float-brand-text b {
   font-weight: 850;
-  color: #2563eb;
+  color: #0284c7;
 }
 
 .float-sep {
@@ -238,8 +239,8 @@
 
 .float-live:hover,
 .float-clock:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #0284c7;
+  color: #0284c7;
 }
 
 .float-clock.is-preview {
@@ -401,7 +402,7 @@
 }
 
 .deck-live-dot.is-live {
-  background: #16a34a;
+  background: #22c55e;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
 }
 
@@ -423,8 +424,8 @@
 }
 
 .deck-action-btn:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #0284c7;
+  color: #0284c7;
   background: var(--selected);
 }
 
@@ -442,8 +443,8 @@
 }
 
 .deck-collapse-btn:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #0284c7;
+  color: #0284c7;
 }
 
 /* Horizontal 3-Zone Deck Body */
@@ -463,8 +464,8 @@
   gap: 5px;
   padding: 11px 13px;
   border-radius: 14px;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #f8fafc;
   text-align: left;
   cursor: pointer;
@@ -490,8 +491,8 @@
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 6px;
-  background: rgba(59, 130, 246, 0.28);
-  color: #93c5fd;
+  background: rgba(249, 115, 22, 0.24);
+  color: #38bdf8;
 }
 
 .deck-hero-speed {
@@ -594,7 +595,7 @@
 
 .deck-train-card:hover {
   transform: translateY(-2px);
-  border-color: #2563eb;
+  border-color: #0284c7;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
 }
 
@@ -670,9 +671,9 @@
 }
 
 .deck-quick button:hover {
-  border-color: #2563eb;
+  border-color: #0284c7;
   background: var(--selected);
-  color: #2563eb;
+  color: #0284c7;
 }
 
 /* 6. Map controls, scale bar & credits positioned cleanly with ZERO overlap */
