@@ -17,6 +17,7 @@ import {
 import { name, point } from '../core/catalog'
 import { clock } from '../core/time'
 import { useApp } from './controller'
+import { MobileAppStrip } from './AppDownloadPrompt'
 import './mobile-app.css'
 
 export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
@@ -32,6 +33,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
 
   return (
     <header className="mapp-top" aria-label="TrainNow search and quick actions">
+      <MobileAppStrip />
       <div className="mapp-search-pill">
         <button
           type="button"

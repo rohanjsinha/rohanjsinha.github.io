@@ -16,6 +16,7 @@ import { StationPanel } from './ui/StationPanel'
 import { LokoMenu } from './ui/LokoMenu'
 import { DesktopTopBar } from './ui/DesktopTopBar'
 import { DesktopBottomDeck } from './ui/DesktopBottomDeck'
+import { DesktopAppCard } from './ui/AppDownloadPrompt'
 import { MobileTopBar, MobileBottomNav } from './ui/MobileAppBar'
 import { RideControls } from './ui/RideControls'
 import { Titlebar } from './ui/common'
@@ -280,7 +281,10 @@ export function App({
               !a.passport.active &&
               (a.delays.pins ? <DelayKey /> : <Legend />)}
             {isDeskHome && !drawerOpen && (
-              <DesktopBottomDeck open={deckOpen} onToggle={() => setDeckOpen((v) => !v)} />
+              <>
+                <DesktopAppCard />
+                <DesktopBottomDeck open={deckOpen} onToggle={() => setDeckOpen((v) => !v)} />
+              </>
             )}
             <Panel />
             {a.small && <MobileBottomNav />}
