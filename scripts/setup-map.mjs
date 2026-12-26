@@ -98,7 +98,7 @@ export function previewShape(shape, tolerance) {
 
 async function readPack(file, local) {
   if (local) return readFileSync(join(local, file))
-  const response = await fetch('https://trainradar.co.in/data/' + file, {
+  const response = await fetch('https://rohanjsinha.github.io/data/' + file, {
     redirect: 'error',
     signal: AbortSignal.timeout(30000),
   })

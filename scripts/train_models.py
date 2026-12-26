@@ -1,4 +1,4 @@
-"""Original, stylised 3D rail vehicles for TrainRadar.
+"""Original, stylised 3D rail vehicles for TrainNow.
 
 Build with Blender's background Python. Y points down the railway, Z is up.
 The meshes are illustrative models, with a separate editable object per vehicle.
@@ -747,4 +747,4 @@ for screen in bpy.data.screens:
             view.region_3d.view_rotation = cam.rotation_euler.to_quaternion()
 out = root / 'art'
 out.mkdir(exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out / 'TrainRadar-Trains.blend'), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(out / 'TrainNow-Trains.blend'), compress=True)

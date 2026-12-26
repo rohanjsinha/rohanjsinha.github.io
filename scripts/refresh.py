@@ -1,4 +1,4 @@
-"""Stage and check a TrainRadar railway snapshot. No deployment or scheduled jobs."""
+"""Stage and check a TrainNow railway snapshot. No deployment or scheduled jobs."""
 
 import argparse
 from datetime import date, timedelta
@@ -108,13 +108,23 @@ def archives(cache, through, offline):
 
 def base_data(cache, args):
     sources = json.loads((HERE / 'sources.json').read_text())
+    optional = {'tmp/pdfs/wrdn.pdf', 'tmp/pdfs/wrup.pdf'}
+    present = []
     for filename, url in sources.items():
         path = cache / filename
         if args.offline:
-            if not path.is_file():
+            if path.is_file():
+                present.append(path)
+            elif filename not in optional:
                 raise FileNotFoundError(path)
         else:
-            fetch(path, url, update=args.references)
+            try:
+                fetch(path, url, update=args.references)
+                present.append(path)
+            except Exception as err:
+                if filename not in optional:
+                    raise
+                print(f'Warning: skipping optional {filename} ({err})', flush=True)
     rail = cache / 'rail-cache.pickle'
     if args.tracks or not rail.exists():
         pbf = cache / 'atlas-geo' / 'complete.pbf'
@@ -129,7 +139,7 @@ def base_data(cache, args):
         with tempfile.TemporaryDirectory(dir=cache) as temp:
             subprocess.run([sys.executable, HERE / 'extract.py', pbf], cwd=temp, check=True)
             (Path(temp) / rail.name).replace(rail)
-    return [cache / name for name in sources] + [rail]
+    return present + [rail]
 
 
 def install(data, stage):
@@ -197,7 +207,12 @@ def build(args):
             if p.wait():
                 raise subprocess.CalledProcessError(p.returncode, cmd)
 
-    run(args.pdf_python, HERE / 'western.py', 'tmp/pdfs', 'feeds/western.json')
+    if (stage / 'tmp/pdfs/wrdn.pdf').is_file() and (stage / 'tmp/pdfs/wrup.pdf').is_file():
+        run(args.pdf_python, HERE / 'western.py', 'tmp/pdfs', 'feeds/western.json')
+    else:
+        print('Skipping western.py (optional WR PDFs unavailable); writing empty feeds/western.json', flush=True)
+        (stage / 'feeds').mkdir(exist_ok=True)
+        (stage / 'feeds/western.json').write_text('{}')
     for task in ('timetable', 'commuter', 'stations', 'tracks', 'run_times'):
         run(sys.executable, HERE / (task + '.py'), 'build')
     run(sys.executable, HERE / 'pack.py', 'build', 'data')

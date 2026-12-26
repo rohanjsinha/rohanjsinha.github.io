@@ -1,4 +1,4 @@
-"""Build TrainRadar's selected 2025 satellite texture tiles from Copernicus RGB bands.
+"""Build TrainNow's selected 2025 satellite texture tiles from Copernicus RGB bands.
 
 Use the Source Cooperative mirror of the Sentinel-2 quarter 4 global mosaic.
 This reads COG windows, not entire scenes. Local reflectance samples are cached

@@ -1,4 +1,4 @@
-"""Shared Blender primitives for TrainRadar. Units are metres, exported as mm."""
+"""Shared Blender primitives for TrainNow. Units are metres, exported as mm."""
 
 from math import cos, sin, pi
 from mathutils import Vector

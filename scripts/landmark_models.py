@@ -1,4 +1,4 @@
-"""Original low-poly architecture for TrainRadar. All dimensions are in metres.
+"""Original low-poly architecture for TrainNow. All dimensions are in metres.
 
 The footprint and bearing of each installation live in src/core/places.ts.
 This is an editable model library, not a survey of the structures. See the
@@ -962,7 +962,7 @@ for i, (key, model) in enumerate(meshes.items()):
     col = i % 5
     row = i // 5
     item = model.finish(col * 760, row * 940)
-    item['source'] = 'TrainRadar · architectural interpretation'
+    item['source'] = 'TrainNow · architectural interpretation'
     data = bake(item)
     save_library(out / (key + '.bin'), data)
     built.append(item)
@@ -997,4 +997,4 @@ for screen in bpy.data.screens:
             area.spaces.active.region_3d.view_distance = 158
             area.spaces.active.region_3d.view_location = (0, 0, 7)
 (root / 'art').mkdir(exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(root / 'art/TrainRadar-Landmarks.blend'), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root / 'art/TrainNow-Landmarks.blend'), compress=True)

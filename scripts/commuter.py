@@ -40,7 +40,7 @@ def minutes(clock):
 def stops(raw, mapping):
     result = []
     for item in sorted(raw, key=lambda r: int(r['stop_sequence'])):
-        c = mapping[item['stop_id']]
+        c = mapping.get(item['stop_id'], item['stop_id'])
         a = minutes(item['arrival_time'])
         b = minutes(item['departure_time'])
         if not c:
@@ -129,12 +129,12 @@ def merge(folder):
     mapping = json.loads((HERE / 'mumbai.json').read_text())
     days, places, trips, raw = source('maharashtra')
     for slug, place in places.items():
-        c = mapping[slug]
+        c = mapping.get(slug, slug)
         stations[c] = [float(place['stop_lon']), float(place['stop_lat']), place['stop_name']]
     branches = collections.defaultdict(list)
     for t in trips:
         number = t['trip_short_name'].split()[0]
-        route = t['route_id'].split('_')[0]
+        route = t['route_id'].split('_')[0].lower()
         if not number.startswith('9') or (number == '91491' and route == 'wr'):
             continue
         calls = stops(raw[t['trip_id']], mapping)
@@ -148,7 +148,7 @@ def merge(folder):
     for number, items in branches.items():
         route, mask, _, ac = items[0]
         calls = join([row[2] for row in items])
-        if route == 'wr' and number not in western and not number.startswith('93'):
+        if route == 'wr' and western and number not in western and not number.startswith('93'):
             continue
         if not add(number, route, mask, calls, ac):
             print('Review split', number, route, [t[2][0] for t in items])

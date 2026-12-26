@@ -1,4 +1,4 @@
-"""Build the editable TrainRadar model library, then bake its small web meshes.
+"""Build the editable TrainNow model library, then bake its small web meshes.
 
 blender --background --factory-startup -noaudio --python-exit-code 1 --python scripts/railway_models.py
 Local metres, Z up, Y along the track. All the artwork is original.
@@ -462,4 +462,4 @@ for screen in bpy.data.screens:
             area.spaces.active.region_3d.view_location = (0, 8, 4)
 out = root / 'art'
 out.mkdir(exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out / 'TrainRadar.blend'), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(out / 'TrainNow.blend'), compress=True)
