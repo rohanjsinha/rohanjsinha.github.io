@@ -91,23 +91,6 @@ export function Photograph({
   )
 }
 
-const photoCount = Object.keys(photos).length
-export function PhotoArchive() {
-  return (
-    <a className="photo-archive" href="/photos/credits.html" target="_blank" rel="noreferrer">
-      <span className="photo-stack" aria-hidden="true">
-        {(['CSMT', 'pamban-old', 'vb-sunset'] as const).map((id) => (
-          <Photograph key={id} id={id} small alt="" />
-        ))}
-      </span>
-      <span>
-        Browse the photo archive<small>{photoCount} photographs</small>
-      </span>
-      <ArrowUpRight size={16} />
-    </a>
-  )
-}
-
 export function Cover({
   frames,
   small = false,
@@ -254,9 +237,6 @@ export function PhotoViewer({ album }: { album: Album }) {
           </a>
           <a href={licensePath(p.license)} target="_blank" rel="noreferrer">
             {p.license} <ArrowUpRight size={12} />
-          </a>
-          <a href={'/photos/credits.html#' + id} target="_blank" rel="noreferrer">
-            View in archive <ArrowUpRight size={12} />
           </a>
         </div>
       </div>

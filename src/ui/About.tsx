@@ -147,7 +147,6 @@ export function About() {
       <p>
         <Link to="/data/wayside.txt">Station layouts and landmarks</Link> ·{' '}
         <Link to="/data/README.txt">Rail data and licence terms</Link> ·{' '}
-        <Link to="/photos/credits.html">Photo credits</Link> ·{' '}
         <Link to="/third-party-licences.txt">Software credits</Link>
       </p>
       <h3>Privacy</h3>
