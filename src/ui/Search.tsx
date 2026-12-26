@@ -328,37 +328,64 @@ export function Between() {
       <div className="between">
         {(['from', 'to'] as const).map((key) => {
           const c = key === 'from' ? from : to
+          const active = editing === key
           return (
-            <label key={key}>
-              <span>{key === 'from' ? 'From' : 'To'}</span>
-              {editing === key ? (
-                <input
-                  aria-label={key === 'from' ? 'From station' : 'To station'}
-                  placeholder="Station or code"
-                  autoFocus
-                  value={term}
-                  onChange={(e) => setTerm(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && results.length) set(results[0])
-                  }}
-                />
+            <label
+              key={key}
+              className={'between-row' + (active ? ' is-active' : '') + (c ? ' has-value' : '')}
+            >
+              <i className={'between-dot ' + key} aria-hidden="true" />
+              <span className="between-lbl">{key === 'from' ? 'From' : 'To'}</span>
+              {active ? (
+                <>
+                  <input
+                    aria-label={key === 'from' ? 'From station' : 'To station'}
+                    placeholder={key === 'from' ? 'Origin station or code' : 'Destination station or code'}
+                    autoFocus
+                    inputMode="search"
+                    value={term}
+                    onChange={(e) => setTerm(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && results.length) set(results[0])
+                      if (e.key === 'Escape') {
+                        if (term) setTerm('')
+                        else setEditing(undefined)
+                      }
+                    }}
+                  />
+                  {term && (
+                    <button
+                      type="button"
+                      className="between-clear"
+                      aria-label="Clear search"
+                      title="Clear"
+                      onClick={() => setTerm('')}
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
+                </>
               ) : (
                 <button
+                  type="button"
+                  className={'between-val' + (!c ? ' is-empty' : '')}
                   onClick={() => {
                     setEditing(key)
                     setTerm('')
                   }}
                 >
-                  {c ? name(c) + ' · ' + c : 'Choose station'}
+                  {c ? `${name(c)} · ${c}` : key === 'from' ? 'Origin station or code' : 'Destination station or code'}
                 </button>
               )}
             </label>
           )
         })}
         <button
+          type="button"
           className="swap icon"
           disabled={!from || !to}
           title="Swap stations"
+          aria-label="Swap stations"
           onClick={() => {
             setFrom(to)
             setTo(from)
@@ -366,15 +393,18 @@ export function Between() {
             setEditing(undefined)
           }}
         >
-          <ArrowDownUp size={16} />
+          <ArrowDownUp size={15} />
         </button>
       </div>
       {editing ? (
         <div className="rows">
+          <Heading title={term ? 'Matching stations' : 'Popular stations'} />
           {(term ? results : cities.map((c) => c[1])).map((c) => (
             <StationRow code={c} action={set} key={c} />
           ))}
-          {term && !results.length && <Hint>No stations match this name.</Hint>}
+          {term && !results.length && (
+            <Hint icon={<Search size={18} />}>No stations match “{term}”.</Hint>
+          )}
         </div>
       ) : (
         <>
