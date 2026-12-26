@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TrainNow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <img src="icons/icon-48.png" width="34" height="34" alt="TrainNow" class="logo">
+    <div class="brand">
+      <strong>Train<span>Now</span></strong>
+      <small><i class="dot"></i> Live Indian Railways</small>
+    </div>
+    <a class="open-btn" href="https://rohanjsinha.github.io/" target="_blank" rel="noreferrer" title="Open full map">
+      Full Map ↗
+    </a>
+  </header>
+
+  <form class="search-form" id="searchForm">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Train # (e.g. 12951) or station..."
+      autocomplete="off"
+      autofocus
+    >
+    <button type="submit">Go</button>
+  </form>
+
+  <div class="quick-grid">
+    <a href="https://rohanjsinha.github.io/" target="_blank" rel="noreferrer" class="q-card">
+      <span class="q-ico">🗺️</span>
+      <strong>Live Map</strong>
+      <small>All India trains</small>
+    </a>
+    <a href="https://rohanjsinha.github.io/#between" target="_blank" rel="noreferrer" class="q-card">
+      <span class="q-ico">⇄</span>
+      <strong>Between Stns</strong>
+      <small>Direct routes</small>
+    </a>
+    <a href="https://rohanjsinha.github.io/#near" target="_blank" rel="noreferrer" class="q-card">
+      <span class="q-ico">📍</span>
+      <strong>Nearby GPS</strong>
+      <small>20–50 km live</small>
+    </a>
+    <a href="https://rohanjsinha.github.io/#delays" target="_blank" rel="noreferrer" class="q-card">
+      <span class="q-ico">⏱️</span>
+      <strong>Station Delays</strong>
+      <small>7-day overview</small>
+    </a>
+  </div>
+
+  <div class="popular">
+    <div class="pop-head">Popular Live Trains</div>
+    <div class="pop-list">
+      <a href="https://rohanjsinha.github.io/?t=12951" target="_blank" rel="noreferrer">
+        <span class="num saffron">12951</span>
+        <span class="name">Mumbai Tejas Rajdhani</span>
+        <span class="arr">→</span>
+      </a>
+      <a href="https://rohanjsinha.github.io/?t=22436" target="_blank" rel="noreferrer">
+        <span class="num sky">22436</span>
+        <span class="name">Vande Bharat Express</span>
+        <span class="arr">→</span>
+      </a>
+      <a href="https://rohanjsinha.github.io/?t=12627" target="_blank" rel="noreferrer">
+        <span class="num emerald">12627</span>
+        <span class="name">Karnataka Express</span>
+        <span class="arr">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="ftr">
+    <a href="https://rohanjsinha.github.io/downloads/TrainNow.apk" target="_blank" rel="noreferrer">
+      📱 Download Android APK
+    </a>
+    <span>v1.0</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Download, Smartphone, X } from 'lucide-react'
+import { Download, Puzzle, Smartphone, X } from 'lucide-react'
 import qrcode from 'qrcode-generator'
 import './app-download.css'
 
 const APK_URL = 'https://rohanjsinha.github.io/downloads/TrainNow.apk'
 const APK_PATH = '/downloads/TrainNow.apk'
+const EXT_PATH = '/downloads/TrainNow-Extension.zip'
 const DISMISS_KEY = 'trainnow:apk-dismissed'
 
 function isInsideAndroidApp() {
@@ -75,6 +76,15 @@ export function DesktopAppCard() {
 
       <a href={APK_PATH} download="TrainNow.apk" className="tn-qr-btn">
         <Download size={14} /> Download APK
+      </a>
+
+      <a
+        href={EXT_PATH}
+        download="TrainNow-Extension.zip"
+        className="tn-qr-btn tn-qr-ext"
+        title="Chrome, Edge, Brave & Opera extension (Free)"
+      >
+        <Puzzle size={13} /> Add as Extension
       </a>
     </aside>
   )

@@ -144,6 +144,17 @@
   filter: brightness(1.06);
 }
 
+.tn-qr-ext {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tn-qr-ext:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
 /* Hide desktop QR card on mobile or when screen height is very compact */
 @media (max-height: 690px) {
   .tn-qr-card {
