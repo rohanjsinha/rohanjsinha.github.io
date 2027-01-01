@@ -1,33 +1,55 @@
-<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyTrainLive">
   <defs>
-    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="mtl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181d"/>
+      <stop offset="100%" stop-color="#0d0d10"/>
     </linearGradient>
-    <linearGradient id="rbA" gradientUnits="userSpaceOnUse" x1="112" y1="168" x2="400" y2="306">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-    <linearGradient id="rsA" gradientUnits="userSpaceOnUse" x1="204" y1="184" x2="326" y2="306">
+    <linearGradient id="mtl-accent" x1="88" y1="0" x2="424" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fb923c"/>
       <stop offset="100%" stop-color="#f97316"/>
     </linearGradient>
+    <linearGradient id="mtl-body" x1="120" y1="168" x2="408" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="url(#bgA)"/>
-  <circle cx="256" cy="212" r="154" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="2"/>
-  <circle cx="256" cy="212" r="114" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="2"/>
-  <line x1="114" y1="126" x2="162" y2="126" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round"/>
-  <line x1="130" y1="142" x2="168" y2="142" stroke="#f8fafc" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
-  <path d="M180 100 H304 C346 100 378 120 386 142 C387 148 382 152 375 152 H180 C172 152 168 146 170 138 L176 110 C177 104 178 100 180 100 Z" fill="#ffffff"/>
-  <path d="M308 110 H338 C354 110 366 121 369 132 H312 Z" fill="#0f172a"/>
-  <rect x="242" y="112" width="46" height="17" rx="5" fill="#0f172a"/>
-  <rect x="192" y="112" width="38" height="17" rx="5" fill="#0f172a"/>
-  <rect x="176" y="138" width="202" height="6" rx="3" fill="#fb923c"/>
-  <path d="M116 174 H396" stroke="url(#rbA)" stroke-width="32" stroke-linecap="round"/>
-  <path d="M204 174 V314" stroke="#f8fafc" stroke-width="32" stroke-linecap="round"/>
-  <path d="M204 190 L324 314" stroke="url(#rsA)" stroke-width="28" stroke-linecap="round"/>
-  <path d="M324 218 V314" stroke="url(#rbA)" stroke-width="32" stroke-linecap="round"/>
-  <circle cx="396" cy="174" r="22" fill="#22c55e" fill-opacity="0.3"/>
-  <circle cx="396" cy="174" r="11" fill="#4ade80"/>
-  <text x="256" y="426" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.5" fill="#f8fafc">Train<tspan fill="#38bdf8">Now</tspan></text>
+
+  <!-- Neutral dark charcoal squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#mtl-bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+
+  <!-- Subtle radar rings -->
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="3"/>
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="3"/>
+
+  <!-- Dynamic speed streaks -->
+  <line x1="84" y1="224" x2="128" y2="224" stroke="#fb923c" stroke-opacity="0.65" stroke-width="10" stroke-linecap="round"/>
+  <line x1="98" y1="258" x2="136" y2="258" stroke="#f4f4f5" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Track line -->
+  <line x1="88" y1="354" x2="424" y2="354" stroke="rgba(255,255,255,0.22)" stroke-width="12" stroke-linecap="round"/>
+  <line x1="112" y1="330" x2="368" y2="330" stroke="url(#mtl-accent)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Sleek Vande Bharat bullet-train body -->
+  <path
+    d="M112 192 H292 C348 192 392 224 426 286 C432 297 424 310 411 310 H112 C99 310 90 301 90 288 V214 C90 202 99 192 112 192 Z"
+    fill="url(#mtl-body)"
+  />
+
+  <!-- Cab windshield -->
+  <path d="M298 214 H326 C356 214 378 232 398 266 H316 C306 266 298 258 298 248 V214 Z" fill="#18181d"/>
+
+  <!-- Passenger windows -->
+  <rect x="118" y="218" width="66" height="44" rx="10" fill="#18181d"/>
+  <rect x="198" y="218" width="82" height="44" rx="10" fill="#18181d"/>
+
+  <!-- Saffron livery stripe on nose/side -->
+  <rect x="98" y="280" width="308" height="12" rx="6" fill="url(#mtl-accent)"/>
+
+  <!-- Headlight -->
+  <circle cx="402" cy="292" r="9" fill="#fef08a"/>
+
+  <!-- Live green signal pulse (top-right) -->
+  <circle cx="388" cy="134" r="46" fill="#22c55e" fill-opacity="0.2"/>
+  <circle cx="388" cy="134" r="24" fill="#22c55e" stroke="#18181d" stroke-width="6"/>
 </svg>
