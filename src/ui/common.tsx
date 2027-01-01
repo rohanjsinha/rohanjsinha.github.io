@@ -90,9 +90,14 @@ export function Back({
   const a = useApp()
   return (
     <div className="subhead">
-      <button onClick={a.back} className="back" aria-label={'Back to previous view'}>
-        <ChevronLeft size={19} />
-        {label}
+      <button
+        type="button"
+        onClick={a.back}
+        className="back"
+        aria-label={label === 'Back' ? 'Back to previous view' : label}
+      >
+        <ChevronLeft size={18} />
+        <span>{label}</span>
       </button>
       <span className="spacer" />
       {action}

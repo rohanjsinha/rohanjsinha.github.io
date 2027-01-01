@@ -1,9 +1,41 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { extname, join } from 'node:path'
+import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib'
 import { linkPlugin } from './scripts/links.mjs'
 import { defineConfig } from 'vite'
+
+const COMPRESSIBLE_EXT = new Set(['.js', '.mjs', '.css', '.html', '.svg', '.json', '.txt'])
+const MIN_COMPRESS_BYTES = 1024
+
+function precompressDir(dir: string) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry)
+    const st = statSync(full)
+    if (st.isDirectory()) {
+      precompressDir(full)
+      continue
+    }
+    if (!COMPRESSIBLE_EXT.has(extname(entry)) || st.size < MIN_COMPRESS_BYTES) continue
+    const buf = readFileSync(full)
+    const gz = gzipSync(buf, { level: 9 })
+    if (gz.length < buf.length) writeFileSync(full + '.gz', gz)
+    const br = brotliCompressSync(buf, {
+      params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 11 },
+    })
+    if (br.length < buf.length) writeFileSync(full + '.br', br)
+  }
+}
+
 export default defineConfig({
   plugins: [
     linkPlugin(),
+    {
+      name: 'precompress-gzip-brotli',
+      apply: 'build',
+      closeBundle() {
+        precompressDir('dist')
+      },
+    },
     {
       name: 'ride-recovery',
       apply: 'build',

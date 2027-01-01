@@ -4,23 +4,31 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), payment=(), geolocation=(self)
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://s3.amazonaws.com https://tiles.openfreemap.org; connect-src 'self' blob: https://tiles.openfreemap.org https://tiles.maps.eox.at https://s3.amazonaws.com https://lokox.devh.in https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'
+/
+  Cache-Control: no-cache, no-store, must-revalidate
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+/start.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/site.webmanifest
+  Cache-Control: no-cache, must-revalidate
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache, must-revalidate
 /data/*.bin
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: no-cache, must-revalidate
 /data/history/*
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: no-cache, must-revalidate
 /data/snapshot.json
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /photos/*.jpg
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache, must-revalidate
 /photos/*.webp
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache, must-revalidate
 /photos/*.png
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache, must-revalidate
 /photos/credits
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /earth/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache, must-revalidate
 /models/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache, must-revalidate
