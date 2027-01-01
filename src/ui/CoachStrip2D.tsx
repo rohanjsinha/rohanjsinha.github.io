@@ -135,7 +135,7 @@ export function resolveTrainLivery(
       coachWin: '#0f172a',
     }
   }
-  if (c === 'RAJ') {
+  if (c === 'RAJ' || n.includes('RAJDHANI')) {
     return {
       id: 'rajdhani',
       label: 'Rajdhani LHB',
@@ -153,7 +153,7 @@ export function resolveTrainLivery(
       coachWin: '#0f172a',
     }
   }
-  if (c === 'SHT' || c === 'JSH') {
+  if (c === 'SHT' || c === 'JSH' || n.includes('SHATABDI')) {
     return {
       id: 'shatabdi',
       label: 'Shatabdi LHB',
@@ -225,6 +225,42 @@ export function resolveTrainLivery(
       coachWin: '#fef9c3',
     }
   }
+  if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || n.includes('MEMU') || n.includes('DEMU')) {
+    return {
+      id: 'memu',
+      label: 'Passenger / MEMU',
+      pngKey: 'memu',
+      engineStyle: 'emu',
+      locoTop: '#f1f5f9',
+      locoBot: '#e2e8f0',
+      locoBand: '#0f766e',
+      locoAccent: '#facc15',
+      locoLabel: 'MEMU',
+      coachBody: '#f1f5f9',
+      coachRoof: '#cbd5e1',
+      coachStripe: '#0f766e',
+      coachSkirt: '#134e4a',
+      coachWin: '#0f172a',
+    }
+  }
+  if (m === 'EMU' || c === 'SUB' || c === 'EMU' || n.includes('EMU') || n.includes('LOCAL')) {
+    return {
+      id: 'local',
+      label: 'Local / Suburban',
+      pngKey: 'local',
+      engineStyle: 'emu',
+      locoTop: '#f8fafc',
+      locoBot: '#e2e8f0',
+      locoBand: '#7e22ce',
+      locoAccent: '#facc15',
+      locoLabel: 'EMU',
+      coachBody: '#f1f5f9',
+      coachRoof: '#cbd5e1',
+      coachStripe: '#7e22ce',
+      coachSkirt: '#475569',
+      coachWin: '#0f172a',
+    }
+  }
   if (c === 'TOD' || c === 'TRST' || n.includes('SUPERFAST SPECIAL') || n.includes('SF SPL')) {
     return {
       id: 'superfast',
@@ -243,25 +279,7 @@ export function resolveTrainLivery(
       coachWin: '#0f172a',
     }
   }
-  if (m === 'EMU' || c === 'SUB' || c === 'EMU') {
-    return {
-      id: 'local',
-      label: 'Local / Suburban',
-      pngKey: 'local',
-      engineStyle: 'emu',
-      locoTop: '#f8fafc',
-      locoBot: '#e2e8f0',
-      locoBand: '#7e22ce',
-      locoAccent: '#facc15',
-      locoLabel: 'EMU',
-      coachBody: '#f1f5f9',
-      coachRoof: '#cbd5e1',
-      coachStripe: '#7e22ce',
-      coachSkirt: '#475569',
-      coachWin: '#0f172a',
-    }
-  }
-  if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || c === 'PAS') {
+  if (c === 'PAS') {
     return {
       id: 'memu',
       label: 'Passenger / MEMU',
