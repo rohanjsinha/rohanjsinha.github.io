@@ -76,7 +76,7 @@ export function DesktopTopBar({
           title="MyTrainLive — Show all India"
           aria-label="MyTrainLive home"
         >
-          <img width="32" height="32" src="/radar.svg?v=2" alt="" style={{ borderRadius: 9 }} />
+          <img width="32" height="32" src="/radar.svg?v=1a" alt="" style={{ borderRadius: 9 }} />
         </button>
 
         <nav className="rail-nav" aria-label="Primary">
@@ -178,7 +178,7 @@ export function DesktopTopBar({
           onClick={a.home}
           title="MyTrainLive home"
         >
-          <img src="/radar.svg?v=2" width="26" height="26" alt="" className="float-brand-logo" />
+          <img src="/radar.svg?v=1a" width="26" height="26" alt="" className="float-brand-logo" />
           <span>
             MyTrain<b>Live</b>
           </span>
