@@ -5,13 +5,12 @@ import {
   Gauge,
   LoaderCircle,
   LocateFixed,
-  MapPinPlus,
   Radio,
   RefreshCw,
   Route,
   Shuffle,
 } from 'lucide-react'
-import { groups, name, numberFormat, point } from '../core/catalog'
+import { groups, numberFormat } from '../core/catalog'
 import { km } from '../core/geometry'
 import { lokoApi } from '../core/lokoTools'
 import { speedText, type Run } from '../core/motion'
@@ -22,14 +21,13 @@ import { useApp } from './controller'
 const DECK_GROUPS = [0, 1, 2, 3, 4, 5, 6, 7] as const
 const REFRESH_MS = 5 * 60 * 1000 // 5 minutes auto-refresh without page reload
 const RANGE_OPTIONS = [10, 20, 30, 40, 50] as const
-const QUICK_STATIONS = ['PNBE', 'ARA', 'NDLS', 'BVI', 'HWH', 'SBC'] as const
 
 type CategoryTop = {
   group: number
   run: Run
 }
 
-type SideTab = 'speed' | 'tower'
+type SideTab = 'nearby' | 'tower' | 'speed'
 
 function pickTopByCategory(runs: Run[]): CategoryTop[] {
   const out: CategoryTop[] = []
@@ -86,7 +84,7 @@ export function DesktopBottomDeck({
   const runsRef = useRef<Run[]>(a.runs)
   runsRef.current = a.runs
 
-  const [activeTab, setActiveTab] = useState<SideTab>('speed')
+  const [activeTab, setActiveTab] = useState<SideTab>('nearby')
   const [snapshot, setSnapshot] = useState<{ items: CategoryTop[]; updatedAt: number }>(() => ({
     items: pickTopByCategory(a.runs),
     updatedAt: a.now,
@@ -174,18 +172,6 @@ export function DesktopBottomDeck({
     }
   }
 
-  const heroItem = snapshot.items[0]
-  const hero = heroItem?.run
-  const heroLivery = hero
-    ? resolveTrainLivery(hero.train.cat, hero.train.motionClass, hero.train.name)
-    : undefined
-  const heroProgress = hero
-    ? Math.max(
-        6,
-        Math.min(94, Math.round((hero.index / Math.max(1, hero.train.stops.length - 1)) * 100)),
-      )
-    : 0
-
   function surprise() {
     let rides = a.runs.filter((r) => !r.halt && r.match && r.speedKnown)
     if (!rides.length && !a.tracks) rides = a.runs.filter((r) => !r.halt)
@@ -204,13 +190,19 @@ export function DesktopBottomDeck({
       {/* Panel header: Title + Live status + Refresh + Collapse */}
       <div className="deck-head deck-side-head">
         <div className="deck-side-title">
-          <strong>{activeTab === 'speed' ? 'Top Speed' : 'Tower Nearby'}</strong>
+          <strong>
+            {activeTab === 'nearby'
+              ? 'Nearby'
+              : activeTab === 'tower'
+                ? 'Cell Tower'
+                : 'Top Speed'}
+          </strong>
           <span
             className="deck-clock"
             title={
               activeTab === 'speed'
                 ? 'Live-refreshes when train list changes & every 5 minutes'
-                : `Trains within ${a.radius} km of GPS, tower or station`
+                : `Trains within ${a.radius} km`
             }
           >
             <i className={a.clock.live ? 'deck-live-dot is-live' : 'deck-live-dot'} />
@@ -218,7 +210,9 @@ export function DesktopBottomDeck({
               ? `Live · ${clock(snapshot.updatedAt)}`
               : a.mark
                 ? `${nearbyTrains.length} in ${a.radius} km`
-                : 'GPS · Cell Tower'}
+                : activeTab === 'tower'
+                  ? 'Cell Tower ID'
+                  : 'GPS · Live Trains'}
           </span>
         </div>
 
@@ -247,9 +241,32 @@ export function DesktopBottomDeck({
         </div>
       </div>
 
-      {/* Top Tab Switcher: Top Speed (default) | Tower Nearby */}
+      {/* 3 Simple Tabs: Nearby (default) | Tower | Top Speed */}
       {open && (
         <div className="deck-side-tabs" role="tablist" aria-label="Panel view">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'nearby'}
+            className={'deck-side-tab' + (activeTab === 'nearby' ? ' is-active' : '')}
+            onClick={() => setActiveTab('nearby')}
+          >
+            <LocateFixed size={12} />
+            <span>Nearby</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'tower'}
+            className={'deck-side-tab' + (activeTab === 'tower' ? ' is-active' : '')}
+            onClick={() => {
+              setActiveTab('tower')
+              setShowTowerForm(true)
+            }}
+          >
+            <Radio size={12} />
+            <span>Tower</span>
+          </button>
           <button
             type="button"
             role="tab"
@@ -257,78 +274,14 @@ export function DesktopBottomDeck({
             className={'deck-side-tab' + (activeTab === 'speed' ? ' is-active' : '')}
             onClick={() => setActiveTab('speed')}
           >
-            <Gauge size={13} />
+            <Gauge size={12} />
             <span>Top Speed</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'tower'}
-            className={'deck-side-tab' + (activeTab === 'tower' ? ' is-active' : '')}
-            onClick={() => setActiveTab('tower')}
-          >
-            <Radio size={13} />
-            <span>Tower Nearby</span>
           </button>
         </div>
       )}
 
       {open && activeTab === 'speed' && (
         <div className="deck-side-body">
-          {/* Featured Dark Hero 2D Train Card with blurred train bg */}
-          {hero && (
-            <button
-              type="button"
-              className="deck-hero deck-side-hero has-bg-img"
-              onClick={() => a.select(hero.train, hero.day)}
-            >
-              {heroLivery?.pngKey && (
-                <span className="deck-hero-bg" aria-hidden="true">
-                  <img src={`/sprites2d/${heroLivery.pngKey}_engine.png`} alt="" />
-                </span>
-              )}
-              <div className="deck-hero-top">
-                <span className="deck-hero-num">{hero.train.num}</span>
-                <span className="deck-hero-speed">
-                  <i
-                    className={
-                      'deck-live-dot' +
-                      (hero.fix?.delay && hero.fix.delay > 0
-                        ? ' is-late'
-                        : a.clock.live
-                          ? ' is-live'
-                          : '')
-                    }
-                  />
-                  {speedText(hero)} ·{' '}
-                  {hero.fix?.delay && hero.fix.delay > 0 ? `+${hero.fix.delay}m` : 'On time'}
-                </span>
-              </div>
-              <strong className="deck-hero-name">{hero.train.name}</strong>
-              {heroLivery?.pngKey && (
-                <div className="deck-hero-art" aria-hidden="true">
-                  <img
-                    src={`/sprites2d/${heroLivery.pngKey}_coach.png`}
-                    alt=""
-                    className="deck-art-coach"
-                  />
-                  <img
-                    src={`/sprites2d/${heroLivery.pngKey}_engine.png`}
-                    alt=""
-                    className="deck-art-engine"
-                  />
-                </div>
-              )}
-              <div className="deck-hero-progress">
-                <b>{hero.train.stops[0]?.[0] || hero.train.from}</b>
-                <div className="deck-track">
-                  <span style={{ width: heroProgress + '%' }} />
-                </div>
-                <b>{hero.train.stops[hero.train.stops.length - 1]?.[0] || hero.train.to}</b>
-              </div>
-            </button>
-          )}
-
           {/* Vertical scrollable Top-Speed-Per-Category List (all 8 categories) */}
           <div className="deck-side-list" role="list" aria-label="Fastest train in each category">
             {snapshot.items.map(({ group, run: r }) => {
@@ -404,12 +357,12 @@ export function DesktopBottomDeck({
                 Surprise
               </button>
             </div>
-            <div className="deck-side-count">{numberFormat(a.runs.length)} trains live</div>
+            <div className="deck-side-count">{numberFormat(a.runs.length)} live</div>
           </div>
         </div>
       )}
 
-      {open && activeTab === 'tower' && (
+      {open && activeTab !== 'speed' && (
         <div className="deck-side-body">
           {/* Range picker */}
           <div className="deck-tower-ranges" role="group" aria-label="Nearby radius">
@@ -425,7 +378,7 @@ export function DesktopBottomDeck({
             ))}
           </div>
 
-          {/* GPS / Cell Tower / Pin actions */}
+          {/* Only 2 buttons: Use GPS & Cell Tower */}
           <div className="deck-tower-actions">
             <button
               type="button"
@@ -444,19 +397,10 @@ export function DesktopBottomDeck({
               <Radio size={13} />
               Cell Tower
             </button>
-            <button
-              type="button"
-              className="deck-tower-btn is-icon"
-              onClick={a.drop}
-              title="Pick a point on the map"
-              aria-label="Pick a point on the map"
-            >
-              <MapPinPlus size={14} />
-            </button>
           </div>
 
           {/* Optional Cell Tower ID lookup form */}
-          {showTowerForm && (
+          {(activeTab === 'tower' || showTowerForm) && (
             <div className="deck-tower-form">
               <div className="deck-tower-grid">
                 <input
@@ -497,27 +441,13 @@ export function DesktopBottomDeck({
             </div>
           )}
 
-          {/* Quick station chips */}
-          <div className="deck-tower-stations" aria-label="Quick stations">
-            {QUICK_STATIONS.map((code) => (
-              <button
-                key={code}
-                type="button"
-                className="deck-stn-chip"
-                onClick={() => a.pin(point(code), name(code))}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-
           {/* Nearby trains list */}
           <div className="deck-side-list" role="list" aria-label="Nearby running trains">
             {!a.mark ? (
               <div className="deck-tower-empty">
-                <Radio size={20} />
+                <LocateFixed size={20} />
                 <strong>Find nearby trains</strong>
-                <span>Use GPS, enter a Cell Tower ID, or pick a station above to list live trains within {a.radius} km.</span>
+                <span>Tap Use GPS or Cell Tower to list live trains within {a.radius} km.</span>
               </div>
             ) : nearbyTrains.length === 0 ? (
               <div className="deck-tower-empty">

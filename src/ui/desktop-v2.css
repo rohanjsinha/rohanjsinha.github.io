@@ -856,12 +856,12 @@
   max-width: 140px;
 }
 
-/* Top Tab Switcher: Top Speed | Tower Nearby */
+/* Top Tab Switcher: Nearby | Tower | Top Speed */
 .deck-side-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 6px 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--stroke);
   background: color-mix(in srgb, var(--pill) 65%, transparent);
   flex-shrink: 0;
@@ -871,14 +871,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   height: 30px;
+  padding: 0 4px;
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--duration-quick) ease,
@@ -959,14 +961,25 @@
 
 .deck-row-bg img {
   position: absolute;
-  right: -14px;
-  top: 50%;
-  width: 82%;
-  height: 140%;
+  right: 6px;
+  bottom: 4px;
+  width: 58%;
+  height: 70%;
+  max-height: 44px;
   object-fit: contain;
-  transform: translateY(-50%) scale(1.08);
-  filter: blur(4px) saturate(1.25);
-  opacity: 0.28;
+  object-position: right bottom;
+  opacity: 0.42;
+  filter: saturate(1.1);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 38%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 38%, #000 100%);
+  transition:
+    opacity var(--duration-quick) ease,
+    transform var(--duration-quick) var(--ease-smooth-out);
+}
+
+.deck-side-row.has-bg-img:hover .deck-row-bg img {
+  opacity: 0.72;
+  transform: translateX(-3px);
 }
 
 .deck-row-bg::after {
@@ -975,9 +988,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--surface) 92%, transparent) 0%,
-    color-mix(in srgb, var(--surface) 74%, transparent) 55%,
-    color-mix(in srgb, var(--surface) 42%, transparent) 100%
+    color-mix(in srgb, var(--surface) 88%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 45%, transparent) 58%,
+    transparent 100%
   );
 }
 

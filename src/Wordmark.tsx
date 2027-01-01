@@ -6,7 +6,7 @@ export function Wordmark() {
       <svg
         className="lettering"
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 160 36"
+        viewBox="0 0 198 36"
         fill="currentColor"
         aria-hidden="true"
         focusable="false"
@@ -20,10 +20,10 @@ export function Wordmark() {
           letterSpacing="-1.2"
           fill="currentColor"
         >
-          Train
-          <tspan fill="#38bdf8">Now</tspan>
+          MyTrain
+          <tspan fill="#38bdf8">Live</tspan>
         </text>
-        <circle cx="149" cy="11" r="4.5" fill="#22c55e" />
+        <circle cx="188" cy="11" r="4.5" fill="#22c55e" />
       </svg>
     </span>
   )

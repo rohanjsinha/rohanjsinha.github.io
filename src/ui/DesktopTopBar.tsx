@@ -194,7 +194,7 @@ export function DesktopTopBar({
           onClick={a.home}
           title="MyTrainLive home"
         >
-          Train<b>Now</b>
+          MyTrain<b>Live</b>
         </button>
         <span className="float-sep" aria-hidden="true" />
         <button
