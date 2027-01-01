@@ -67,6 +67,7 @@ export type Page =
       traffic?: import('../core/explore').StationTraffic
       sort: 'distance' | 'busy' | 'speed' | 'parcel' | 'special'
     }
+  | { kind: 'view3d' }
 export type Popup =
   | 'logTrip'
   | 'railTicket'

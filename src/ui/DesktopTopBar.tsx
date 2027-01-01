@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   Activity,
   Bookmark,
+  Box,
   Compass,
   Info,
   Layers,
@@ -58,11 +59,13 @@ export function DesktopTopBar({
           ? 'delays'
           : a.page.kind === 'passport'
             ? 'passport'
-            : 'explore'
+            : a.page.kind === 'view3d'
+              ? 'view3d'
+              : 'explore'
 
-  function pickTab(tab: 'explore' | 'near' | 'saved') {
+  function pickTab(tab: 'explore' | 'near' | 'saved' | 'view3d') {
     a.choose({ kind: tab })
-    if (tab !== 'explore' && !drawerOpen) onToggleDrawer()
+    if (tab !== 'explore' && tab !== 'view3d' && !drawerOpen) onToggleDrawer()
   }
 
   return (
@@ -85,6 +88,7 @@ export function DesktopTopBar({
               ['explore', Compass, 'Map', 'blue'],
               ['near', LocateFixed, 'Nearby', 'teal'],
               ['saved', Bookmark, 'Saved', 'amber'],
+              ['view3d', Box, '3D View', 'indigo'],
             ] as const
           ).map(([tab, Icon, label, tone]) => (
             <button

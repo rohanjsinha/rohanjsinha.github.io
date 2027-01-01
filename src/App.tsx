@@ -19,6 +19,7 @@ import { DesktopBottomDeck } from './ui/DesktopBottomDeck'
 import { DesktopAppCard } from './ui/AppDownloadPrompt'
 import { MobileTopBar, MobileBottomNav } from './ui/MobileAppBar'
 import { RideControls } from './ui/RideControls'
+import { Train3DView } from './ui/Train3DView'
 import { Titlebar } from './ui/common'
 import { name } from './core/catalog'
 import { clamp } from './core/geometry'
@@ -290,6 +291,7 @@ export function App({
             {a.small && <MobileBottomNav />}
           </>
         )}
+        {a.page.kind === 'view3d' && <Train3DView />}
         <Credit />
         {!tracks && !a.three && (!a.small || phase === 'offline' || phase === 'no-rails') && (
           <div role="status" className="surface data-stage">
