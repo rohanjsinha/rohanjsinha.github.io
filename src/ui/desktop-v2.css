@@ -310,8 +310,8 @@
   background: transparent;
   padding: 2px 4px 2px 2px;
   font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
@@ -328,7 +328,7 @@
 
 .float-brand-text b {
   font-weight: 700;
-  color: var(--blue);
+  color: #fb923c;
 }
 
 .float-sep {

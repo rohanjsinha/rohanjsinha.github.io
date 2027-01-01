@@ -21,7 +21,7 @@ export function Wordmark() {
           fill="currentColor"
         >
           MyTrain
-          <tspan fill="#38bdf8">Live</tspan>
+          <tspan fill="#fb923c">Live</tspan>
         </text>
         <circle cx="188" cy="11" r="4.5" fill="#22c55e" />
       </svg>
