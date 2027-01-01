@@ -442,14 +442,7 @@
   margin: 0;
 }
 
-@media (max-width: 1160px) {
-  .radar:not(.mobile) .loko-top-nav {
-    left: calc(368px + var(--gap) * 2);
-    right: var(--gap);
-    top: calc(var(--gap) + 52px);
-    justify-content: flex-start;
-  }
-}
+/* Desktop positioning is owned by desktop-v2.css */
 
 @keyframes loko-spin {
   to {

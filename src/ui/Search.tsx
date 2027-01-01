@@ -408,7 +408,7 @@ export function Between() {
         </div>
       ) : (
         <>
-          <Heading title={list.length + ' direct trains'}>
+          <Heading title={list.length === 1 ? '1 direct train' : list.length + ' direct trains'}>
             <button className="text-btn" onClick={() => setSort(!sort)}>
               {sort ? 'By duration' : 'By departure'}
               <ArrowDownUp size={13} />

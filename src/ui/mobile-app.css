@@ -408,9 +408,11 @@
   background: var(--pill);
 }
 
-/* Full sheet covers cleanly below safe-area top while keeping bottom nav accessible */
+/* Full sheet covers cleanly below safe-area top and meets bottom nav flush */
 .radar.mobile .panel.full {
-  height: calc(100dvh - var(--mapp-nav-total) - 10px - var(--mapp-safe-t)) !important;
+  top: calc(10px + var(--mapp-safe-t)) !important;
+  bottom: var(--mapp-nav-total) !important;
+  height: auto !important;
 }
 
 /* Hide redundant inline search + Explore/Nearby/Saved tabs on home mobile (moved to top pill + bottom nav!) */
@@ -458,8 +460,13 @@
 
 .radar.mobile.expanded-sheet .mapp-top {
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
+  visibility: hidden;
+  pointer-events: none !important;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.radar.mobile.expanded-sheet .mapp-top * {
+  pointer-events: none !important;
 }
 
 /* Crisp mobile Loko Tools sheet styling matching Android Material 3 bottom sheet */

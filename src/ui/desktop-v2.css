@@ -255,15 +255,32 @@
   left: auto;
   bottom: auto;
   justify-content: flex-end;
-  max-width: calc(100vw - 560px);
+  max-width: calc(100vw - 660px);
+}
+
+.radar:not(.mobile):not(.desk-drawer-closed) .loko-top-nav {
+  left: 492px;
+  max-width: none;
 }
 
 .radar:not(.mobile) .loko-nav-strip {
+  max-width: 100%;
+  overflow-x: auto;
   border-radius: 14px;
   padding: 5px 8px;
   background: var(--surface);
   border: 1px solid var(--stroke);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 1280px) {
+  .radar:not(.mobile).desk-drawer-closed .loko-top-nav {
+    top: 70px;
+    left: 92px;
+    right: 16px;
+    max-width: none;
+    justify-content: flex-start;
+  }
 }
 
 /* 4. Left-Docked Slide-Out Inspector Drawer (beside the 76px dark rail) */
@@ -331,9 +348,13 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  flex: 1 1 auto;
   overflow-x: auto;
   scrollbar-width: none;
   min-width: 0;
+  padding-right: 14px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
 }
 
 .deck-cats::-webkit-scrollbar {
@@ -341,6 +362,7 @@
 }
 
 .deck-cats button {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -491,8 +513,8 @@
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 6px;
-  background: rgba(249, 115, 22, 0.24);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
 }
 
 .deck-hero-speed {
@@ -785,6 +807,10 @@
 
 /* Responsive tightening for smaller laptops */
 @media (max-width: 1180px) {
+  .deck-head {
+    gap: 8px;
+    padding: 8px 12px;
+  }
   .deck-body {
     grid-template-columns: 270px minmax(0, 1fr) 170px;
   }
@@ -798,3 +824,366 @@
     min-width: 170px;
   }
 }
+
+/* Keep non-active rail buttons completely clear after switching tabs */
+.radar:not(.mobile) .rail-nav button:not(.is-active):not(:hover) {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* =========================================================================
+   8. Desktop Side Panel Overview (.ed-*) used by Discover.tsx
+   Restores styling for the expanded Explore drawer (Good morning/afternoon)
+   ========================================================================= */
+.ed-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 0 8px;
+}
+
+.ed-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ed-head h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ed-head p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.ed-dot.is-live {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+.ed-between-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 13px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--pill) 60%, var(--surface));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ed-between-btn span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-between-btn svg:first-child {
+  color: #0284c7;
+}
+
+.ed-between-btn:hover {
+  border-color: #0284c7;
+  background: var(--selected);
+  color: #0284c7;
+}
+
+.ed-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ed-hero-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.24);
+}
+
+.ed-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ed-hero-top strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-status-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-train-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 46px;
+  overflow: hidden;
+}
+
+.ed-train-art img {
+  height: 42px;
+  max-width: 52%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.ed-art-coach {
+  margin-right: -12px;
+}
+
+.ed-route-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+
+.ed-route-bar b {
+  font-weight: 800;
+  color: #f8fafc;
+  flex-shrink: 0;
+}
+
+.ed-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ed-track span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: #38bdf8;
+}
+
+.ed-track i {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  border: 2px solid #0f172a;
+  transform: translate(-50%, -50%);
+}
+
+.ed-hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #cbd5e1;
+  min-width: 0;
+}
+
+.ed-hero-foot .is-ok {
+  color: #4ade80;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ed-hero-foot .is-late {
+  color: #fbbf24;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ed-foot-route {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-board-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ed-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+
+.ed-surprise {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.ed-surprise:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  background: var(--selected);
+}
+
+.ed-hairlines {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ed-line-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.ed-line-row + .ed-line-row {
+  border-top: 1px solid var(--stroke);
+}
+
+.ed-line-row:hover {
+  background: var(--hover);
+}
+
+.ed-line-num {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--selected);
+  color: #0284c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-line-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ed-line-main strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-line-main small {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-line-row .is-ok {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #16a34a;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-line-row .is-late {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #d97706;
+  font-variant-numeric: tabular-nums;
+}
+
