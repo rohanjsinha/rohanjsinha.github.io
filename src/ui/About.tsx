@@ -47,7 +47,7 @@ export function About() {
   return (
     <div className="about">
       <div className="about-id">
-        <img src="/radar.svg?v=1a" alt="" width="44" height="44" style={{ borderRadius: 11 }} />
+        <img src="/radar-192.png?v=3" alt="" width="44" height="44" style={{ borderRadius: 11 }} />
         <div>
           <Wordmark />
           <span>

@@ -318,12 +318,11 @@
 }
 
 .float-brand-logo {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  height: 30px;
+  width: auto;
   display: block;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  object-fit: contain;
 }
 
 .float-brand-text b {
