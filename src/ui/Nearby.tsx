@@ -155,17 +155,34 @@ export function Nearby() {
             ))}
           </div>
         </div>
-        <button className="primary wide" disabled={a.locating} onClick={() => a.locate()}>
-          {a.locating ? <LoaderCircle className="spin" size={17} /> : <LocateFixed size={17} />}{' '}
-          {a.locating ? 'Finding your GPS location' : 'Use GPS location'}
-        </button>
-        <button className="secondary wide" onClick={() => setShowTower((v) => !v)}>
-          <Radio size={17} /> {showTower ? 'Hide Cell Tower lookup' : 'Use Cell Tower ID'}
-        </button>
-        {towerPanel}
-        <button className="secondary wide" onClick={a.drop}>
-          <MapPinPlus size={17} /> Choose a point on the map
-        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '10px 0 12px' }}>
+          <button
+            className="primary wide"
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
+            disabled={a.locating}
+            onClick={() => a.locate()}
+          >
+            {a.locating ? <LoaderCircle className="spin" size={17} /> : <LocateFixed size={17} />}
+            <span>{a.locating ? 'Finding your GPS location' : 'Use GPS location'}</span>
+          </button>
+          <button
+            className="secondary wide"
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
+            onClick={() => setShowTower((v) => !v)}
+          >
+            <Radio size={17} />
+            <span>{showTower ? 'Hide Cell Tower lookup' : 'Use Cell Tower ID'}</span>
+          </button>
+          {towerPanel}
+          <button
+            className="secondary wide"
+            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
+            onClick={a.drop}
+          >
+            <MapPinPlus size={17} />
+            <span>Choose a point on the map</span>
+          </button>
+        </div>
         <p className="note">Your GPS location stays on this device. Cell tower lookups use Loko API.</p>
         <Heading title="Try a station" />
         <div className="rows">
@@ -203,22 +220,46 @@ export function Nearby() {
           ))}
         </div>
       </div>
-      <div style={{ display: 'flex', gap: 6, margin: '8px 0' }}>
+      <div style={{ display: 'flex', gap: 8, margin: '10px 0' }}>
         <button
           className={a.onlyNearby ? 'primary' : 'secondary'}
-          style={{ flex: 1, fontSize: 12.5, padding: '7px 10px' }}
+          style={{
+            flex: 1,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 6,
+            minHeight: 36,
+            fontSize: 12.5,
+            padding: '7px 10px',
+            whiteSpace: 'nowrap',
+            margin: 0,
+          }}
           onClick={() => a.setOnlyNearby(!a.onlyNearby)}
         >
-          <Filter size={14} />{' '}
-          {a.onlyNearby ? `Map: Only ${a.radius} km (${nearby.length})` : 'Map: Showing all India'}
+          <Filter size={14} />
+          <span>
+            {a.onlyNearby ? `Map: Only ${a.radius} km (${nearby.length})` : 'Map: Showing all India'}
+          </span>
         </button>
         <button
           className="secondary"
-          style={{ fontSize: 12.5, padding: '7px 10px' }}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 6,
+            minHeight: 36,
+            fontSize: 12.5,
+            padding: '7px 12px',
+            whiteSpace: 'nowrap',
+            margin: 0,
+          }}
           onClick={() => setShowTower((v) => !v)}
           title="Switch location via Cell Tower ID"
         >
-          <Radio size={14} /> Tower
+          <Radio size={14} />
+          <span>Tower</span>
         </button>
       </div>
       {towerPanel}

@@ -86,7 +86,8 @@ function padding(p: MapProps) {
     p.target.kind === 'passport' ||
     (p.target.kind === 'point' && p.target.results)
   const drawerPad = 92 + 416 + 16 // 524px: dock (64) + gap + redesigned drawer (416) + gap
-  const topSidePad = 92 + 292 + 16 // 400px: dock (64) + gap + left Top Speed panel (292) + gap
+  const topSideW = Math.min(340, Math.max(256, Math.round(innerWidth * 0.23)))
+  const topSidePad = 92 + topSideW + 16 // dock (64) + gap + responsive left panel + gap
   return {
     left: p.small ? 0 : p.fullscreen ? 24 : p.drawerOpen ? drawerPad : topSidePad,
     right: p.small

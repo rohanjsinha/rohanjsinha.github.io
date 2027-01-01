@@ -13,7 +13,6 @@ import {
   Search,
   Share,
   SlidersHorizontal,
-  Tickets,
   TrainFront,
 } from 'lucide-react'
 import { numberFormat } from '../core/catalog'
@@ -117,21 +116,6 @@ export function DesktopTopBar({
             </span>
             <span>Delays</span>
           </button>
-          <button
-            type="button"
-            className={activeTab === 'passport' ? 'is-active' : ''}
-            aria-current={activeTab === 'passport' ? 'page' : undefined}
-            onClick={() => {
-              a.openPassport()
-              if (!drawerOpen) onToggleDrawer()
-            }}
-            title="Rail Passport"
-          >
-            <span className="rail-iso-tile" data-tone="violet" aria-hidden="true">
-              <Tickets size={17} strokeWidth={2.1} />
-            </span>
-            <span>Passport</span>
-          </button>
         </nav>
 
         <div className="rail-spacer" />
@@ -194,7 +178,10 @@ export function DesktopTopBar({
           onClick={a.home}
           title="MyTrainLive home"
         >
-          MyTrain<b>Live</b>
+          <img src="/radar.svg?v=1a" width="26" height="26" alt="" className="float-brand-logo" />
+          <span>
+            MyTrain<b>Live</b>
+          </span>
         </button>
         <span className="float-sep" aria-hidden="true" />
         <button

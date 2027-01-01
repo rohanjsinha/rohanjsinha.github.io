@@ -303,15 +303,27 @@
 }
 
 .float-brand-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: 0;
   background: transparent;
-  padding: 4px 2px;
+  padding: 2px 4px 2px 2px;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
+}
+
+.float-brand-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
 }
 
 .float-brand-text b {
@@ -720,7 +732,7 @@
   left: 92px;
   right: auto;
   bottom: 14px;
-  width: 292px;
+  width: clamp(256px, 23vw, 340px);
   border-radius: 16px;
 }
 

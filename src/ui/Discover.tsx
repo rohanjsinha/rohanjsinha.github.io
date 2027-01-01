@@ -17,7 +17,6 @@ import { groups, numbered, numberFormat } from '../core/catalog'
 import { highlights } from '../core/explore'
 import { speedText } from '../core/motion'
 import { clock } from '../core/time'
-import { resolveTrainLivery } from './CoachStrip2D'
 import { useApp } from './controller'
 import { Back, Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
@@ -64,13 +63,6 @@ function Explore() {
     if (ride) a.select(ride.train, ride.day)
     else a.clearFilters()
   }
-  const hero = !a.small && !a.filtered ? list[0] : undefined
-  const heroLivery = hero
-    ? resolveTrainLivery(hero.train.cat, hero.train.motionClass, hero.train.name)
-    : undefined
-  const heroProgress = hero
-    ? Math.max(6, Math.min(94, Math.round((hero.index / Math.max(1, hero.train.stops.length - 1)) * 100)))
-    : 0
   const istHour = new Date(a.now + 330 * 60 * 1000).getUTCHours()
   const greeting = istHour < 12 ? 'Good morning' : istHour < 17 ? 'Good afternoon' : 'Good evening'
   return (
@@ -95,58 +87,8 @@ function Explore() {
             <ChevronRight size={15} />
           </button>
 
-          {hero && (
-            <button
-              type="button"
-              className="ed-hero-card"
-              onClick={() => a.select(hero.train, hero.day)}
-            >
-              <div className="ed-hero-top">
-                <strong>
-                  {hero.train.num} {hero.train.name}
-                </strong>
-                <span className="ed-status-pill">
-                  <i className="ed-dot is-live" />
-                  {speedText(hero)} ·{' '}
-                  {hero.fix?.delay && hero.fix.delay > 0 ? `+${hero.fix.delay}m` : 'On time'}
-                </span>
-              </div>
-
-              <div className="ed-train-art" aria-hidden="true">
-                {heroLivery?.pngKey && (
-                  <>
-                    <img
-                      src={`/sprites2d/${heroLivery.pngKey}_coach.png`}
-                      alt=""
-                      className="ed-art-coach"
-                    />
-                    <img
-                      src={`/sprites2d/${heroLivery.pngKey}_engine.png`}
-                      alt=""
-                      className="ed-art-engine"
-                    />
-                  </>
-                )}
-              </div>
-
-              <div className="ed-route-bar">
-                <b>{hero.train.stops[0]?.[0] || hero.train.from}</b>
-                <div className="ed-track">
-                  <span style={{ width: heroProgress + '%' }} />
-                  <i style={{ left: heroProgress + '%' }} />
-                </div>
-                <b>{hero.train.stops[hero.train.stops.length - 1]?.[0] || hero.train.to}</b>
-              </div>
-              <div className="ed-hero-foot">
-                <span className={hero.fix?.delay && hero.fix.delay > 0 ? 'is-late' : 'is-ok'}>
-                  {hero.fix?.delay && hero.fix.delay > 0 ? `${hero.fix.delay}m delay` : 'On time'}
-                </span>
-                <span className="ed-foot-route">
-                  · {hero.train.from} → {hero.train.to}
-                </span>
-              </div>
-            </button>
-          )}
+          <Heading title="Jump to a city" />
+          <Cities />
 
           {list.length > 1 && (
             <div className="ed-board-wrap">
@@ -285,8 +227,12 @@ function Explore() {
         <span>My journeys</span>
         <ChevronRight size={14} />
       </button>
-      <Heading title="Jump to a city" />
-      <Cities />
+      {(a.small || a.filtered) && (
+        <>
+          <Heading title="Jump to a city" />
+          <Cities />
+        </>
+      )}
     </>
   )
 }

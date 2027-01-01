@@ -84,7 +84,7 @@ export function DesktopBottomDeck({
   const runsRef = useRef<Run[]>(a.runs)
   runsRef.current = a.runs
 
-  const [activeTab, setActiveTab] = useState<SideTab>('nearby')
+  const [activeTab, setActiveTab] = useState<SideTab>('speed')
   const [snapshot, setSnapshot] = useState<{ items: CategoryTop[]; updatedAt: number }>(() => ({
     items: pickTopByCategory(a.runs),
     updatedAt: a.now,

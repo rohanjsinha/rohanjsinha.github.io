@@ -39,12 +39,12 @@
 <style>
 /* Render the brand before scripts or map data arrive. */
 body{margin:0}
-.boarding{--line:#3a3a40;--rail:#e4e4e7;--bg:#0d0d0f;position:fixed;inset:0;padding:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(29px,5vh);text-align:center;background:radial-gradient(ellipse at center,#1a1a1f,var(--bg) 78%);color:#f8fafc;font:14px/1.5 system-ui,sans-serif}
-.boarding-view{width:min(510px,91vw,105vh);aspect-ratio:2.25;flex-shrink:0;border-radius:clamp(15px,4vw,25px);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.12)}
-.boarding img{display:block;width:100%;height:auto}
-.boarding-logo{width:min(250px,65vw,60vh);aspect-ratio:4.97}
-.boarding-track{height:2px;background:var(--line);border-radius:3px;width:min(176px,40vw);position:relative;display:flex;justify-content:space-between;align-items:center}
-.boarding-track i{width:7px;height:7px;background:var(--bg);border:2px solid var(--line);box-sizing:border-box;border-radius:50%}
+.boarding{--line:#3a3a40;--rail:#e4e4e7;--bg:#0d0d0f;position:fixed;inset:0;padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(12px,2.2vh,20px);text-align:center;background:radial-gradient(ellipse at center,#1a1a1f,var(--bg) 78%);color:#f8fafc;font:14px/1.5 system-ui,sans-serif}
+.boarding-icon{display:block;width:clamp(56px,11vw,80px);height:clamp(56px,11vw,80px);border-radius:clamp(14px,2.8vw,20px);box-shadow:0 12px 32px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.1)}
+.boarding-name{margin:0;font-size:clamp(16px,2.4vw,20px);font-weight:700;letter-spacing:-0.02em;color:#f4f4f5;line-height:1.2}
+.boarding-name b{color:#fb923c;font-weight:700}
+.boarding-track{height:2px;background:var(--line);border-radius:3px;width:clamp(128px,32vw,176px);position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.boarding-track i{width:6px;height:6px;background:var(--bg);border:2px solid var(--line);box-sizing:border-box;border-radius:50%}
 .boarding-track:after{content:"";position:absolute;left:0;height:10px;width:42px;transform:translateX(-100%);border-radius:20px;background:radial-gradient(circle at calc(100% - 5px) 50%,#fb923c 0 4.5px,transparent 5px),linear-gradient(90deg,transparent,var(--rail)) left center / 90% 3px no-repeat}
 .slow-link{position:absolute;bottom:3vh;padding:7px;visibility:hidden;color:var(--rail);text-underline-offset:3px;animation:link-in 0s 13s forwards}
 @keyframes link-in{to{visibility:visible}}
@@ -53,17 +53,14 @@ body{margin:0}
  @keyframes station-run{0%{left:5px;opacity:0}9%{opacity:1}83%{opacity:1}100%{left:calc(100% + 1px);opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){.boarding-track:after{left:68%;opacity:1}}
-@media(max-height:410px){.boarding-view{width:min(60vw,81vh)}.boarding{gap:15px}}
 </style>
 </head>
 <body>
 <div id="root">
   <main class="boarding" aria-label="MyTrainLive">
-    <picture class="boarding-view">
-      <img src="/art/india-map-night.jpg" width="675" height="300" alt="" fetchpriority="low">
-    </picture>
-    <img src="/radar.svg?v=1a" width="112" height="112" alt="MyTrainLive" style="border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,0.4)">
+    <img class="boarding-icon" src="/radar.svg?v=1a" width="68" height="68" alt="MyTrainLive">
     <div class="boarding-track" role="status" aria-label="Loading the railway map"><i></i><i></i><i></i><i></i></div>
+    <p class="boarding-name">MyTrain<b>Live</b></p>
     <noscript>Enable JavaScript to explore the map and train schedules.</noscript>
     <a href="" class="slow-link">Taking a while? Reload the map</a>
   </main>
