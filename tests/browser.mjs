@@ -168,7 +168,7 @@ async function exercise(browser, engine, small) {
     await page.unroute('**/data/snapshot.json')
     assert.equal(
       await loc(small ? '.pocket .brand-name' : '.identity .brand-name').textContent(),
-      'TrainNow',
+      'MyTrainLive',
     )
     if (small) {
       for (const width of [320, 360, 381, 390, 430]) {
@@ -204,7 +204,7 @@ async function exercise(browser, engine, small) {
     if (liveTiles) await page.waitForLoadState('networkidle', { timeout: 20000 })
     await snap('home')
     if (small) await click('.mini-brand')
-    await click('[aria-label="Share TrainNow"]')
+    await click('[aria-label="Share MyTrainLive"]')
     await card('')
     await click('.search-btn')
     const input = loc('input[aria-label="Search trains or stations"]')

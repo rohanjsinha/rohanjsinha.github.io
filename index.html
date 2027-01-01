@@ -7,10 +7,11 @@
 <meta name="twitter:creator" content="@rohanjsinha">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TrainNow">
+<meta name="apple-mobile-web-app-title" content="MyTrainLive">
 <link rel="icon" href="/radar-16.png?v=1a" type="image/png" sizes="16x16">
 <link rel="icon" href="/radar-32.png?v=1a" type="image/png" sizes="32x32">
 <link rel="icon" href="/radar.svg?v=1a" type="image/svg+xml">
@@ -21,8 +22,8 @@
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TrainNow">
-<meta property="og:title" content="TrainNow · Live Indian Railways Map, Coach Positions & Seat Maps">
+<meta property="og:site_name" content="MyTrainLive">
+<meta property="og:title" content="MyTrainLive · Live Indian Railways Map, Coach Positions & Seat Maps">
 <meta property="og:description" content="Track live trains across India, filter nearby tracks within 20–50 km GPS, explore 14 real 2D/3D train liveries, and check coach positions & seat maps.">
 <meta property="og:url" content="https://rohanjsinha.github.io/">
 <meta property="og:image" content="https://rohanjsinha.github.io/preview.png?v=2">
@@ -33,7 +34,7 @@
 <meta name="twitter:image:alt" content="A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Track live Indian Railways trains on an interactive map. Filter nearby tracks by GPS (20–50 km), explore 14 real 2D/3D train liveries, and view interactive coach positions & seat maps.">
-<title>TrainNow · Live Indian Railways Map & Coach Seat Maps</title>
+<title>MyTrainLive · Live Indian Railways Map & Coach Seat Maps</title>
 <script async src="/start.js"></script>
 <style>
 /* Render the brand before scripts or map data arrive. */
@@ -57,11 +58,11 @@ body{margin:0}
 </head>
 <body>
 <div id="root">
-  <main class="boarding" aria-label="TrainNow">
+  <main class="boarding" aria-label="MyTrainLive">
     <picture class="boarding-view">
       <img src="/art/india-map-night.jpg" width="675" height="300" alt="" fetchpriority="low">
     </picture>
-    <img src="/radar.svg?v=1a" width="112" height="112" alt="TrainNow" style="border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,0.4)">
+    <img src="/radar.svg?v=1a" width="112" height="112" alt="MyTrainLive" style="border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,0.4)">
     <div class="boarding-track" role="status" aria-label="Loading the railway map"><i></i><i></i><i></i><i></i></div>
     <noscript>Enable JavaScript to explore the map and train schedules.</noscript>
     <a href="" class="slow-link">Taking a while? Reload the map</a>

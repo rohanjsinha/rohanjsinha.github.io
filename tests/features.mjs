@@ -304,7 +304,7 @@ async function features(browser, engine, width) {
     await checkTicket(
       '.result-preview img',
       '.result-links [download]',
-      'TrainNow-mystery-2026-12-17.png',
+      'MyTrainLive-mystery-2026-12-17.png',
       'https://rohanjsinha.github.io/?mystery=2026-12-17',
       'ticket',
     )

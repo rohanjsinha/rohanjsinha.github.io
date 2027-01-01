@@ -125,7 +125,7 @@ export function Story({ code, train, day }: { code?: string; train?: Train; day?
             </a>
           ) : (
             <span className="story-cite">
-              TrainNow timetable · {dayLabel(today(Date.parse(asof)))} {asof.slice(0, 4)}
+              MyTrainLive timetable · {dayLabel(today(Date.parse(asof)))} {asof.slice(0, 4)}
             </span>
           )}
         </div>

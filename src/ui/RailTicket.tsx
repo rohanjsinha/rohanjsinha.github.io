@@ -20,7 +20,7 @@ function TicketImage({ passport, dark }: { passport: Figures; dark: boolean }) {
       .then(({ postcard }) => postcard({ href, day: 0, dark, passport }, null))
       .then((blob) => {
         if (!active) return
-        const file = new File([blob], 'TrainNow-' + passport.year + '-Rail-Passport.png', {
+        const file = new File([blob], 'MyTrainLive-' + passport.year + '-Rail-Passport.png', {
           type: 'image/png',
         })
         url = URL.createObjectURL(file)

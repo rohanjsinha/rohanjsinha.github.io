@@ -695,10 +695,10 @@ export function LokoMenu() {
             if (e.target === e.currentTarget) setOpen(false)
           }}
         >
-          <section className="loko-dialog" role="dialog" aria-modal="true" aria-label="TrainNow Live Tools">
+          <section className="loko-dialog" role="dialog" aria-modal="true" aria-label="MyTrainLive Live Tools">
             <header className="loko-head">
               <div className="loko-head-title">
-                <h2>TrainNow Live Tools</h2>
+                <h2>MyTrainLive Live Tools</h2>
                 <span>35 Loko API features · lokox.devh.in</span>
               </div>
               <button
@@ -871,7 +871,7 @@ export function LokoMenu() {
               <p className="loko-hint">
                 Note: Live calls aapke phone/PC browser se seedhe <b>lokox.devh.in</b> par jaati hain
                 (no API key, 4 req/sec limit). Cloud/VPN IPs ya bulk scraping block ho sakti hai. ·{' '}
-                TrainNow by <b>ROHAN</b> · Twitter:{' '}
+                MyTrainLive by <b>ROHAN</b> · Twitter:{' '}
                 <a
                   href="https://x.com/rohanjsinha"
                   target="_blank"

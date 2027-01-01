@@ -1,8 +1,8 @@
-// Original TrainNow wordmark. Keep the actual name in the accessibility tree.
+// Original MyTrainLive wordmark. Keep the actual name in the accessibility tree.
 export function Wordmark() {
   return (
     <span className="wordmark">
-      <span className="brand-name">TrainNow</span>
+      <span className="brand-name">MyTrainLive</span>
       <svg
         className="lettering"
         xmlns="http://www.w3.org/2000/svg"

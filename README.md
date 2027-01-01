@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/brand/trainnow-dark.svg">
-    <img src="public/brand/trainnow-light.svg" alt="TrainNow" width="280">
+    <img src="public/brand/trainnow-light.svg" alt="MyTrainLive" width="280">
   </picture>
 </h1>
 
@@ -9,7 +9,7 @@
 Track running trains across India, filter trains nearby your GPS station, explore real 2D/3D train liveries, and view interactive coach positions &amp; seat maps.</p>
 
 <p align="center">
-  <a href="https://rohanjsinha.github.io/">Open TrainNow</a> ·
+  <a href="https://rohanjsinha.github.io/">Open MyTrainLive</a> ·
   <a href="https://rohanjsinha.github.io/?ride=chenab&amp;light=night">Ride across the Chenab</a> ·
   <a href="https://rohanjsinha.github.io/?mystery=today">Play today’s mystery</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -52,10 +52,10 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 
 ## Accuracy note
 
-TrainNow estimates train positions along mapped tracks using bundled timetables, historical section times, and on-demand public reports. Delays, cancellations, or new specials may be missing. Always verify with [NTES](https://enquiry.indianrail.gov.in/mntes/) before travelling.
+MyTrainLive estimates train positions along mapped tracks using bundled timetables, historical section times, and on-demand public reports. Delays, cancellations, or new specials may be missing. Always verify with [NTES](https://enquiry.indianrail.gov.in/mntes/) before travelling.
 
 ## Licence &amp; Attribution
 
-TrainNow is a customized fork built by **ROHAN** ([@rohanjsinha](https://x.com/rohanjsinha)), based on the open-source MIT project [TrainRadar](https://github.com/CodeSarthak/trainradar) originally created by **Sarthak Aggarwal** ([@_sarthak4](https://x.com/_sarthak4)).
+MyTrainLive is a customized fork built by **ROHAN** ([@rohanjsinha](https://x.com/rohanjsinha)), based on the open-source MIT project [TrainRadar](https://github.com/CodeSarthak/trainradar) originally created by **Sarthak Aggarwal** ([@_sarthak4](https://x.com/_sarthak4)).
 
 See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for MIT, OpenStreetMap (ODbL), CC BY, font, and third-party notices.

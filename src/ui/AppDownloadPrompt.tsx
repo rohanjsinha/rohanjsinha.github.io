@@ -41,7 +41,7 @@ export function DesktopAppCard() {
   if (hidden) return null
 
   return (
-    <aside className="tn-qr-card" aria-label="Download TrainNow Android App">
+    <aside className="tn-qr-card" aria-label="Download MyTrainLive Android App">
       <button
         type="button"
         className="tn-qr-close"
@@ -56,9 +56,9 @@ export function DesktopAppCard() {
       </button>
 
       <div className="tn-qr-head">
-        <img src="/radar.svg?v=1a" width="32" height="32" alt="TrainNow" />
+        <img src="/radar.svg?v=1a" width="32" height="32" alt="MyTrainLive" />
         <div>
-          <strong>Get TrainNow App</strong>
+          <strong>Get MyTrainLive App</strong>
           <span>Android APK · Fast & Live</span>
         </div>
       </div>
@@ -66,7 +66,7 @@ export function DesktopAppCard() {
       <div
         className="tn-qr-box"
         role="img"
-        aria-label="QR code to download TrainNow Android APK"
+        aria-label="QR code to download MyTrainLive Android APK"
         dangerouslySetInnerHTML={{ __html: qrSvg }}
       />
 
@@ -74,13 +74,9 @@ export function DesktopAppCard() {
         <Smartphone size={12} /> Scan with phone camera
       </p>
 
-      <a href={APK_PATH} download="TrainNow.apk" className="tn-qr-btn">
-        <Download size={14} /> Download APK
-      </a>
-
       <a
         href={EXT_PATH}
-        download="TrainNow-Extension.zip"
+        download="MyTrainLive-Extension.zip"
         className="tn-qr-btn tn-qr-ext"
         title="Chrome, Edge, Brave & Opera extension (Free)"
       >
@@ -96,7 +92,7 @@ export function MobileAppStrip() {
   if (hidden) return null
 
   return (
-    <div className="tn-mob-strip" role="region" aria-label="Download TrainNow Android App">
+    <div className="tn-mob-strip" role="region" aria-label="Download MyTrainLive Android App">
       <button
         type="button"
         className="tn-mob-close"
@@ -108,12 +104,12 @@ export function MobileAppStrip() {
       >
         <X size={15} />
       </button>
-      <img src="/radar.svg?v=1a" width="28" height="28" alt="TrainNow" />
+      <img src="/radar.svg?v=1a" width="28" height="28" alt="MyTrainLive" />
       <div className="tn-mob-copy">
-        <strong>TrainNow App</strong>
+        <strong>MyTrainLive App</strong>
         <span>Download free Android APK</span>
       </div>
-      <a href={APK_PATH} download="TrainNow.apk" className="tn-mob-btn">
+      <a href={APK_PATH} download="MyTrainLive.apk" className="tn-mob-btn">
         <Download size={13} />
         Get
       </a>

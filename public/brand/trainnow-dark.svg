@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 70" fill="none">
-  <title>TrainNow</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 70" fill="none">
+  <title>MyTrainLive</title>
   <defs>
     <linearGradient id="tn-bg" x1="4" y1="4" x2="62" y2="66" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0f294a"/>
@@ -23,5 +23,5 @@
     <circle cx="50" cy="15" r="7.5" fill="#18d47b" fill-opacity="0.28"/>
     <circle cx="50" cy="15" r="4.2" fill="#18d47b" stroke="#ffffff" stroke-width="1.8"/>
   </g>
-  <text x="82" y="49" font-family="Manrope, Inter, system-ui, sans-serif" font-size="43" font-weight="800" letter-spacing="-1.6" fill="#f4f8ff">Train<tspan fill="#ff7b33">Now</tspan></text>
+  <text x="82" y="49" font-family="Manrope, Inter, system-ui, sans-serif" font-size="43" font-weight="800" letter-spacing="-1.6" fill="#f4f8ff">MyTrain<tspan fill="#ff7b33">Live</tspan></text>
 </svg>

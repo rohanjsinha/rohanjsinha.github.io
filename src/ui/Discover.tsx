@@ -76,7 +76,7 @@ function Explore() {
   return (
     <>
       {!a.small && !a.filtered && (
-        <section className="ed-panel" aria-label="TrainNow overview">
+        <section className="ed-panel" aria-label="MyTrainLive overview">
           <div className="ed-head">
             <h1>{greeting}</h1>
             <p>

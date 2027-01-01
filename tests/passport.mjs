@@ -134,7 +134,7 @@ export async function passportChecks({
   await checkTicket(
     'img.rail-ticket',
     '.railTicket a[download]',
-    'TrainNow-2026-Rail-Passport.png',
+    'MyTrainLive-2026-Rail-Passport.png',
     'https://rohanjsinha.github.io/?passport=1',
     'passport-ticket',
   )

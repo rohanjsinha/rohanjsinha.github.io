@@ -15,7 +15,7 @@ export function SharePanel() {
   const [href] = useState(() => (home ? a.mapLink.href : a.shareLink.href))
   const title =
     (scene?.title ?? (station ? name(station) : t ? t.num + ' · ' + t.name : 'India by rail')) +
-    ' · TrainNow'
+    ' · MyTrainLive'
   const dark = a.dark
   const poster = useRef<HTMLDivElement>(null)
   const [card, setCard] = useState<{ file: File; url: string }>()
@@ -53,7 +53,7 @@ export function SharePanel() {
         if (!active || !blob) return
         const file = new File(
           [blob],
-          'TrainNow-' +
+          'MyTrainLive-' +
             (scene?.slug ?? station ?? t?.num ?? 'India') +
             (print ? '-view' : '') +
             '.png',

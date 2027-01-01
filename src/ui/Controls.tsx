@@ -81,7 +81,7 @@ export function MapTop({ loading }: { loading?: number }) {
           <button
             onClick={() => a.show('about')}
             className="mini-brand"
-            aria-label="About TrainNow"
+            aria-label="About MyTrainLive"
           >
             <img alt="" src="/radar.svg" width="33" height="31" />
           </button>
@@ -210,7 +210,7 @@ export function Credit() {
 }
 
 const names: Record<Popup, string> = {
-  invite: 'Share TrainNow',
+  invite: 'Share MyTrainLive',
   chapters: 'Along the way',
   scenery: 'About this view',
   photograph: 'Photography',

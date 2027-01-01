@@ -8,13 +8,12 @@ import {
   Layers,
   LayoutGrid,
   LocateFixed,
-  MapPin,
   Route,
   Search,
   SlidersHorizontal,
   Ticket,
+  Tickets,
 } from 'lucide-react'
-import { name, point } from '../core/catalog'
 import { clock } from '../core/time'
 import { useApp } from './controller'
 import { MobileAppStrip } from './AppDownloadPrompt'
@@ -29,22 +28,20 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
   const openTool = (cat: string) =>
     window.dispatchEvent(new CustomEvent('trainnow:open-tools', { detail: cat }))
 
-  const activeStation = a.page.kind === 'near' ? a.page.label : ''
-
   return (
-    <header className="mapp-top" aria-label="TrainNow search and quick actions">
+    <header className="mapp-top" aria-label="MyTrainLive search and quick actions">
       <MobileAppStrip />
       <div className="mapp-search-pill">
         <button
           type="button"
           className="mapp-brand-btn"
-          aria-label="TrainNow home"
+          aria-label="MyTrainLive home"
           onClick={() => {
             a.home()
             a.setSnap('mini')
           }}
         >
-          <img src="/radar.svg?v=1a" width="28" height="28" alt="TrainNow" />
+          <img src="/radar.svg?v=1a" width="28" height="28" alt="MyTrainLive" />
         </button>
 
         <button
@@ -62,13 +59,14 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
         <button
           type="button"
           className="mapp-live-chip"
+          aria-label={`${count} trains currently shown`}
           title={`${count} trains currently shown`}
           onClick={() => {
             a.choose({ kind: 'explore' })
             a.setSnap('half')
           }}
         >
-          <i className="mapp-live-dot" />
+          <i className="mapp-live-dot" aria-hidden="true" />
           {countLabel}
         </button>
 
@@ -76,6 +74,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
           type="button"
           className={'mapp-filter-btn' + (a.filtered ? ' is-active' : '')}
           aria-label="Filter trains"
+          aria-pressed={a.filtered}
           onClick={onFilter}
         >
           <SlidersHorizontal size={18} />
@@ -83,7 +82,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
         </button>
       </div>
 
-      {/* Google Maps-style floating quick-action chips (keeps Layers/Time/PNR/Stations 1-tap on mobile) */}
+      {/* Google Maps-style floating quick-action chips (keeps Layers/Time/PNR/Delays/Passport 1-tap on mobile) */}
       <div className="mapp-chip-row" role="toolbar" aria-label="Quick map actions">
         <button type="button" className="mapp-chip mapp-chip-accent" onClick={() => openTool('pnr')}>
           <Ticket size={14} />
@@ -111,26 +110,26 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
 
         <button
           type="button"
-          className={'mapp-chip' + (activeStation === name('PNBE') ? ' is-active' : '')}
+          className={'mapp-chip' + (a.page.kind === 'delays' ? ' is-active' : '')}
           onClick={() => {
-            a.pin(point('PNBE'), name('PNBE'))
+            a.showDelays()
             a.setSnap('half')
           }}
         >
-          <MapPin size={14} />
-          PNBE
+          <Activity size={14} />
+          Delays
         </button>
 
         <button
           type="button"
-          className={'mapp-chip' + (activeStation === name('ARA') ? ' is-active' : '')}
+          className={'mapp-chip' + (a.page.kind === 'passport' ? ' is-active' : '')}
           onClick={() => {
-            a.pin(point('ARA'), name('ARA'))
-            a.setSnap('half')
+            a.openPassport()
+            a.setSnap('full')
           }}
         >
-          <MapPin size={14} />
-          ARA
+          <Tickets size={14} />
+          Passport
         </button>
 
         <button type="button" className="mapp-chip" onClick={() => openTool('service')}>
@@ -140,7 +139,7 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
 
         <a
           href="/downloads/TrainNow.apk"
-          download="TrainNow.apk"
+          download="MyTrainLive.apk"
           className="mapp-chip"
           aria-label="Download Android APK"
           style={{ textDecoration: 'none' }}

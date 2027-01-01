@@ -79,42 +79,60 @@ function padding(p: MapProps) {
       bottom: p.fullscreen ? 0 : compact ? 102 : p.small ? 176 : 154,
     }
   }
-  const width = innerWidth > 960 ? 408 : 340
   // Keep both ends of a route and the selected train away from the row of
   // location controls on the right, including when the panel changes height.
   const fitted =
     p.target.kind === 'route' ||
     p.target.kind === 'passport' ||
     (p.target.kind === 'point' && p.target.results)
+  const drawerPad = 92 + 416 + 16 // 524px: dock (64) + gap + redesigned drawer (416) + gap
+  const topSidePad = 92 + 292 + 16 // 400px: dock (64) + gap + left Top Speed panel (292) + gap
   return {
-    left: p.small ? 0 : p.fullscreen ? 24 : p.drawerOpen ? 76 + width + 16 : 92,
+    left: p.small ? 0 : p.fullscreen ? 24 : p.drawerOpen ? drawerPad : topSidePad,
     right: p.small
       ? fitted
         ? 51
         : 0
-      : 24,
+      : p.drawerOpen
+        ? 76
+        : innerWidth >= 1100
+          ? 288
+          : 76,
     top: p.small ? 56 + p.safeTop : 74,
-    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : p.drawerOpen ? 72 : 206,
+    bottom: p.small ? Math.min(p.inset + 14, innerHeight * 0.51) : p.drawerOpen ? 96 : 36,
   }
 }
-function initial(p: MapProps) {
+function indiaFitZoom(w: number, h: number, bearingDeg = 0) {
+  const rad = (bearingDeg * Math.PI) / 180
+  const c = Math.abs(Math.cos(rad))
+  const s = Math.abs(Math.sin(rad))
+  const baseW = 32
+  const baseH = 37
+  const rotW = baseW * c + baseH * s
+  const rotH = baseW * s + baseH * c
+  return Math.max(3.0, Math.log2((Math.min(w / rotW, h / rotH) * 360) / 512))
+}
+function fullIndiaPose(p: MapProps, bearingDeg = 0) {
   const pad = padding(p)
   if (p.small)
     return {
       ...phoneOverview(innerWidth, innerHeight - pad.top - pad.bottom),
       padding: pad,
-      bearing: 0,
+      bearing: bearingDeg,
       pitch: 0,
     }
-  const w = Math.max(220, innerWidth - pad.left - pad.right - 120)
-  const h = Math.max(235, innerHeight - pad.top - pad.bottom - 80)
+  const w = Math.max(240, innerWidth - pad.left - pad.right)
+  const h = Math.max(240, innerHeight - pad.top - pad.bottom)
   return {
-    center: [82.6, 22.9] as Point,
-    zoom: Math.max(2.29, Math.log2((Math.min(w / 32.5, h / 34.1) * 360) / 512)),
+    center: [82.0, 22.0] as Point,
+    zoom: indiaFitZoom(w, h, bearingDeg),
     padding: pad,
-    bearing: 0,
+    bearing: bearingDeg,
     pitch: 0,
   }
+}
+function initial(p: MapProps) {
+  return fullIndiaPose(p, 0)
 }
 function itinerary(sel?: Run, passport?: TravelMap): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = []
@@ -525,7 +543,26 @@ export function MapStage(props: MapProps) {
       updateScale()
     })
     m.on('rotateend', () => {
-      if (!state.current.follow) updateScale()
+      const p = state.current
+      if (!p.follow) updateScale()
+      if (!p.three && !p.follow && !p.station && p.target.kind === 'home') {
+        const base = fullIndiaPose(p, 0)
+        if (Math.abs(m.getZoom() - base.zoom) <= 1.25) {
+          const next = fullIndiaPose(p, m.getBearing())
+          if (
+            Math.abs(m.getZoom() - next.zoom) > 0.03 ||
+            km(m.getCenter().toArray() as Point, next.center) > 25
+          ) {
+            isAuto.current = true
+            m.easeTo({
+              center: next.center,
+              zoom: next.zoom,
+              padding: next.padding,
+              duration: duration(280),
+            })
+          }
+        }
+      }
     })
     m.on('movestart', () => {
       captions = []
@@ -844,7 +881,7 @@ export function MapStage(props: MapProps) {
       m.easeTo({ ...initial(p), duration: duration(260) })
     else if (p.follow || p.station || p.target.kind === 'route' || p.target.kind === 'passport')
       m.easeTo({ padding: padding(p), duration: duration(260) })
-  }, [props.inset, props.small, props.fullscreen])
+  }, [props.inset, props.small, props.fullscreen, props.drawerOpen])
   useEffect(() => {
     draw.current()
   }, [props])
@@ -947,7 +984,16 @@ export function MapStage(props: MapProps) {
             aria-label="Face north"
             title="Face north"
             className="surface north"
-            onClick={() => map.current?.resetNorthPitch({ duration: duration(320) })}
+            onClick={() => {
+              const m = map.current
+              if (!m) return
+              if (!props.three && !props.follow && !props.station && props.target.kind === 'home') {
+                isAuto.current = true
+                m.easeTo({ ...fullIndiaPose(props, 0), duration: duration(320) })
+              } else {
+                m.resetNorthPitch({ duration: duration(320) })
+              }
+            }}
           >
             <Compass style={{ transform: 'rotate(' + (-tilt - 45) + 'deg)' }} />
           </button>

@@ -1,9 +1,8 @@
+import { useEffect, useState } from 'react'
 import {
   Activity,
   Bookmark,
-  Clock3,
   Compass,
-  Download,
   Info,
   Layers,
   LocateFixed,
@@ -15,9 +14,10 @@ import {
   Share,
   SlidersHorizontal,
   Tickets,
+  TrainFront,
 } from 'lucide-react'
 import { numberFormat } from '../core/catalog'
-import { clock } from '../core/time'
+import { clock, instant, pad } from '../core/time'
 import { useApp } from './controller'
 
 export function DesktopTopBar({
@@ -28,6 +28,28 @@ export function DesktopTopBar({
   onToggleDrawer: () => void
 }) {
   const a = useApp()
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      e.preventDefault()
+      a.find()
+      if (!drawerOpen) onToggleDrawer()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [a, drawerOpen, onToggleDrawer])
+
   const activeTab =
     a.page.kind === 'near'
       ? 'near'
@@ -47,13 +69,13 @@ export function DesktopTopBar({
   return (
     <>
       {/* 1. Deep Navy Left Vertical Navigation Rail (76px) */}
-      <aside className="desk-rail" aria-label="TrainNow primary navigation">
+      <aside className="desk-rail" aria-label="MyTrainLive primary navigation">
         <button
           type="button"
           className="rail-brand"
           onClick={a.home}
-          title="TrainNow — Show all India"
-          aria-label="TrainNow home"
+          title="MyTrainLive — Show all India"
+          aria-label="MyTrainLive home"
         >
           <img width="32" height="32" src="/radar.svg?v=1a" alt="" style={{ borderRadius: 9 }} />
         </button>
@@ -61,47 +83,53 @@ export function DesktopTopBar({
         <nav className="rail-nav" aria-label="Primary">
           {(
             [
-              ['explore', Compass, 'Map'],
-              ['near', LocateFixed, 'Nearby'],
-              ['saved', Bookmark, 'Saved'],
+              ['explore', Compass, 'Map', 'blue'],
+              ['near', LocateFixed, 'Nearby', 'teal'],
+              ['saved', Bookmark, 'Saved', 'amber'],
             ] as const
-          ).map(([tab, Icon, label]) => (
+          ).map(([tab, Icon, label, tone]) => (
             <button
               key={tab}
               type="button"
               className={activeTab === tab ? 'is-active' : ''}
-              aria-pressed={activeTab === tab}
+              aria-current={activeTab === tab ? 'page' : undefined}
               onClick={() => pickTab(tab)}
               title={label}
             >
-              <Icon size={18} />
+              <span className="rail-iso-tile" data-tone={tone} aria-hidden="true">
+                <Icon size={17} strokeWidth={2.1} />
+              </span>
               <span>{label}</span>
             </button>
           ))}
           <button
             type="button"
             className={activeTab === 'delays' ? 'is-active' : ''}
-            aria-pressed={activeTab === 'delays'}
+            aria-current={activeTab === 'delays' ? 'page' : undefined}
             onClick={() => {
               a.showDelays()
               if (!drawerOpen) onToggleDrawer()
             }}
             title="Station delays"
           >
-            <Activity size={18} />
+            <span className="rail-iso-tile" data-tone="rose" aria-hidden="true">
+              <Activity size={17} strokeWidth={2.1} />
+            </span>
             <span>Delays</span>
           </button>
           <button
             type="button"
             className={activeTab === 'passport' ? 'is-active' : ''}
-            aria-pressed={activeTab === 'passport'}
+            aria-current={activeTab === 'passport' ? 'page' : undefined}
             onClick={() => {
               a.openPassport()
               if (!drawerOpen) onToggleDrawer()
             }}
             title="Rail Passport"
           >
-            <Tickets size={18} />
+            <span className="rail-iso-tile" data-tone="violet" aria-hidden="true">
+              <Tickets size={17} strokeWidth={2.1} />
+            </span>
             <span>Passport</span>
           </button>
         </nav>
@@ -131,27 +159,17 @@ export function DesktopTopBar({
             type="button"
             className="rail-icon"
             onClick={() => a.show('invite')}
-            title="Share TrainNow"
-            aria-label="Share TrainNow"
+            title="Share MyTrainLive"
+            aria-label="Share MyTrainLive"
           >
             <Share size={16} />
           </button>
-          <a
-            href="/downloads/TrainNow.apk"
-            download="TrainNow.apk"
-            className="rail-icon"
-            title="Download Android App (APK)"
-            aria-label="Download Android App"
-            style={{ textDecoration: 'none' }}
-          >
-            <Download size={17} />
-          </a>
           <button
             type="button"
             className="rail-icon"
             onClick={() => a.show('about')}
-            title="About TrainNow"
-            aria-label="About TrainNow"
+            title="About MyTrainLive"
+            aria-label="About MyTrainLive"
           >
             <Info size={17} />
           </button>
@@ -174,7 +192,7 @@ export function DesktopTopBar({
           type="button"
           className="float-brand-text"
           onClick={a.home}
-          title="TrainNow home"
+          title="MyTrainLive home"
         >
           Train<b>Now</b>
         </button>
@@ -203,23 +221,70 @@ export function DesktopTopBar({
             <b>{numberFormat(a.runs.length)}</b>
           </button>
         )}
-        <button
-          type="button"
-          className={'float-clock' + (!a.clock.live ? ' is-preview' : '')}
-          onClick={() => a.show('clock')}
-          title="Map time"
-          aria-label="Map time"
-        >
-          {a.clock.live ? (
-            <Clock3 size={13} />
-          ) : !a.clock.rate ? (
-            <Pause size={12} />
-          ) : (
-            <Play size={12} fill="currentColor" />
-          )}
-          <b>{clock(a.now)}</b>
-        </button>
       </div>
+
+      {/* 2b. 3D Digital LED Station Train Clock (top-right, live HH:MM:SS + IST date) */}
+      <TrainClock3D />
     </>
+  )
+}
+
+function TrainClock3D() {
+  const a = useApp()
+  const [nowTs, setNowTs] = useState(() => instant(a.clock))
+
+  useEffect(() => {
+    setNowTs(instant(a.clock))
+    const id = window.setInterval(() => setNowTs(instant(a.clock)), 1000)
+    return () => window.clearInterval(id)
+  }, [a.clock])
+
+  const [hh = '--', mm = '--'] = clock(nowTs).split(':')
+  const ss = pad(Math.floor(((nowTs % 60000) + 60000) % 60000 / 1000))
+  const dateStr = new Date(nowTs).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+  const statusLabel = a.clock.live ? 'LIVE' : !a.clock.rate ? 'PAUSED' : 'PREVIEW'
+
+  return (
+    <button
+      type="button"
+      className={'train-clock-3d' + (!a.clock.live ? ' is-preview' : '')}
+      onClick={() => a.show('clock')}
+      title="Map time — click to pause, speed up or change IST time"
+      aria-label={`Train clock ${hh}:${mm}:${ss} IST, ${dateStr} (${statusLabel})`}
+    >
+      <span className="train-clock-body">
+        <span className="train-clock-head">
+          <span className="train-clock-brand">
+            <TrainFront size={12} />
+            IST
+          </span>
+          <span className="train-clock-status">
+            {a.clock.live ? (
+              <i className="train-clock-dot" aria-hidden="true" />
+            ) : !a.clock.rate ? (
+              <Pause size={10} />
+            ) : (
+              <Play size={10} fill="currentColor" />
+            )}
+            {statusLabel}
+          </span>
+        </span>
+        <span className="train-clock-screen" aria-hidden="true">
+          <span className="train-clock-digits">{hh}</span>
+          <span className="train-clock-colon">:</span>
+          <span className="train-clock-digits">{mm}</span>
+          <span className="train-clock-sec">{ss}</span>
+        </span>
+        <span className="train-clock-date" aria-hidden="true">
+          {dateStr}
+        </span>
+      </span>
+    </button>
   )
 }

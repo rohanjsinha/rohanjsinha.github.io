@@ -58,8 +58,8 @@ export function About() {
         </div>
         <button
           className="icon subtle"
-          aria-label="Share TrainNow"
-          title="Share TrainNow"
+          aria-label="Share MyTrainLive"
+          title="Share MyTrainLive"
           onClick={() => a.show('invite')}
         >
           <Share size={18} />
@@ -75,7 +75,7 @@ export function About() {
       </div>
       <a
         href="/downloads/TrainNow.apk"
-        download="TrainNow.apk"
+        download="MyTrainLive.apk"
         className="primary wide"
         style={{
           display: 'inline-flex',
@@ -86,7 +86,7 @@ export function About() {
           textDecoration: 'none',
         }}
       >
-        <TrainFront size={16} /> Download Android APK (TrainNow.apk)
+        <TrainFront size={16} /> Download Android APK (MyTrainLive.apk)
       </a>
       <h3>How the map works</h3>
       <p>

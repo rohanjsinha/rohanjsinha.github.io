@@ -1,5 +1,5 @@
 /* =========================================================================
-   TrainNow App Download Prompts — Midnight 1A Palette
+   MyTrainLive App Download Prompts — Midnight 1A Palette
    • Desktop QR Scan Card (.tn-qr-card): docked top-right below LokoMenu
    • Mobile Top Strip (.tn-mob-strip): compact dismissible bar inside MobileTopBar
    ========================================================================= */
@@ -7,26 +7,25 @@
 .tn-qr-card {
   position: absolute;
   top: auto;
-  bottom: 216px;
-  right: 72px;
+  bottom: 16px;
+  right: 68px;
   width: 216px;
   padding: 12px 12px 11px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #0f172a;
   color: #f8fafc;
   border: 1px solid rgba(56, 189, 248, 0.28);
   box-shadow: 0 16px 38px rgba(15, 23, 42, 0.34);
-  z-index: 21;
+  z-index: 24;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  transition: bottom 0.22s ease;
-  animation: tnCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 8px;
+  animation: tnCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .radar:not(.mobile).desk-deck-collapsed .tn-qr-card {
-  bottom: 62px;
+  bottom: 16px;
 }
 
 @keyframes tnCardIn {
@@ -53,7 +52,7 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease;
+  transition: background var(--duration-quick) ease, color var(--duration-quick) ease;
 }
 
 .tn-qr-close:hover {
@@ -84,13 +83,13 @@
 
 .tn-qr-head strong {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
 }
 
 .tn-qr-head span {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: #94a3b8;
   white-space: nowrap;
@@ -118,7 +117,7 @@
   align-items: center;
   gap: 4px;
   margin: 0;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: #cbd5e1;
 }
@@ -130,13 +129,15 @@
   background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
   color: #0f172a;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.14s ease, filter 0.14s ease;
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    filter var(--duration-quick) ease;
 }
 
 .tn-qr-btn:hover {
@@ -154,6 +155,14 @@
   background: rgba(56, 189, 248, 0.26);
   color: #ffffff;
   border-color: rgba(125, 211, 252, 0.72);
+}
+
+.tn-qr-close:focus-visible,
+.tn-qr-btn:focus-visible,
+.tn-mob-close:focus-visible,
+.tn-mob-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 /* Hide desktop QR card on mobile or when screen height is very compact */
@@ -213,7 +222,7 @@
 
 .tn-mob-copy strong {
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -221,7 +230,7 @@
 }
 
 .tn-mob-copy span {
-  font-size: 10.5px;
+  font-size: 11px;
   color: #94a3b8;
   white-space: nowrap;
   overflow: hidden;
@@ -236,7 +245,7 @@
   background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
   color: #0f172a;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
