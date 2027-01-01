@@ -207,7 +207,7 @@ export function resolveTrainLivery(
       coachWin: '#0f172a',
     }
   }
-  if (c === 'TOD' || c === 'TRST' || n.includes('HERITAGE') || n.includes('STEAM')) {
+  if (n.includes('HERITAGE') || n.includes('STEAM')) {
     return {
       id: 'steam',
       label: 'Special Heritage',
@@ -223,6 +223,24 @@ export function resolveTrainLivery(
       coachStripe: '#fef3c7',
       coachSkirt: '#450a0a',
       coachWin: '#fef9c3',
+    }
+  }
+  if (c === 'TOD' || c === 'TRST' || n.includes('SUPERFAST SPECIAL') || n.includes('SF SPL')) {
+    return {
+      id: 'superfast',
+      label: 'Superfast Special',
+      pngKey: 'superfast',
+      engineStyle: 'wap4',
+      locoTop: '#991b1b',
+      locoBot: '#7f1d1d',
+      locoBand: '#f8fafc',
+      locoAccent: '#dc2626',
+      locoLabel: 'WAP-4',
+      coachBody: '#1e3a8a',
+      coachRoof: '#94a3b8',
+      coachStripe: '#60a5fa',
+      coachSkirt: '#1e293b',
+      coachWin: '#0f172a',
     }
   }
   if (m === 'EMU' || c === 'SUB' || c === 'EMU') {

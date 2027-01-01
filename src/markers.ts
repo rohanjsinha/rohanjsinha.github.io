@@ -80,7 +80,8 @@ function resolveSprite(
   if (c === 'SUF') return 'superfast'
   if (m === 'EMU' || c === 'SUB' || c === 'EMU') return 'local'
   if (m === 'MEMU' || m === 'DMU' || c === 'MEMU' || c === 'DMU' || c === 'PAS') return 'memu'
-  if (c === 'TOD' || c === 'TRST') return 'steam'
+  if (n.includes('HERITAGE') || n.includes('STEAM')) return 'steam'
+  if (c === 'TOD' || c === 'TRST') return 'superfast'
   if (c === 'MEX') return 'express'
   // Fallback to category group
   if (group === 0) return 'vande'
@@ -88,7 +89,7 @@ function resolveSprite(
   if (group === 2) return 'shatabdi'
   if (group === 4) return 'memu'
   if (group === 5) return 'local'
-  if (group === 6) return 'steam'
+  if (group === 6) return 'superfast'
   return 'express'
 }
 
