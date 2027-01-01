@@ -76,7 +76,7 @@ export function DesktopTopBar({
           title="MyTrainLive — Show all India"
           aria-label="MyTrainLive home"
         >
-          <img width="32" height="32" src="/radar-192.png?v=3" alt="MyTrainLive" style={{ borderRadius: 8 }} />
+          <img width="32" height="32" src="/mytrainlive-192.png?v=3" alt="MyTrainLive" style={{ borderRadius: 8 }} />
         </button>
 
         <nav className="rail-nav" aria-label="Primary">

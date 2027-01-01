@@ -31,7 +31,7 @@ export function Brand() {
       title="Show all India"
       aria-label={brand + ' home'}
     >
-      <img width="45" height="40" src="/radar-192.png?v=3" alt="" />
+      <img width="45" height="40" src="/mytrainlive-192.png?v=3" alt="" />
       <Wordmark />
     </button>
   )

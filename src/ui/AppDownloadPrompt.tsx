@@ -56,7 +56,7 @@ export function DesktopAppCard() {
       </button>
 
       <div className="tn-qr-head">
-        <img src="/radar-192.png?v=3" width="32" height="32" alt="MyTrainLive" />
+        <img src="/mytrainlive-192.png?v=3" width="32" height="32" alt="MyTrainLive" />
         <div>
           <strong>Get MyTrainLive App</strong>
           <span>Android APK · Fast & Live</span>
@@ -104,7 +104,7 @@ export function MobileAppStrip() {
       >
         <X size={15} />
       </button>
-      <img src="/radar-192.png?v=3" width="28" height="28" alt="MyTrainLive" />
+      <img src="/mytrainlive-192.png?v=3" width="28" height="28" alt="MyTrainLive" />
       <div className="tn-mob-copy">
         <strong>MyTrainLive App</strong>
         <span>Download free Android APK</span>

@@ -53,7 +53,7 @@ export async function postcard(
 ) {
   const [hero, mark] = await Promise.all([
     cover(dark, poster),
-    image('/brand/trainnow-dark.svg'),
+    image('/brand/mytrainlive-logo.png?v=3'),
     document.fonts.load('750 44px "Inter Variable"'),
     document.fonts.load('800 64px "Manrope Variable"'),
   ])
@@ -296,7 +296,7 @@ export async function postcard(
 // and personal information. No upload and no device screenshot permission.
 export async function ridePrint({ train: t, scene }: CardInfo, shot: HTMLCanvasElement) {
   const [logo] = await Promise.all([
-    image('/brand/trainnow-dark.svg'),
+    image('/brand/mytrainlive-logo.png?v=3'),
     document.fonts.load('750 44px "Inter Variable"'),
     document.fonts.load('800 64px "Manrope Variable"'),
   ])

@@ -83,7 +83,7 @@ export function MapTop({ loading }: { loading?: number }) {
             className="mini-brand"
             aria-label="About MyTrainLive"
           >
-            <img alt="" src="/radar-192.png?v=3" width="33" height="31" />
+            <img alt="" src="/mytrainlive-192.png?v=3" width="33" height="31" />
           </button>
           <div className="pocket-details">
             <Wordmark />

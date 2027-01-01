@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/brand/trainnow-dark.svg">
-    <img src="public/brand/trainnow-light.svg" alt="MyTrainLive" width="280">
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/mytrainlive-logo.png">
+    <img src="public/brand/mytrainlive-logo.png" alt="MyTrainLive" width="280">
   </picture>
 </h1>
 

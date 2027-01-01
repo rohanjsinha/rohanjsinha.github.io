@@ -17,8 +17,8 @@ function LoadError() {
       </picture>
       <h1>
         <picture className="boarding-logo">
-          <source media="(prefers-color-scheme: dark)" srcSet="/brand/trainnow-dark.svg" />
-          <img src="/brand/trainnow-light.svg" alt="MyTrainLive" />
+          <source media="(prefers-color-scheme: dark)" srcSet="/brand/mytrainlive-logo.png?v=3" />
+          <img src="/brand/mytrainlive-logo.png?v=3" alt="MyTrainLive" />
         </picture>
       </h1>
       <p role="alert">The map couldn’t finish loading. Check your connection and try again.</p>
