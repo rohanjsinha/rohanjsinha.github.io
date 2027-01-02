@@ -279,8 +279,8 @@
 .radar:not(.mobile) .desk-float-brand {
   position: absolute;
   top: 14px;
-  right: 16px;
-  left: auto;
+  left: 16px;
+  right: auto;
   z-index: 32;
   display: inline-flex;
   align-items: center;
@@ -338,8 +338,9 @@
 }
 
 .float-brand-logo {
-  height: 52px;
+  height: 54px;
   width: auto;
+  min-width: 145px;
   display: block;
   flex-shrink: 0;
   object-fit: contain;
@@ -487,7 +488,7 @@
 /* 2b. 3D Split-Flap Station Train Clock (top-right, clear of tools strip & QR card) */
 .radar:not(.mobile) .train-clock-3d {
   position: absolute;
-  top: 90px;
+  top: 14px;
   right: 16px;
   z-index: 24;
   perspective: 460px;
