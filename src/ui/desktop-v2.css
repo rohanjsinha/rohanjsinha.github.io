@@ -488,7 +488,7 @@
 /* 2b. 3D Split-Flap Station Train Clock (top-right, clear of tools strip & QR card) */
 .radar:not(.mobile) .train-clock-3d {
   position: absolute;
-  top: 86px;
+  top: 126px;
   right: 16px;
   z-index: 24;
   perspective: 460px;

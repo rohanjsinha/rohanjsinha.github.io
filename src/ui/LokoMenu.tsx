@@ -607,7 +607,8 @@ export function LokoMenu() {
 
   useEffect(() => {
     const onOpenTools = (e: Event) => {
-      const catId = (e as CustomEvent<CategoryId | undefined>).detail ?? 'pnr'
+      const detail = (e as CustomEvent<CategoryId | { category?: CategoryId } | undefined>).detail
+      const catId = (typeof detail === 'string' ? detail : detail?.category) ?? 'pnr'
       const target = categories.find((c) => c.id === catId) ?? categories[0]
       setActiveCat(target.id)
       setActiveToolId(target.tools[0].id)
@@ -615,7 +616,11 @@ export function LokoMenu() {
       setOpen(true)
     }
     window.addEventListener('trainnow:open-tools', onOpenTools)
-    return () => window.removeEventListener('trainnow:open-tools', onOpenTools)
+    window.addEventListener('mytrainlive:open-loko', onOpenTools)
+    return () => {
+      window.removeEventListener('trainnow:open-tools', onOpenTools)
+      window.removeEventListener('mytrainlive:open-loko', onOpenTools)
+    }
   }, [categories])
 
   function openCategory(id: CategoryId) {

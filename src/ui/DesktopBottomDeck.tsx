@@ -326,7 +326,7 @@ export function DesktopBottomDeck({
               <div className="deck-tower-empty">
                 <LocateFixed size={20} />
                 <strong>Find nearby trains</strong>
-                <span>Tap Use GPS or Cell Tower to list live trains within {a.radius} km.</span>
+                <span>Tap Use GPS to list live trains within {a.radius} km.</span>
               </div>
             ) : nearbyTrains.length === 0 ? (
               <div className="deck-tower-empty">
