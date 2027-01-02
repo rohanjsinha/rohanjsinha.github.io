@@ -78,7 +78,10 @@ export function DesktopTopBar({
         <button
           type="button"
           className="rail-brand"
-          onClick={a.home}
+          onClick={() => {
+            a.home()
+            window.dispatchEvent(new CustomEvent('mytrainlive:open-top-speed'))
+          }}
           title="MyTrainLive — Show all India"
           aria-label="MyTrainLive home"
         >

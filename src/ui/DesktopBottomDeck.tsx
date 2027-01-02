@@ -87,6 +87,16 @@ export function DesktopBottomDeck({
     })
   }, [])
 
+  useEffect(() => {
+    const onOpenTopSpeed = () => {
+      setActiveTab('speed')
+      refreshTopSpeeds()
+      if (!open) onToggle()
+    }
+    window.addEventListener('mytrainlive:open-top-speed', onOpenTopSpeed)
+    return () => window.removeEventListener('mytrainlive:open-top-speed', onOpenTopSpeed)
+  }, [open, onToggle, refreshTopSpeeds])
+
   // Live refresh whenever the top-speed train list changes (new fastest train, speed/delay change)
   useEffect(() => {
     if (!a.runs.length) return

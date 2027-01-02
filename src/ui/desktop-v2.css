@@ -810,7 +810,7 @@
 }
 
 .radar:not(.mobile) .desk-deck.desk-top-side {
-  top: 72px;
+  top: 30px;
   left: 92px;
   right: auto;
   bottom: 14px;
@@ -2212,41 +2212,8 @@
   border-radius: 14px;
 }
 
-/* === 4px-Grid Desktop Polish (Cards, Sections, Icons, Spacing) === */
-.radar:not(.mobile) .desk-rail {
-  top: 16px;
-  bottom: 16px;
-  left: 16px;
-  padding: 12px 8px;
-  gap: 8px;
-}
-
-.radar:not(.mobile) .rail-iso-tile {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-}
-
 .radar:not(.mobile) .panel.desktop {
-  padding: 16px;
-}
-
-.radar:not(.mobile) .panel.desktop .section-heading {
-  margin: 16px 0 8px;
-}
-
-.radar:not(.mobile) .panel.desktop .rows {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.radar:not(.mobile) .panel.desktop .row,
-.radar:not(.mobile) .panel.desktop .card {
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--stroke);
-  gap: 10px;
+  padding: 0;
 }
 
 .radar:not(.mobile) .panel.desktop svg {
