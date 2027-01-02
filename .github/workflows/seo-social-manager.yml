@@ -1,0 +1,50 @@
+name: SEO & Social Media Manager
+
+on:
+  schedule:
+    # Weekly every Monday at 09:00 IST (03:30 UTC)
+    - cron: '30 3 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'public/robots.txt'
+      - 'public/sitemap.xml'
+      - 'public/site.webmanifest'
+      - 'public/preview.png'
+      - 'scripts/seo-social-manager.mjs'
+      - '.github/workflows/seo-social-manager.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-and-social:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run SEO audit and generate social media drafts
+        run: |
+          node scripts/seo-social-manager.mjs audit
+          node scripts/seo-social-manager.mjs social
+
+      - name: Publish summary
+        run: |
+          cat reports/social-drafts.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SEO report and social drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-social-reports
+          path: |
+            reports/seo-social-report.json
+            reports/social-drafts.md
+          retention-days: 30

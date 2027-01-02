@@ -29,6 +29,9 @@
     "test:interactions": "node tests/interactions.mjs",
     "test:features": "node tests/features.mjs",
     "credits": "node scripts/photo-credits.mjs",
+    "seo:audit": "node scripts/seo-social-manager.mjs audit",
+    "seo:sync": "node scripts/seo-social-manager.mjs sync",
+    "social:generate": "node scripts/seo-social-manager.mjs social",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/*.mjs\" \"scripts/*.mjs\" vite.config.ts",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"tests/*.mjs\" \"scripts/*.mjs\" vite.config.ts"
   },

@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2027-01-02T11:14:37.889Z",
+  "siteUrl": "https://rohanjsinha.github.io/",
+  "title": "MyTrainLive · Live Indian Railways Map, PNR Status & Coach Seat Maps",
+  "description": "Track live Indian Railways trains, check PNR status, monitor station delays, view coach positions & seat maps, explore 3D liveries, and log Rail Passport trips.",
+  "score": 100,
+  "passed": 31,
+  "total": 31,
+  "failedCount": 0,
+  "checks": [
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "MyTrainLive · Live Indian Railways Map, PNR Status & Coach Seat Maps"
+    },
+    {
+      "name": "title length (<= 75)",
+      "ok": true,
+      "detail": "68 chars"
+    },
+    {
+      "name": "description present & length (80-190)",
+      "ok": true,
+      "detail": "160 chars"
+    },
+    {
+      "name": "keywords present",
+      "ok": true,
+      "detail": "11 terms"
+    },
+    {
+      "name": "robots meta present",
+      "ok": true,
+      "detail": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    },
+    {
+      "name": "referrer meta present",
+      "ok": true,
+      "detail": "strict-origin-when-cross-origin"
+    },
+    {
+      "name": "author meta present",
+      "ok": true,
+      "detail": "ROHAN"
+    },
+    {
+      "name": "canonical matches site URL",
+      "ok": true,
+      "detail": "https://rohanjsinha.github.io/"
+    },
+    {
+      "name": "hreflang en-IN present",
+      "ok": true,
+      "detail": "https://rohanjsinha.github.io/"
+    },
+    {
+      "name": "og:type",
+      "ok": true,
+      "detail": "website"
+    },
+    {
+      "name": "og:locale",
+      "ok": true,
+      "detail": "en_IN"
+    },
+    {
+      "name": "og:site_name",
+      "ok": true,
+      "detail": "MyTrainLive"
+    },
+    {
+      "name": "og:title",
+      "ok": true,
+      "detail": "MyTrainLive · Live Indian Railways Map, PNR Status & Seat Maps"
+    },
+    {
+      "name": "og:description",
+      "ok": true,
+      "detail": "Track live trains across India, check PNR status, monitor station delays, filter nearby tracks by GPS (20–50 km), explore 2D/3D train liveries, and view coach positions & seat maps."
+    },
+    {
+      "name": "og:url",
+      "ok": true,
+      "detail": "https://rohanjsinha.github.io/"
+    },
+    {
+      "name": "og:image",
+      "ok": true,
+      "detail": "https://rohanjsinha.github.io/preview.png?v=2"
+    },
+    {
+      "name": "og:image:alt",
+      "ok": true,
+      "detail": "A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise."
+    },
+    {
+      "name": "og:image:width",
+      "ok": true,
+      "detail": "1200"
+    },
+    {
+      "name": "og:image:height",
+      "ok": true,
+      "detail": "630"
+    },
+    {
+      "name": "twitter:card",
+      "ok": true,
+      "detail": "summary_large_image"
+    },
+    {
+      "name": "twitter:site",
+      "ok": true,
+      "detail": "@rohanjsinha"
+    },
+    {
+      "name": "twitter:creator",
+      "ok": true,
+      "detail": "@rohanjsinha"
+    },
+    {
+      "name": "twitter:title",
+      "ok": true,
+      "detail": "MyTrainLive · Live Indian Railways Map, PNR Status & Seat Maps"
+    },
+    {
+      "name": "twitter:description",
+      "ok": true,
+      "detail": "Track live trains across India, check PNR status, monitor station delays, view coach positions & seat maps, and log journeys in Rail Passport."
+    },
+    {
+      "name": "twitter:image",
+      "ok": true,
+      "detail": "https://rohanjsinha.github.io/preview.png?v=2"
+    },
+    {
+      "name": "twitter:image:alt",
+      "ok": true,
+      "detail": "A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise."
+    },
+    {
+      "name": "JSON-LD @graph (WebSite, WebApplication, Person)",
+      "ok": true,
+      "detail": "WebSite, WebApplication, Person"
+    },
+    {
+      "name": "public/robots.txt has Sitemap",
+      "ok": true,
+      "detail": "Found"
+    },
+    {
+      "name": "public/sitemap.xml valid & has lastmod",
+      "ok": true,
+      "detail": "lastmod=2027-01-02"
+    },
+    {
+      "name": "public/site.webmanifest & icons",
+      "ok": true,
+      "detail": "3 icons verified"
+    },
+    {
+      "name": "public/preview.png exists",
+      "ok": true,
+      "detail": "Present"
+    }
+  ],
+  "campaign": "update_20270102",
+  "generatedDate": "2027-01-02"
+}
