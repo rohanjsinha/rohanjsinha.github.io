@@ -665,26 +665,6 @@ export function LokoMenu() {
 
   return (
     <>
-      {/* Top floating quick menu strip */}
-      <nav className="loko-top-nav" aria-label="Live tools menu">
-        <div className="loko-nav-strip">
-          {categories.map((c) => {
-            const Icon = c.icon
-            const isActive = open && activeCat === c.id
-            return (
-              <button
-                key={c.id}
-                type="button"
-                className={'loko-nav-btn' + (isActive ? ' active' : '')}
-                onClick={() => openCategory(c.id)}
-              >
-                <Icon size={14} />
-                <span>{c.short}</span>
-              </button>
-            )
-          })}
-        </div>
-      </nav>
 
       {/* Tabbed modal / drawer for all 35 Loko API tools */}
       {open && (
