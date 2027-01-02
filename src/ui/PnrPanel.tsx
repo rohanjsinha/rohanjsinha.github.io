@@ -157,109 +157,238 @@ export function syncPnrCacheToPassport(
   return added
 }
 
+function formatPassengerStatus(row: Record<string, unknown>, kind: 'booking' | 'current'): string {
+  const direct =
+    kind === 'booking'
+      ? str(row.bookingStatusDetails ?? row.bookingStatus ?? row.booking_status)
+      : str(row.currentStatusDetails ?? row.currentStatus ?? row.current_status)
+  if (direct) return direct
+  const parts =
+    kind === 'booking'
+      ? [
+          str(row.bookingStatusNew ?? row.booking_status_code),
+          str(row.bookingCoachId ?? row.bookingCoach ?? row.coach),
+          str(row.bookingBerthNo ?? row.bookingBerth ?? row.berth),
+          str(row.bookingBerthCode),
+          str(row.quota ?? row.bookingQuota),
+        ]
+      : [
+          str(row.currentStatusNew ?? row.current_status_code),
+          str(row.currentCoachId ?? row.currentCoach ?? row.coach),
+          str(row.currentBerthNo ?? row.currentBerth ?? row.berth),
+        ]
+  return parts.filter(Boolean).join('/')
+}
+
+function DetailCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+      <span style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 500 }}>{label}</span>
+      <span
+        style={{
+          fontSize: 12.5,
+          fontWeight: 650,
+          color: 'var(--ink)',
+          fontVariantNumeric: 'tabular-nums',
+          wordBreak: 'break-word',
+        }}
+      >
+        {value || '—'}
+      </span>
+    </div>
+  )
+}
+
 function PnrStatusCards({ pnr, data }: { pnr: string; data: unknown }) {
-  const root = asObj(data)
-  const payload = asObj(root?.data) ?? root
+  const payload = unwrapPayload(data)
   if (!payload) return null
 
-  const trainNo = str(payload.trainNumber ?? payload.train_no ?? payload.trainNo)
-  const trainName = str(payload.trainName ?? payload.train_name)
-  const from = str(payload.sourceStation ?? payload.from ?? payload.boardingPoint ?? payload.from_station)
-  const to = str(payload.destinationStation ?? payload.to ?? payload.reservationUpto ?? payload.to_station)
-  const doj = str(payload.dateOfJourney ?? payload.doj ?? payload.journeyDate)
-  const cls = str(payload.journeyClass ?? payload.class ?? payload.travelClass)
-  const chart = str(payload.chartStatus ?? payload.chart_status ?? (payload.chartPrepared ? 'Chart Prepared' : ''))
-  const passengers = Array.isArray(payload.passengerList ?? payload.passengers)
-    ? ((payload.passengerList ?? payload.passengers) as unknown[])
-    : []
+  const meta = extractPnrMeta(data)
+  const trainNo = meta?.trainNo || ''
+  const trainName = meta?.trainName || ''
+  const from =
+    extractStationCode(
+      payload.from ?? payload.sourceStation ?? payload.fromStation ?? payload.from_station,
+    ) ||
+    meta?.from ||
+    ''
+  const to =
+    extractStationCode(
+      payload.to ?? payload.destinationStation ?? payload.toStation ?? payload.to_station,
+    ) ||
+    meta?.to ||
+    ''
+  const boardingPoint =
+    extractStationCode(
+      payload.boardingPoint ?? payload.boarding_point ?? payload.boarding_station,
+    ) || from
+  const reservedUpto =
+    extractStationCode(
+      payload.reservationUpto ?? payload.reservedUpto ?? payload.reservation_upto,
+    ) || to
+  const doj = meta?.doj || ''
+  const cls = str(
+    payload.journeyClass ?? payload.class ?? payload.travelClass ?? payload.JourneyClass,
+  ).trim()
+  const chart = str(
+    payload.chartStatus ??
+      payload.chart_status ??
+      payload.chartingStatus ??
+      (payload.chartPrepared === true
+        ? 'Chart Prepared'
+        : payload.chartPrepared === false
+          ? 'Chart Not Prepared'
+          : ''),
+  ).trim()
+  const totalFare = str(
+    payload.ticketFare ?? payload.totalFare ?? payload.fare ?? payload.total_fare,
+  ).trim()
+  const remarks = str(payload.remarks ?? payload.remark ?? payload.info).trim()
+  const trainStatus = str(
+    payload.trainStatus ?? payload.train_status ?? payload.TrainStatus,
+  ).trim()
+  const passengersRaw = payload.passengerList ?? payload.passengers ?? payload.passenger_list
+  const passengers = Array.isArray(passengersRaw) ? passengersRaw : []
+
+  const cardStyle = {
+    padding: 12,
+    borderRadius: 12,
+    border: '1px solid var(--stroke)',
+    background: 'var(--surface)',
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: 10,
+  }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
-      <div
-        className="card"
-        style={{
-          padding: 12,
-          borderRadius: 12,
-          border: '1px solid var(--stroke)',
-          background: 'var(--surface)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 6,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 650, fontSize: 13.5 }}>
-            <TrainFront size={15} />
-            {trainNo || trainName ? `${trainNo} ${trainName}`.trim() : `PNR ${pnr}`}
+      {/* 1. Train & Journey Details */}
+      <div className="card" style={cardStyle}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 650,
+              fontSize: 13.5,
+              minWidth: 0,
+            }}
+          >
+            <TrainFront size={15} style={{ flexShrink: 0 }} />
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {trainNo || trainName ? `${trainNo} ${trainName}`.trim() : `PNR ${pnr}`}
+            </span>
           </span>
-          {chart && (
+          {cls && (
             <span
               style={{
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 999,
                 background: 'var(--pill)',
                 color: 'var(--ink)',
+                flexShrink: 0,
               }}
             >
-              {chart}
+              {cls}
             </span>
           )}
         </div>
+
         {(from || to) && (
-          <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
-            {from || '—'} → {to || '—'}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '8px 10px',
+              borderRadius: 10,
+              background: 'var(--pill)',
+              fontSize: 13,
+              fontWeight: 650,
+            }}
+          >
+            <span>{from || '—'}</span>
+            <span style={{ color: 'var(--muted)', fontSize: 12 }}>→</span>
+            <span>{to || '—'}</span>
           </div>
         )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: 12, color: 'var(--muted)' }}>
-          {doj && <span>Date: {doj}</span>}
-          {cls && <span>Class: {cls}</span>}
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <DetailCell label="Boarding Date" value={doj} />
+          <DetailCell label="Class" value={cls} />
+          <DetailCell label="Boarding Point" value={boardingPoint} />
+          <DetailCell label="Reserved Upto" value={reservedUpto} />
         </div>
       </div>
 
+      {/* 2. Passengers Table Card */}
       {passengers.length > 0 && (
-        <div
-          className="card"
-          style={{
-            padding: 12,
-            borderRadius: 12,
-            border: '1px solid var(--stroke)',
-            background: 'var(--surface)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
-          }}
-        >
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 650 }}>
+        <div className="card" style={cardStyle}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 12.5,
+              fontWeight: 650,
+            }}
+          >
             <Users size={14} />
             Passengers ({passengers.length})
           </div>
-          {passengers.map((p, idx) => {
-            const row = asObj(p) ?? {}
-            const booking = str(row.bookingStatus ?? row.booking_status ?? row.bookingBerthCode)
-            const current = str(row.currentStatus ?? row.current_status ?? row.currentBerthCode)
-            return (
-              <div
-                key={idx}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '6px 8px',
-                  borderRadius: 8,
-                  background: 'var(--pill)',
-                  fontSize: 12.5,
-                }}
-              >
-                <span style={{ fontWeight: 600 }}>P{idx + 1}</span>
-                <span>{current || booking || '—'}</span>
-                {booking && current && booking !== current && (
-                  <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>Booked: {booking}</span>
-                )}
-              </div>
-            )
-          })}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {passengers.map((p, idx) => {
+              const row = asObj(p) ?? {}
+              const booking = formatPassengerStatus(row, 'booking')
+              const current = formatPassengerStatus(row, 'current')
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    background: 'var(--pill)',
+                  }}
+                >
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink)' }}>
+                    Passenger {idx + 1}
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <DetailCell label="Booking Status" value={booking} />
+                    <DetailCell label="Current Status" value={current || booking} />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 3. Fare & Status Card */}
+      {(totalFare || chart || remarks || trainStatus) && (
+        <div className="card" style={cardStyle}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <DetailCell
+              label="Total Fare"
+              value={totalFare ? (totalFare.startsWith('₹') ? totalFare : `₹${totalFare}`) : '—'}
+            />
+            <DetailCell label="Charting Status" value={chart} />
+            <DetailCell label="Train Status" value={trainStatus} />
+            <DetailCell label="Remarks" value={remarks} />
+          </div>
         </div>
       )}
     </div>
