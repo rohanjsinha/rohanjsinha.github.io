@@ -65,7 +65,7 @@ export function Nearby() {
       <>
         <Heading title="Nearby Tracks (GPS / Tower)" />
         <p className="lead">
-          Show <b>only</b> trains running within 20, 30, 40, or 50 km of your GPS location, cell tower, or railway station.
+          Show <b>only</b> trains running within 10, 20, 30, 40, or 50 km of your GPS location, cell tower, or railway station.
         </p>
         <div className="radius" style={{ marginBottom: 10 }}>
           <span>Range</span>
@@ -81,7 +81,7 @@ export function Nearby() {
             ))}
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '10px 0 12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: a.small ? '1fr' : '1fr 1fr', gap: 8, margin: '10px 0 12px' }}>
           <button
             className="primary wide"
             style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
