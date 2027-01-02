@@ -13,6 +13,7 @@ import {
   Search,
   Share,
   SlidersHorizontal,
+  Ticket,
   TrainFront,
 } from 'lucide-react'
 import { numberFormat } from '../core/catalog'
@@ -103,6 +104,16 @@ export function DesktopTopBar({
               <span>{label}</span>
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('mytrainlive:open-loko', { detail: { category: 'pnr' } }))}
+            title="PNR Check"
+          >
+            <span className="rail-iso-tile" data-tone="indigo" aria-hidden="true">
+              <Ticket size={17} strokeWidth={2.1} />
+            </span>
+            <span>PNR Check</span>
+          </button>
           <button
             type="button"
             className={activeTab === 'delays' ? 'is-active' : ''}
