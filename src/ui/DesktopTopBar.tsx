@@ -16,7 +16,7 @@ import {
   Ticket,
   TrainFront,
 } from 'lucide-react'
-import { numberFormat } from '../core/catalog'
+import { name, numberFormat } from '../core/catalog'
 import { search, stationMatches } from '../core/explore'
 import { clock, instant, pad } from '../core/time'
 import { useApp } from './controller'
@@ -202,18 +202,6 @@ export function DesktopTopBar({
         drawerOpen={drawerOpen}
         onToggleDrawer={onToggleDrawer}
       />
-        {a.complete && (
-          <button
-            type="button"
-            className="float-live"
-            onClick={() => a.show('counts')}
-            title="Live train count & coverage"
-          >
-            <i className={a.clock.live ? 'pulse' : 'soft-dot'} />
-            <b>{numberFormat(a.runs.length)}</b>
-          </button>
-        )}
-      </div>
 
       {/* 2b. 3D Digital LED Station Train Clock (top-right, live HH:MM:SS + IST date) */}
       <TrainClock3D />
@@ -262,7 +250,7 @@ function DesktopCenterSearch({
   }
 
   function pickStation(code: string) {
-    a.station(code)
+    a.choose({ kind: 'station', code })
     if (!drawerOpen) onToggleDrawer()
     setQuery('')
     setFocused(false)
@@ -273,7 +261,7 @@ function DesktopCenterSearch({
     if (trainHits.length > 0) {
       pickTrain(trainHits[0].num)
     } else if (stationHits.length > 0) {
-      pickStation(stationHits[0].code)
+      pickStation(stationHits[0])
     } else {
       a.find()
       if (!drawerOpen) onToggleDrawer()
@@ -314,7 +302,7 @@ function DesktopCenterSearch({
           title="Live train count & coverage"
         >
           <i className={a.clock.live ? 'pulse' : 'soft-dot'} />
-          <span>{numberFormat.format(a.all.length)}</span>
+          <span>{numberFormat(a.runs.length)}</span>
         </button>
       )}
       {showDrop && (
@@ -333,18 +321,18 @@ function DesktopCenterSearch({
               <span>{t.name}</span>
             </button>
           ))}
-          {stationHits.map((s) => (
+          {stationHits.map((code) => (
             <button
-              key={s.code}
+              key={code}
               type="button"
               className="float-search-item"
               onMouseDown={(e) => {
                 e.preventDefault()
-                pickStation(s.code)
+                pickStation(code)
               }}
             >
-              <strong>{s.code}</strong>
-              <span>{s.name}</span>
+              <strong>{code}</strong>
+              <span>{name(code)}</span>
             </button>
           ))}
         </div>
