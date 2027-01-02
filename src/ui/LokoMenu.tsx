@@ -642,8 +642,20 @@ export function LokoMenu() {
     setLoading(true)
     setResult(null)
     try {
-      const res = await tool.run(currentValues(tool))
+      const vals = currentValues(tool)
+      const res = await tool.run(vals)
       setResult(res)
+      if (tool.id === 'pnr-details' && res.ok && vals.pnr?.trim()) {
+        try {
+          const pnr = vals.pnr.trim()
+          const raw = localStorage.getItem('mytrainlive:pnr-cache')
+          const list = raw ? (JSON.parse(raw) as Array<{ pnr: string; data: unknown; checkedAt: number }>) : []
+          const next = [{ pnr, data: res.data, checkedAt: Date.now() }, ...list.filter((x) => x.pnr !== pnr)].slice(0, 10)
+          localStorage.setItem('mytrainlive:pnr-cache', JSON.stringify(next))
+        } catch {
+          // ignore storage quota errors
+        }
+      }
     } finally {
       setLoading(false)
     }
