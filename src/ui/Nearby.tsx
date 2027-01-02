@@ -5,7 +5,6 @@ import { fresh, recentEvent, type Fix } from '../core/motion'
 import { km } from '../core/geometry'
 import { clock, MIN, relative } from '../core/time'
 import { passages, spottingScore, nearestStations } from '../core/explore'
-import { lokoApi } from '../core/lokoTools'
 import { useApp } from './controller'
 import { Heading, Hint, Row, StationRow, More } from './common'
 
@@ -18,25 +17,9 @@ function evidence(fix: Fix | undefined, now: number) {
   return undefined
 }
 
-function readTowerCoords(res: unknown): { lat: number; lon: number } | undefined {
-  if (!res || typeof res !== 'object') return undefined
-  const o = res as Record<string, unknown>
-  const nested = (o.data ?? o.cell ?? o.location ?? o) as Record<string, unknown>
-  const lat = Number(nested.lat ?? nested.latitude)
-  const lon = Number(nested.lon ?? nested.lng ?? nested.longitude)
-  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180)
-    return { lat, lon }
-  return undefined
-}
-
 export function Nearby() {
   const a = useApp()
   const [which, setWhich] = useState<'earlier' | 'now' | 'later'>('now')
-  const [showTower, setShowTower] = useState(false)
-  const [mcc, setMcc] = useState('404')
-  const [mnc, setMnc] = useState('45')
-  const [lac, setLac] = useState('')
-  const [cid, setCid] = useState('')
   const [towerBusy, setTowerBusy] = useState(false)
   const [towerErr, setTowerErr] = useState('')
   const p = a.mark
@@ -76,58 +59,6 @@ export function Nearby() {
       { enableHighAccuracy: false, maximumAge: 60_000, timeout: 9500 },
     )
   }
-
-  const towerPanel = showTower && (
-    <div
-      style={{
-        marginTop: 8,
-        marginBottom: 10,
-        padding: 10,
-        borderRadius: 12,
-        border: '1px solid var(--stroke)',
-        background: 'var(--pill)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
-      }}
-    >
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-        <input
-          inputMode="numeric"
-          placeholder="MCC (404)"
-          value={mcc}
-          onChange={(e) => setMcc(e.target.value)}
-          style={{ padding: '6px 8px', borderRadius: 8, border: '1px solid var(--stroke)', background: 'var(--surface)', color: 'var(--ink)', fontSize: 12.5 }}
-        />
-        <input
-          inputMode="numeric"
-          placeholder="MNC (e.g. 45)"
-          value={mnc}
-          onChange={(e) => setMnc(e.target.value)}
-          style={{ padding: '6px 8px', borderRadius: 8, border: '1px solid var(--stroke)', background: 'var(--surface)', color: 'var(--ink)', fontSize: 12.5 }}
-        />
-        <input
-          inputMode="numeric"
-          placeholder="LAC / TAC"
-          value={lac}
-          onChange={(e) => setLac(e.target.value)}
-          style={{ padding: '6px 8px', borderRadius: 8, border: '1px solid var(--stroke)', background: 'var(--surface)', color: 'var(--ink)', fontSize: 12.5 }}
-        />
-        <input
-          inputMode="numeric"
-          placeholder="Cell ID (CID)"
-          value={cid}
-          onChange={(e) => setCid(e.target.value)}
-          style={{ padding: '6px 8px', borderRadius: 8, border: '1px solid var(--stroke)', background: 'var(--surface)', color: 'var(--ink)', fontSize: 12.5 }}
-        />
-      </div>
-      {towerErr && <p className="note" style={{ color: '#d6334a', margin: 0 }}>{towerErr}</p>}
-      <button className="primary wide" disabled={towerBusy} onClick={() => void lookupCellTower()}>
-        {towerBusy ? <LoaderCircle className="spin" size={16} /> : <Radio size={16} />}{' '}
-        {towerBusy ? 'Locating cell tower...' : 'Locate via Cell Tower'}
-      </button>
-    </div>
-  )
 
   if (!p)
     return (

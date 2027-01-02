@@ -1,7 +1,6 @@
 import {
   Activity,
   Bookmark,
-  Box,
   Clock,
   Compass,
   Download,

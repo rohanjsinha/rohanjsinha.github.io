@@ -5,14 +5,12 @@ import {
   Gauge,
   LoaderCircle,
   LocateFixed,
-  Radio,
   RefreshCw,
   Route,
   Shuffle,
 } from 'lucide-react'
 import { groups, numberFormat } from '../core/catalog'
 import { km } from '../core/geometry'
-import { lokoApi } from '../core/lokoTools'
 import { speedText, type Run } from '../core/motion'
 import { clock } from '../core/time'
 import { resolveTrainLivery } from './CoachStrip2D'
@@ -62,17 +60,6 @@ function topSignature(items: CategoryTop[]): string {
     .join('|')
 }
 
-function readTowerCoords(res: unknown): { lat: number; lon: number } | undefined {
-  if (!res || typeof res !== 'object') return undefined
-  const o = res as Record<string, unknown>
-  const nested = (o.data ?? o.cell ?? o.location ?? o) as Record<string, unknown>
-  const lat = Number(nested.lat ?? nested.latitude)
-  const lon = Number(nested.lon ?? nested.lng ?? nested.longitude)
-  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180)
-    return { lat, lon }
-  return undefined
-}
-
 export function DesktopBottomDeck({
   open,
   onToggle,
@@ -90,15 +77,6 @@ export function DesktopBottomDeck({
     updatedAt: a.now,
   }))
   const sigRef = useRef<string>(topSignature(snapshot.items))
-
-  // Tower Nearby state
-  const [showTowerForm, setShowTowerForm] = useState(false)
-  const [mcc, setMcc] = useState('404')
-  const [mnc, setMnc] = useState('45')
-  const [lac, setLac] = useState('')
-  const [cid, setCid] = useState('')
-  const [towerBusy, setTowerBusy] = useState(false)
-  const [towerErr, setTowerErr] = useState('')
 
   const refreshTopSpeeds = useCallback(() => {
     const next = pickTopByCategory(runsRef.current)
@@ -136,31 +114,6 @@ export function DesktopBottomDeck({
       .filter((v) => v.d <= a.radius)
       .sort((x, y) => x.d - y.d)
   }, [a.mark, a.all, a.radius])
-
-  async function locateByTower() {
-    setTowerErr('')
-    if (!navigator.geolocation) {
-      setTowerErr('Cell tower location unavailable on this device.')
-      a.notify('Cell tower location unavailable. Try GPS or pick a station.')
-      return
-    }
-    setTowerBusy(true)
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setTowerBusy(false)
-        const coords: [number, number] = [pos.coords.longitude, pos.coords.latitude]
-        a.pin(coords, 'Cell tower')
-        a.notify(`Showing trains within ${a.radius} km of cell tower`)
-        setActiveTab('nearby')
-      },
-      () => {
-        setTowerBusy(false)
-        setTowerErr('Cell tower location unavailable. Try GPS or pick a station.')
-        a.notify('Cell tower location unavailable. Try GPS or pick a station.')
-      },
-      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 9500 },
-    )
-  }
 
   function surprise() {
     let rides = a.runs.filter((r) => !r.halt && r.match && r.speedKnown)
