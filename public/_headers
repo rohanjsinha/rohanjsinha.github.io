@@ -2,8 +2,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), payment=(), geolocation=(self)
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://s3.amazonaws.com https://tiles.openfreemap.org; connect-src 'self' blob: https://tiles.openfreemap.org https://tiles.maps.eox.at https://s3.amazonaws.com https://lokox.devh.in https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'
+  X-Permitted-Cross-Domain-Policies: none
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), geolocation=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://s3.amazonaws.com https://tiles.openfreemap.org; connect-src 'self' blob: https://tiles.openfreemap.org https://tiles.maps.eox.at https://s3.amazonaws.com https://lokox.devh.in https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests
 /
   Cache-Control: no-cache, no-store, must-revalidate
 /index.html

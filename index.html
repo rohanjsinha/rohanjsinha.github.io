@@ -2,12 +2,19 @@
 <html lang="en-IN">
 <head>
 <meta charset="UTF-8">
-<meta name="author" content="ROHAN">
-<link rel="author" href="https://x.com/rohanjsinha">
-<meta name="twitter:creator" content="@rohanjsinha">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MyTrainLive · Live Indian Railways Map, PNR Status & Coach Seat Maps</title>
+<meta name="description" content="Track live Indian Railways trains on an interactive map, check PNR status, monitor station delays, view coach positions & seat maps, explore 2D/3D liveries, and log journeys in Rail Passport.">
+<meta name="keywords" content="MyTrainLive, Indian Railways live map, live train tracking, PNR status check, train running status, station delays, coach position, seat map, nearby trains, Rail Passport, 3D train view">
+<meta name="author" content="ROHAN">
+<meta name="application-name" content="MyTrainLive">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
 <meta name="theme-color" content="#0d0d0f">
 <meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="rating" content="General">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -15,29 +22,91 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTrainLive">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="MyTrainLive">
+<meta property="og:title" content="MyTrainLive · Live Indian Railways Map, PNR Status & Seat Maps">
+<meta property="og:description" content="Track live trains across India, check PNR status, monitor station delays, filter nearby tracks by GPS (20–50 km), explore 2D/3D train liveries, and view coach positions & seat maps.">
+<meta property="og:url" content="https://rohanjsinha.github.io/">
+<meta property="og:image" content="https://rohanjsinha.github.io/preview.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rohanjsinha">
+<meta name="twitter:creator" content="@rohanjsinha">
+<meta name="twitter:title" content="MyTrainLive · Live Indian Railways Map, PNR Status & Seat Maps">
+<meta name="twitter:description" content="Track live trains across India, check PNR status, monitor station delays, view coach positions & seat maps, and log journeys in Rail Passport.">
+<meta name="twitter:image" content="https://rohanjsinha.github.io/preview.png?v=2">
+<meta name="twitter:image:alt" content="A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise.">
+<link rel="canonical" href="https://rohanjsinha.github.io/">
+<link rel="alternate" hreflang="en-IN" href="https://rohanjsinha.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://rohanjsinha.github.io/">
+<link rel="author" href="https://x.com/rohanjsinha">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<link rel="preload" href="/data/snapshot.json" as="fetch" crossorigin>
 <link rel="icon" href="/mytrainlive-16.png?v=3" type="image/png" sizes="16x16">
 <link rel="icon" href="/mytrainlive-32.png?v=3" type="image/png" sizes="32x32">
 <link rel="icon" href="/mytrainlive-192.png?v=3" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/mytrainlive-180.png?v=3">
-<link rel="canonical" href="https://rohanjsinha.github.io/">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/data/snapshot.json" as="fetch" crossorigin>
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MyTrainLive">
-<meta property="og:title" content="MyTrainLive · Live Indian Railways Map, Coach Positions & Seat Maps">
-<meta property="og:description" content="Track live trains across India, filter nearby tracks within 20–50 km GPS, explore 14 real 2D/3D train liveries, and check coach positions & seat maps.">
-<meta property="og:url" content="https://rohanjsinha.github.io/">
-<meta property="og:image" content="https://rohanjsinha.github.io/preview.png?v=2">
-<meta property="og:image:alt" content="A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise.">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://rohanjsinha.github.io/preview.png?v=2">
-<meta name="twitter:image:alt" content="A blue and white train crossing a viaduct beneath seven Indian landmarks at sunrise.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Track live Indian Railways trains on an interactive map. Filter nearby tracks by GPS (20–50 km), explore 14 real 2D/3D train liveries, and view interactive coach positions & seat maps.">
-<title>MyTrainLive · Live Indian Railways Map & Coach Seat Maps</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rohanjsinha.github.io/#website",
+      "url": "https://rohanjsinha.github.io/",
+      "name": "MyTrainLive",
+      "alternateName": "India's Live Railway Map",
+      "description": "Track live Indian Railways trains on an interactive map, check PNR status, monitor station delays, view coach positions & seat maps, and log journeys in Rail Passport.",
+      "inLanguage": "en-IN",
+      "author": { "@id": "https://rohanjsinha.github.io/#author" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://rohanjsinha.github.io/#app",
+      "name": "MyTrainLive",
+      "url": "https://rohanjsinha.github.io/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "browserRequirements": "Requires JavaScript and WebGL for 3D views",
+      "inLanguage": "en-IN",
+      "image": "https://rohanjsinha.github.io/preview.png?v=2",
+      "description": "Interactive Indian Railways live map with real-time train tracking, top-speed leaderboard, GPS nearby finder, PNR status check, station delays, coach positions, seat maps, 2D/3D liveries, and personal Rail Passport.",
+      "featureList": [
+        "Live Indian Railways train tracking map",
+        "PNR status check with passenger, berth, fare and chart details",
+        "Top speed live trains leaderboard",
+        "Nearby trains and stations via GPS",
+        "Station delays overview",
+        "Coach positions and interactive seat maps",
+        "Personal Rail Passport journey log",
+        "Scenic 3D train views and liveries"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "author": { "@id": "https://rohanjsinha.github.io/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rohanjsinha.github.io/#author",
+      "name": "ROHAN",
+      "url": "https://rohanjsinha.github.io/",
+      "sameAs": [
+        "https://x.com/rohanjsinha",
+        "https://github.com/rohanjsinha"
+      ]
+    }
+  ]
+}
+</script>
 <script async src="/start.js"></script>
 <style>
 /* Render the brand before scripts or map data arrive. */
