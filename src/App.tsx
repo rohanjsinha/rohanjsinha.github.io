@@ -4,6 +4,8 @@ import { ScenicPlayer } from './ui/ScenicPlayer'
 import { MapStage } from './MapStage'
 import { DashboardContext, useApp, useDashboard } from './ui/controller'
 import { Landing, Nav } from './ui/Discover'
+import { PnrPanel } from './ui/PnrPanel'
+import { Back } from './ui/common'
 import { HomeSearch, FindPanel, Between } from './ui/Search'
 import { Ranked } from './ui/Rankings'
 import { India } from './ui/ExploreIndia'
@@ -160,6 +162,11 @@ function Panel() {
                   <StationPanel />
                 ) : page.kind === 'train' ? (
                   <TrainPanel />
+                ) : page.kind === 'pnr' ? (
+                  <>
+                    <Back label="Back" />
+                    <PnrPanel />
+                  </>
                 ) : (
                   <Ranked />
                 )}
