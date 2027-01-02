@@ -21,6 +21,7 @@ import { useApp } from './controller'
 import { Back, Heading, Hint, Row, StationRow, More } from './common'
 import { Cities } from './Search'
 import { Nearby } from './Nearby'
+import { PnrPanel } from './PnrPanel'
 import { PassportLink } from './Passport'
 
 export function Nav() {
@@ -285,6 +286,11 @@ export function Landing() {
       <Back label="Back" />
       <PassportLink />
       <Saved />
+    </>
+  ) : a.page.kind === 'pnr' ? (
+    <>
+      <Back label="Back" />
+      <PnrPanel />
     </>
   ) : (
     <Explore />

@@ -107,7 +107,9 @@ export function DesktopTopBar({
           ))}
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('mytrainlive:open-loko', { detail: { category: 'pnr' } }))}
+            className={activeTab === 'pnr' ? 'is-active' : ''}
+            aria-current={activeTab === 'pnr' ? 'page' : undefined}
+            onClick={() => pickTab('pnr')}
             title="PNR Check"
           >
             <span className="rail-iso-tile" data-tone="indigo" aria-hidden="true">
