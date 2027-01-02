@@ -2182,6 +2182,7 @@
 
 /* === Claude / LobeChat Workspace Polish === */
 .radar:not(.mobile) .desk-rail {
+  top: 30px;
   border-right: 1px solid var(--stroke);
 }
 
