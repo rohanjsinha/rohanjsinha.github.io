@@ -753,7 +753,6 @@ export function LokoMenu() {
               >
                 <div className="loko-form-head">
                   <strong>{tool.label}</strong>
-                  <code className="loko-endpoint-tag">{tool.endpoint}</code>
                 </div>
                 <p className="loko-desc">{tool.description}</p>
 
@@ -825,14 +824,6 @@ export function LokoMenu() {
                       Open URL <ExternalLink size={13} />
                     </a>
                   )}
-                  <a
-                    className="loko-link-btn"
-                    href="https://loko.devh.in/docs"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    API Docs <ExternalLink size={13} />
-                  </a>
                 </div>
               </form>
 
