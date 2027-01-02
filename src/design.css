@@ -602,8 +602,9 @@ kbd {
   align-items: center;
   gap: 7px;
   position: absolute;
-  top: var(--gap);
-  left: calc(var(--width) + 2 * var(--gap));
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
   padding: 10px 13px;
   font-size: 12px;
   font-weight: 540;
@@ -626,6 +627,7 @@ kbd {
 .mobile .data-stage.surface {
   top: calc(env(safe-area-inset-top) + 65px);
   left: var(--gap);
+  transform: none;
   padding: 7px 10px;
   font-size: 11px;
 }
