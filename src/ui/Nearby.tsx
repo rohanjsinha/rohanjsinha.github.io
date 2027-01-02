@@ -64,9 +64,6 @@ export function Nearby() {
     return (
       <>
         <Heading title="Nearby Tracks (GPS / Tower)" />
-        <p className="lead">
-          Show <b>only</b> trains running within 10, 20, 30, 40, or 50 km of your GPS location, cell tower, or railway station.
-        </p>
         <div className="radius" style={{ marginBottom: 10 }}>
           <span>Range</span>
           <div className="segmented">
