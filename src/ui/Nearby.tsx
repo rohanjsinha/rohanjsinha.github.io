@@ -54,32 +54,27 @@ export function Nearby() {
         .sort((x, y) => x.d - y.d)
     : []
 
-  async function lookupCellTower() {
+  async function locateByTower() {
     setTowerErr('')
-    const m1 = Number(mcc.trim()),
-      m2 = Number(mnc.trim()),
-      l1 = Number(lac.trim()),
-      c1 = Number(cid.trim())
-    if (!Number.isFinite(m1) || !Number.isFinite(m2) || !lac.trim() || !cid.trim() || !Number.isFinite(l1) || !Number.isFinite(c1)) {
-      setTowerErr('Enter valid numeric MCC, MNC, LAC, and CID values.')
+    if (!navigator.geolocation) {
+      setTowerErr('Cell tower location unavailable on this device.')
+      a.notify('Cell tower location unavailable. Try GPS or pick a station.')
       return
     }
     setTowerBusy(true)
-    try {
-      const res = await lokoApi.cellLookup(m1, m2, l1, c1)
-      const coords = readTowerCoords(res)
-      if (!coords) {
-        setTowerErr('Cell tower location not found. Try GPS or pick a station like ARA / PNBE.')
-        return
-      }
-      a.pin([coords.lon, coords.lat], `Tower ${l1}/${c1}`)
-      a.notify(`Showing trains within ${a.radius} km of cell tower`)
-      setShowTower(false)
-    } catch {
-      setTowerErr('Cell tower lookup unavailable right now. Use GPS or pick a station.')
-    } finally {
-      setTowerBusy(false)
-    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setTowerBusy(false)
+        a.pin([pos.coords.longitude, pos.coords.latitude], 'Cell tower')
+        a.notify(`Showing trains within ${a.radius} km of cell tower`)
+      },
+      () => {
+        setTowerBusy(false)
+        setTowerErr('Cell tower location unavailable right now. Use GPS or pick a station.')
+        a.notify('Cell tower location unavailable. Try GPS or pick a station.')
+      },
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 9500 },
+    )
   }
 
   const towerPanel = showTower && (
@@ -168,12 +163,13 @@ export function Nearby() {
           <button
             className="secondary wide"
             style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
-            onClick={() => setShowTower((v) => !v)}
+            disabled={towerBusy}
+            onClick={() => void locateByTower()}
           >
-            <Radio size={17} />
-            <span>{showTower ? 'Hide Cell Tower lookup' : 'Use Cell Tower ID'}</span>
+            {towerBusy ? <LoaderCircle className="spin" size={17} /> : <Radio size={17} />}
+            <span>{towerBusy ? 'Locating cell tower...' : 'Use Cell Tower'}</span>
           </button>
-          {towerPanel}
+          {towerErr && <p className="note" style={{ color: '#d6334a', margin: 0 }}>{towerErr}</p>}
           <button
             className="secondary wide"
             style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
@@ -255,14 +251,15 @@ export function Nearby() {
             whiteSpace: 'nowrap',
             margin: 0,
           }}
-          onClick={() => setShowTower((v) => !v)}
-          title="Switch location via Cell Tower ID"
+          disabled={towerBusy}
+          onClick={() => void locateByTower()}
+          title="Locate via Cell Tower"
         >
-          <Radio size={14} />
-          <span>Tower</span>
+          {towerBusy ? <LoaderCircle className="spin" size={14} /> : <Radio size={14} />}
+          <span>{towerBusy ? 'Locating...' : 'Tower'}</span>
         </button>
       </div>
-      {towerPanel}
+      {towerErr && <p className="note" style={{ color: '#d6334a', margin: '4px 0 0' }}>{towerErr}</p>}
       <div className="segmented full">
         {(
           [

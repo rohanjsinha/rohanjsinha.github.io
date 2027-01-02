@@ -137,39 +137,29 @@ export function DesktopBottomDeck({
       .sort((x, y) => x.d - y.d)
   }, [a.mark, a.all, a.radius])
 
-  async function lookupCellTower() {
+  async function locateByTower() {
     setTowerErr('')
-    const m1 = Number(mcc.trim()),
-      m2 = Number(mnc.trim()),
-      l1 = Number(lac.trim()),
-      c1 = Number(cid.trim())
-    if (
-      !Number.isFinite(m1) ||
-      !Number.isFinite(m2) ||
-      !lac.trim() ||
-      !cid.trim() ||
-      !Number.isFinite(l1) ||
-      !Number.isFinite(c1)
-    ) {
-      setTowerErr('Enter valid numeric MCC, MNC, LAC & CID.')
+    if (!navigator.geolocation) {
+      setTowerErr('Cell tower location unavailable on this device.')
+      a.notify('Cell tower location unavailable. Try GPS or pick a station.')
       return
     }
     setTowerBusy(true)
-    try {
-      const res = await lokoApi.cellLookup(m1, m2, l1, c1)
-      const coords = readTowerCoords(res)
-      if (!coords) {
-        setTowerErr('Tower not found. Try GPS or a station.')
-        return
-      }
-      a.pin([coords.lon, coords.lat], `Tower ${l1}/${c1}`)
-      a.notify(`Showing trains within ${a.radius} km of cell tower`)
-      setShowTowerForm(false)
-    } catch {
-      setTowerErr('Tower lookup unavailable. Use GPS or station.')
-    } finally {
-      setTowerBusy(false)
-    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setTowerBusy(false)
+        const coords: [number, number] = [pos.coords.longitude, pos.coords.latitude]
+        a.pin(coords, 'Cell tower')
+        a.notify(`Showing trains within ${a.radius} km of cell tower`)
+        setActiveTab('nearby')
+      },
+      () => {
+        setTowerBusy(false)
+        setTowerErr('Cell tower location unavailable. Try GPS or pick a station.')
+        a.notify('Cell tower location unavailable. Try GPS or pick a station.')
+      },
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 9500 },
+    )
   }
 
   function surprise() {
@@ -253,19 +243,6 @@ export function DesktopBottomDeck({
           >
             <LocateFixed size={12} />
             <span>Nearby</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'tower'}
-            className={'deck-side-tab' + (activeTab === 'tower' ? ' is-active' : '')}
-            onClick={() => {
-              setActiveTab('tower')
-              setShowTowerForm(true)
-            }}
-          >
-            <Radio size={12} />
-            <span>Tower</span>
           </button>
           <button
             type="button"
@@ -378,7 +355,6 @@ export function DesktopBottomDeck({
             ))}
           </div>
 
-          {/* Only 2 buttons: Use GPS & Cell Tower */}
           <div className="deck-tower-actions">
             <button
               type="button"
@@ -389,57 +365,7 @@ export function DesktopBottomDeck({
               {a.locating ? <LoaderCircle className="spin" size={13} /> : <LocateFixed size={13} />}
               {a.locating ? 'Locating…' : 'Use GPS'}
             </button>
-            <button
-              type="button"
-              className={'deck-tower-btn' + (showTowerForm ? ' is-active' : '')}
-              onClick={() => setShowTowerForm((v) => !v)}
-            >
-              <Radio size={13} />
-              Cell Tower
-            </button>
           </div>
-
-          {/* Optional Cell Tower ID lookup form */}
-          {(activeTab === 'tower' || showTowerForm) && (
-            <div className="deck-tower-form">
-              <div className="deck-tower-grid">
-                <input
-                  inputMode="numeric"
-                  placeholder="MCC (404)"
-                  value={mcc}
-                  onChange={(e) => setMcc(e.target.value)}
-                />
-                <input
-                  inputMode="numeric"
-                  placeholder="MNC (45)"
-                  value={mnc}
-                  onChange={(e) => setMnc(e.target.value)}
-                />
-                <input
-                  inputMode="numeric"
-                  placeholder="LAC / TAC"
-                  value={lac}
-                  onChange={(e) => setLac(e.target.value)}
-                />
-                <input
-                  inputMode="numeric"
-                  placeholder="Cell ID"
-                  value={cid}
-                  onChange={(e) => setCid(e.target.value)}
-                />
-              </div>
-              {towerErr && <p className="deck-tower-err">{towerErr}</p>}
-              <button
-                type="button"
-                className="deck-tower-btn is-primary is-wide"
-                disabled={towerBusy}
-                onClick={() => void lookupCellTower()}
-              >
-                {towerBusy ? <LoaderCircle className="spin" size={13} /> : <Radio size={13} />}
-                {towerBusy ? 'Locating tower…' : 'Locate via Cell Tower'}
-              </button>
-            </div>
-          )}
 
           {/* Nearby trains list */}
           <div className="deck-side-list" role="list" aria-label="Nearby running trains">
