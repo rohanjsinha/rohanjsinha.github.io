@@ -172,8 +172,8 @@ export function DesktopTopBar({
         </div>
       </aside>
 
-      {/* 2. Floating Top-Left Command Search Pill (visible over open map when side sheet is closed) */}
-      <div className="desk-float-search" role="search">
+      {/* 2. Floating Top-Left Brand Logo */}
+      <div className="desk-float-brand">
         <button
           type="button"
           className="float-brand-text"
@@ -182,7 +182,10 @@ export function DesktopTopBar({
         >
           <img src="/brand/mytrainlive-logo.png?v=3" width="800" height="326" alt="MyTrainLive" className="float-brand-logo" />
         </button>
-        <span className="float-sep" aria-hidden="true" />
+      </div>
+
+      {/* 2a. Floating Top-Center Command Search Pill */}
+      <div className="desk-float-search" role="search">
         <button
           type="button"
           className="float-search-trigger"

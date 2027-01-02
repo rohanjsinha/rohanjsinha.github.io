@@ -275,17 +275,35 @@
   }
 }
 
-/* 2. Single-Row Unified Top Command Pill */
-.radar:not(.mobile) .desk-float-search {
+/* 2. Floating Top-Left Brand Logo */
+.radar:not(.mobile) .desk-float-brand {
   position: absolute;
   top: 14px;
   left: 16px;
   z-index: 32;
   display: inline-flex;
   align-items: center;
+  padding: 6px 12px;
+  border-radius: 15px;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--float);
+}
+
+/* 2a. Centered Top Command Search Pill */
+.radar:not(.mobile) .desk-float-search {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
   gap: 7px;
   height: 46px;
-  padding: 0 8px 0 14px;
+  padding: 0 10px 0 14px;
   border-radius: 15px;
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(160%);
@@ -295,11 +313,11 @@
   transition: opacity var(--duration-fast) ease, transform var(--duration-fast) var(--ease-smooth-out);
 }
 
-/* Keep the brand + search pill visible even when drawer is open (it sits cleanly above the drawer!) */
+/* Keep the search pill visible & centered even when drawer is open */
 .radar:not(.mobile):not(.desk-drawer-closed) .desk-float-search {
   opacity: 1;
   pointer-events: auto;
-  transform: none;
+  transform: translateX(-50%);
 }
 
 .float-brand-text {
@@ -318,7 +336,7 @@
 }
 
 .float-brand-logo {
-  height: 44px;
+  height: 52px;
   width: auto;
   display: block;
   flex-shrink: 0;
