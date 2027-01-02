@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronRight, LoaderCircle, Ticket, TrainFront, Users } from 'lucide-react'
 import { numbered } from '../core/catalog'
 import { lokoApi } from '../core/lokoTools'
-import { boardingDay, railTrip, validDate } from '../core/passport'
+import { boardingDay, railTrip, validDate, type RailTrip } from '../core/passport'
 import { Heading } from './common'
 import { useApp } from './controller'
 
@@ -25,6 +25,22 @@ function str(v: unknown): string {
   return typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''
 }
 
+function extractTrainNo(v: unknown): string {
+  const s = str(v).trim()
+  const m = s.match(/\b(\d{4,5})\b/)
+  return m ? m[1] : s
+}
+
+function extractStationCode(v: unknown): string {
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    const o = v as Record<string, unknown>
+    return extractStationCode(o.code ?? o.stationCode ?? o.station_code ?? o.id)
+  }
+  const s = str(v).trim().toUpperCase()
+  const m = s.match(/^([A-Z]{1,6})\b/)
+  return m ? m[1] : s
+}
+
 function normalizePnrDate(raw: string): string {
   const s = raw.trim()
   if (/^\d{4}-\d{2}-\d{2}$/.test(s) && validDate(s, '9999-12-31')) return s
@@ -41,22 +57,103 @@ function normalizePnrDate(raw: string): string {
   return boardingDay()
 }
 
-function extractPnrMeta(data: unknown) {
-  const root = asObj(data)
-  const payload = asObj(root?.data) ?? root
-  if (!payload) return null
-  return {
-    payload,
-    trainNo: str(payload.trainNumber ?? payload.train_no ?? payload.trainNo).trim(),
-    trainName: str(payload.trainName ?? payload.train_name).trim(),
-    from: str(payload.sourceStation ?? payload.from ?? payload.boardingPoint ?? payload.from_station)
-      .trim()
-      .toUpperCase(),
-    to: str(payload.destinationStation ?? payload.to ?? payload.reservationUpto ?? payload.to_station)
-      .trim()
-      .toUpperCase(),
-    doj: str(payload.dateOfJourney ?? payload.doj ?? payload.journeyDate).trim(),
+function unwrapPayload(data: unknown): Record<string, unknown> | null {
+  let cur = asObj(data)
+  if (!cur) return null
+  for (let i = 0; i < 3; i++) {
+    const next =
+      asObj(cur.data) ?? asObj(cur.result) ?? asObj(cur.pnrDetails) ?? asObj(cur.pnr_details)
+    if (!next) break
+    cur = next
   }
+  return cur
+}
+
+export function extractPnrMeta(data: unknown) {
+  const payload = unwrapPayload(data)
+  if (!payload) return null
+  const trainObj = asObj(payload.train)
+  const trainNo = extractTrainNo(
+    payload.trainNumber ??
+      payload.train_number ??
+      payload.train_no ??
+      payload.trainNo ??
+      payload.TrainNo ??
+      payload.TrainNumber ??
+      payload.trainNum ??
+      trainObj?.number ??
+      trainObj?.num ??
+      trainObj?.trainNumber,
+  )
+  const trainName = str(
+    payload.trainName ?? payload.train_name ?? payload.TrainName ?? trainObj?.name,
+  ).trim()
+  const from = extractStationCode(
+    payload.boardingPoint ??
+      payload.boarding_point ??
+      payload.boarding_station ??
+      payload.sourceStation ??
+      payload.fromStation ??
+      payload.from_station ??
+      payload.from ??
+      payload.src ??
+      payload.SourceStation,
+  )
+  const to = extractStationCode(
+    payload.reservationUpto ??
+      payload.reservation_upto ??
+      payload.destinationStation ??
+      payload.toStation ??
+      payload.to_station ??
+      payload.to ??
+      payload.dest ??
+      payload.destination ??
+      payload.DestinationStation,
+  )
+  const doj = str(
+    payload.dateOfJourney ??
+      payload.date_of_journey ??
+      payload.doj ??
+      payload.journeyDate ??
+      payload.boardingDate ??
+      payload.departureDate ??
+      payload.DateOfJourney,
+  ).trim()
+  return { payload, trainNo, trainName, from, to, doj }
+}
+
+export function syncPnrDataToPassport(
+  data: unknown,
+  saveTrip: (before: RailTrip | undefined, after: RailTrip) => void,
+): boolean {
+  const meta = extractPnrMeta(data)
+  if (!meta || !meta.trainNo) return false
+  const train = numbered.get(meta.trainNo)
+  if (!train || train.stops.length < 2) return false
+  let fromIdx = meta.from ? train.stops.findIndex(([code]) => code === meta.from) : -1
+  let toIdx = meta.to
+    ? train.stops.findIndex(([code], idx) => code === meta.to && idx > (fromIdx >= 0 ? fromIdx : -1))
+    : -1
+  if (fromIdx < 0) fromIdx = 0
+  if (toIdx <= fromIdx) toIdx = train.stops.length - 1
+  const date = normalizePnrDate(meta.doj)
+  try {
+    saveTrip(undefined, railTrip(train, fromIdx, toIdx, date))
+    return true
+  } catch {
+    // Already logged or invalid distance
+    return false
+  }
+}
+
+export function syncPnrCacheToPassport(
+  saveTrip: (before: RailTrip | undefined, after: RailTrip) => void,
+): number {
+  let added = 0
+  for (const item of readPnrCache()) {
+    if (syncPnrDataToPassport(item.data, saveTrip)) added++
+  }
+  return added
 }
 
 function PnrStatusCards({ pnr, data }: { pnr: string; data: unknown }) {
@@ -176,6 +273,11 @@ export function PnrPanel() {
   const [result, setResult] = useState<unknown>(null)
   const [recent, setRecent] = useState<CachedPnr[]>(readPnrCache)
 
+  useEffect(() => {
+    syncPnrCacheToPassport(a.passport.save)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   function syncPnrToSavedAndPassport(data: unknown) {
     const meta = extractPnrMeta(data)
     if (!meta || !meta.trainNo) return
@@ -186,21 +288,7 @@ export function PnrPanel() {
     }
 
     // 2. Add journey to Rail Passport if train exists in catalog
-    const train = numbered.get(meta.trainNo)
-    if (train && train.stops.length >= 2) {
-      let fromIdx = meta.from ? train.stops.findIndex(([code]) => code === meta.from) : -1
-      let toIdx = meta.to
-        ? train.stops.findIndex(([code], idx) => code === meta.to && idx > (fromIdx >= 0 ? fromIdx : -1))
-        : -1
-      if (fromIdx < 0) fromIdx = 0
-      if (toIdx <= fromIdx) toIdx = train.stops.length - 1
-      const date = normalizePnrDate(meta.doj)
-      try {
-        a.passport.save(undefined, railTrip(train, fromIdx, toIdx, date))
-      } catch {
-        // Ignore if this exact journey is already logged in Rail Passport
-      }
-    }
+    syncPnrDataToPassport(data, a.passport.save)
   }
 
   async function checkPnr(targetPnr?: string) {
@@ -284,16 +372,15 @@ export function PnrPanel() {
           <Heading title="Recent PNRs" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {recent.map((item) => {
-              const root = asObj(item.data)
-              const payload = asObj(root?.data) ?? root
-              const trainNo = str(payload?.trainNumber ?? payload?.train_no ?? payload?.trainNo)
-              const from = str(
-                payload?.sourceStation ?? payload?.from ?? payload?.boardingPoint ?? payload?.from_station,
-              )
-              const to = str(
-                payload?.destinationStation ?? payload?.to ?? payload?.reservationUpto ?? payload?.to_station,
-              )
-              const meta = [trainNo, from && to ? `${from} → ${to}` : ''].filter(Boolean).join(' · ')
+              const extracted = extractPnrMeta(item.data)
+              const meta = extracted
+                ? [
+                    extracted.trainNo,
+                    extracted.from && extracted.to ? `${extracted.from} → ${extracted.to}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : ''
               const active = pnr === item.pnr
 
               return (

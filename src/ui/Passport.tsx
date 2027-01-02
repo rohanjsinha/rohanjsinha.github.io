@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   ChevronDown,
@@ -16,6 +16,7 @@ import { tripKey, type RailTrip } from '../core/passport'
 import { dayLabel, today } from '../core/time'
 import { useApp } from './controller'
 import { Back, Heading, More } from './common'
+import { syncPnrCacheToPassport } from './PnrPanel'
 
 export function PassportLink() {
   const { openPassport, passport } = useApp()
@@ -139,6 +140,10 @@ export function PassportPanel() {
   const { years, year, chooseYear, stats, map, error } = passport
   const { rides, km, stations, longest } = stats
   const [limit, setLimit] = useState(20)
+  useEffect(() => {
+    syncPnrCacheToPassport(passport.save)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   if (error)
     return (
       <>

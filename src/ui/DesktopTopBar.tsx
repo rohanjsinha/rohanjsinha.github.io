@@ -52,25 +52,27 @@ export function DesktopTopBar({
 
   const activeTab = a.menu
     ? null
-    : a.page.kind === 'near'
-      ? 'near'
-      : a.page.kind === 'saved'
-        ? 'saved'
-        : a.page.kind === 'delays'
-          ? 'delays'
-          : a.page.kind === 'pnr'
-            ? 'pnr'
-            : a.page.kind === 'passport'
-              ? 'passport'
-              : a.page.kind === 'view3d'
-                ? 'view3d'
-                : a.page.kind === 'explore'
-                  ? 'explore'
-                  : null
+    : a.page.kind === 'view3d'
+      ? 'view3d'
+      : !drawerOpen
+        ? null
+        : a.page.kind === 'near'
+          ? 'near'
+          : a.page.kind === 'saved'
+            ? 'saved'
+            : a.page.kind === 'delays'
+              ? 'delays'
+              : a.page.kind === 'pnr'
+                ? 'pnr'
+                : a.page.kind === 'passport'
+                  ? 'passport'
+                  : a.page.kind === 'explore'
+                    ? 'explore'
+                    : null
 
   function pickTab(tab: 'explore' | 'near' | 'saved' | 'pnr' | 'view3d') {
     a.choose({ kind: tab })
-    if (tab !== 'explore' && tab !== 'view3d' && !drawerOpen) onToggleDrawer()
+    if (tab !== 'view3d' && !drawerOpen) onToggleDrawer()
   }
 
   return (
@@ -82,7 +84,6 @@ export function DesktopTopBar({
           className="rail-brand"
           onClick={() => {
             a.home()
-            if (drawerOpen) onToggleDrawer()
             window.dispatchEvent(new CustomEvent('mytrainlive:open-top-speed'))
           }}
           title="MyTrainLive — Show all India"

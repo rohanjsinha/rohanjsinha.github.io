@@ -206,6 +206,14 @@ export function App({
       setDrawerOpen(true)
     }
   }, [a.small, a.page.kind, a.selected, a.station])
+  useEffect(() => {
+    const onOpenTopSpeed = () => {
+      setDrawerOpen(false)
+      setDeckOpen(true)
+    }
+    window.addEventListener('mytrainlive:open-top-speed', onOpenTopSpeed)
+    return () => window.removeEventListener('mytrainlive:open-top-speed', onOpenTopSpeed)
+  }, [])
   return (
     <DashboardContext.Provider value={a}>
       <main
