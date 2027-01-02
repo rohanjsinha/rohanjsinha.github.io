@@ -51,8 +51,9 @@ export function DesktopTopBar({
     return () => window.removeEventListener('keydown', onKey)
   }, [a, drawerOpen, onToggleDrawer])
 
-  const activeTab =
-    a.page.kind === 'near'
+  const activeTab = a.menu
+    ? null
+    : a.page.kind === 'near'
       ? 'near'
       : a.page.kind === 'saved'
         ? 'saved'
@@ -64,7 +65,9 @@ export function DesktopTopBar({
               ? 'passport'
               : a.page.kind === 'view3d'
                 ? 'view3d'
-                : 'explore'
+                : a.page.kind === 'explore'
+                  ? 'explore'
+                  : null
 
   function pickTab(tab: 'explore' | 'near' | 'saved' | 'pnr' | 'view3d') {
     a.choose({ kind: tab })
@@ -92,7 +95,7 @@ export function DesktopTopBar({
         <nav className="rail-nav" aria-label="Primary">
           {(
             [
-              ['explore', Map, 'Map', 'blue'],
+              ['explore', Map, 'Explore', 'blue'],
               ['near', Navigation, 'Nearby', 'teal'],
               ['saved', Star, 'Saved', 'amber'],
             ] as const

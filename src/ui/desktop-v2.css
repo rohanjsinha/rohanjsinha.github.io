@@ -303,9 +303,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: auto;
-  min-height: 44px;
-  padding: 6px 12px 6px 16px;
+  height: 45px;
+  min-height: 45px;
+  padding: 0 12px 0 16px;
   border-radius: 15px;
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(160%);
@@ -361,7 +361,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
+  height: 100%;
   padding: 0 8px;
   min-width: 190px;
   border: 0;
@@ -392,9 +392,17 @@
   background: transparent;
   color: var(--ink);
   font-size: 13px;
-  outline: none;
+  height: 100%;
+  outline: 0;
+  box-shadow: none;
   min-width: 210px;
   width: 100%;
+}
+.float-search-input:focus,
+.float-search-input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+  border: 0;
 }
 .float-search-input::placeholder {
   color: var(--muted);
