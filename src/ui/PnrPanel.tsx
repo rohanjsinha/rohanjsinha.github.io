@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { LoaderCircle, Ticket, TrainFront, Users } from 'lucide-react'
+import { ChevronRight, LoaderCircle, Ticket, TrainFront, Users } from 'lucide-react'
+import { numbered } from '../core/catalog'
 import { lokoApi } from '../core/lokoTools'
+import { boardingDay, railTrip, validDate } from '../core/passport'
 import { Heading } from './common'
+import { useApp } from './controller'
 
 type CachedPnr = { pnr: string; data: unknown; checkedAt: number }
 
@@ -20,6 +23,40 @@ function asObj(v: unknown): Record<string, unknown> | null {
 
 function str(v: unknown): string {
   return typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''
+}
+
+function normalizePnrDate(raw: string): string {
+  const s = raw.trim()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s) && validDate(s, '9999-12-31')) return s
+  const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/)
+  if (dmy) {
+    const iso = `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`
+    if (validDate(iso, '9999-12-31')) return iso
+  }
+  const parsed = Date.parse(s)
+  if (Number.isFinite(parsed)) {
+    const iso = new Date(parsed).toISOString().slice(0, 10)
+    if (validDate(iso, '9999-12-31')) return iso
+  }
+  return boardingDay()
+}
+
+function extractPnrMeta(data: unknown) {
+  const root = asObj(data)
+  const payload = asObj(root?.data) ?? root
+  if (!payload) return null
+  return {
+    payload,
+    trainNo: str(payload.trainNumber ?? payload.train_no ?? payload.trainNo).trim(),
+    trainName: str(payload.trainName ?? payload.train_name).trim(),
+    from: str(payload.sourceStation ?? payload.from ?? payload.boardingPoint ?? payload.from_station)
+      .trim()
+      .toUpperCase(),
+    to: str(payload.destinationStation ?? payload.to ?? payload.reservationUpto ?? payload.to_station)
+      .trim()
+      .toUpperCase(),
+    doj: str(payload.dateOfJourney ?? payload.doj ?? payload.journeyDate).trim(),
+  }
 }
 
 function PnrStatusCards({ pnr, data }: { pnr: string; data: unknown }) {
@@ -132,11 +169,39 @@ function PnrStatusCards({ pnr, data }: { pnr: string; data: unknown }) {
 }
 
 export function PnrPanel() {
+  const a = useApp()
   const [pnr, setPnr] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [result, setResult] = useState<unknown>(null)
   const [recent, setRecent] = useState<CachedPnr[]>(readPnrCache)
+
+  function syncPnrToSavedAndPassport(data: unknown) {
+    const meta = extractPnrMeta(data)
+    if (!meta || !meta.trainNo) return
+
+    // 1. Add train to Saved (favourites) if not already saved
+    if (!a.saved.includes(meta.trainNo)) {
+      a.bookmark(meta.trainNo)
+    }
+
+    // 2. Add journey to Rail Passport if train exists in catalog
+    const train = numbered.get(meta.trainNo)
+    if (train && train.stops.length >= 2) {
+      let fromIdx = meta.from ? train.stops.findIndex(([code]) => code === meta.from) : -1
+      let toIdx = meta.to
+        ? train.stops.findIndex(([code], idx) => code === meta.to && idx > (fromIdx >= 0 ? fromIdx : -1))
+        : -1
+      if (fromIdx < 0) fromIdx = 0
+      if (toIdx <= fromIdx) toIdx = train.stops.length - 1
+      const date = normalizePnrDate(meta.doj)
+      try {
+        a.passport.save(undefined, railTrip(train, fromIdx, toIdx, date))
+      } catch {
+        // Ignore if this exact journey is already logged in Rail Passport
+      }
+    }
+  }
 
   async function checkPnr(targetPnr?: string) {
     const code = (targetPnr ?? pnr).trim()
@@ -154,6 +219,7 @@ export function PnrPanel() {
         return
       }
       setResult(res.data)
+      syncPnrToSavedAndPassport(res.data)
       try {
         const next = [
           { pnr: code, data: res.data, checkedAt: Date.now() },
@@ -214,26 +280,92 @@ export function PnrPanel() {
       {result !== null && <PnrStatusCards pnr={pnr} data={result} />}
 
       {recent.length > 0 && (
-        <>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
           <Heading title="Recent PNRs" />
-          <div className="rows">
-            {recent.map((item) => (
-              <button
-                key={item.pnr}
-                type="button"
-                className="row"
-                onClick={() => {
-                  setPnr(item.pnr)
-                  setResult(item.data)
-                  setErr('')
-                }}
-              >
-                <Ticket size={15} />
-                <span>{item.pnr}</span>
-              </button>
-            ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {recent.map((item) => {
+              const root = asObj(item.data)
+              const payload = asObj(root?.data) ?? root
+              const trainNo = str(payload?.trainNumber ?? payload?.train_no ?? payload?.trainNo)
+              const from = str(
+                payload?.sourceStation ?? payload?.from ?? payload?.boardingPoint ?? payload?.from_station,
+              )
+              const to = str(
+                payload?.destinationStation ?? payload?.to ?? payload?.reservationUpto ?? payload?.to_station,
+              )
+              const meta = [trainNo, from && to ? `${from} → ${to}` : ''].filter(Boolean).join(' · ')
+              const active = pnr === item.pnr
+
+              return (
+                <button
+                  key={item.pnr}
+                  type="button"
+                  onClick={() => {
+                    setPnr(item.pnr)
+                    setResult(item.data)
+                    setErr('')
+                    syncPnrToSavedAndPassport(item.data)
+                  }}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '10px 12px',
+                    borderRadius: 12,
+                    border: `1px solid ${active ? 'var(--blue)' : 'var(--stroke)'}`,
+                    background: 'var(--surface)',
+                    color: 'var(--ink)',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 9,
+                      background: 'var(--pill)',
+                      color: 'var(--ink)',
+                      display: 'grid',
+                      placeItems: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Ticket size={15} />
+                  </span>
+                  <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    <span
+                      style={{
+                        fontSize: 13.5,
+                        fontWeight: 650,
+                        letterSpacing: '0.02em',
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {item.pnr}
+                    </span>
+                    {meta && (
+                      <span
+                        style={{
+                          fontSize: 12,
+                          color: 'var(--muted)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {meta}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight size={16} style={{ color: 'var(--muted)', flexShrink: 0 }} />
+                </button>
+              )
+            })}
           </div>
-        </>
+        </section>
       )}
     </>
   )

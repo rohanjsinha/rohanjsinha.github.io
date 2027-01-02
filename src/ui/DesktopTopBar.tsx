@@ -11,7 +11,6 @@ import {
   Play,
   Search,
   Share,
-  SlidersHorizontal,
   Star,
   TicketCheck,
   TrainFront,
@@ -146,15 +145,6 @@ export function DesktopTopBar({
         <div className="rail-spacer" />
 
         <div className="rail-utils">
-          <button
-            type="button"
-            className={'rail-icon' + (a.filtered ? ' is-active' : '')}
-            onClick={() => a.show('filters')}
-            title="Filters"
-            aria-label="Filters"
-          >
-            <SlidersHorizontal size={17} />
-          </button>
           <button
             type="button"
             className="rail-icon"
