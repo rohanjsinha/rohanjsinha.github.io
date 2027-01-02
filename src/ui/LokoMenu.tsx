@@ -712,32 +712,36 @@ export function LokoMenu() {
             </header>
 
             <div className="loko-tabs" role="tablist">
-              {categories.map((c) => {
-                const Icon = c.icon
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeCat === c.id}
-                    className={'loko-tab' + (activeCat === c.id ? ' active' : '')}
-                    onClick={() => openCategory(c.id)}
-                  >
-                    <Icon size={14} />
-                    <span>{c.label}</span>
-                  </button>
-                )
-              })}
+              {categories
+                .filter((c) => c.id !== 'insights' && c.id !== 'network' && c.id !== 'search' && c.id !== 'towers' && c.id !== 'service')
+                .map((c) => {
+                  const Icon = c.icon
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeCat === c.id}
+                      className={'loko-tab' + (activeCat === c.id ? ' active' : '')}
+                      onClick={() => openCategory(c.id)}
+                    >
+                      <Icon size={14} />
+                      <span>{c.label}</span>
+                    </button>
+                  )
+                })}
             </div>
 
             <div className="loko-body">
               <div className="loko-tool-pills">
-                {cat.tools.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={'loko-pill' + (tool.id === t.id ? ' active' : '')}
-                    onClick={() => selectTool(t.id)}
+                {cat.tools
+                  .filter((t) => t.id !== 'journey')
+                  .map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={'loko-pill' + (tool.id === t.id ? ' active' : '')}
+                      onClick={() => selectTool(t.id)}
                   >
                     {t.label}
                   </button>
