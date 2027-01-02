@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
   Bookmark,
@@ -17,6 +17,7 @@ import {
   TrainFront,
 } from 'lucide-react'
 import { numberFormat } from '../core/catalog'
+import { search, stationMatches } from '../core/explore'
 import { clock, instant, pad } from '../core/time'
 import { useApp } from './controller'
 
@@ -196,20 +197,11 @@ export function DesktopTopBar({
       </div>
 
       {/* 2a. Floating Top-Center Command Search Pill */}
-      <div className="desk-float-search" role="search">
-        <button
-          type="button"
-          className="float-search-trigger"
-          onClick={() => {
-            a.find()
-            if (!drawerOpen) onToggleDrawer()
-          }}
-          aria-label="Search train number, name or station"
-        >
-          <Search size={15} />
-          <span>Search train #, name or station…</span>
-          <kbd>/</kbd>
-        </button>
+      <DesktopCenterSearch
+        a={a}
+        drawerOpen={drawerOpen}
+        onToggleDrawer={onToggleDrawer}
+      />
         {a.complete && (
           <button
             type="button"
@@ -226,6 +218,138 @@ export function DesktopTopBar({
       {/* 2b. 3D Digital LED Station Train Clock (top-right, live HH:MM:SS + IST date) */}
       <TrainClock3D />
     </>
+  )
+}
+
+function DesktopCenterSearch({
+  a,
+  drawerOpen,
+  onToggleDrawer,
+}: {
+  a: ReturnType<typeof useApp>
+  drawerOpen: boolean
+  onToggleDrawer: () => void
+}) {
+  const [query, setQuery] = useState('')
+  const [focused, setFocused] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+        e.preventDefault()
+        inputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const running = useMemo(() => new Set(a.all.map((r) => r.train.num)), [a.all])
+  const trimmed = query.trim()
+  const stationHits = useMemo(() => (trimmed ? stationMatches(trimmed, 4) : []), [trimmed])
+  const trainHits = useMemo(() => (trimmed ? search(trimmed, running, 6) : []), [trimmed, running])
+  const showDrop = focused && trimmed.length > 0 && (stationHits.length > 0 || trainHits.length > 0)
+
+  function pickTrain(num: string) {
+    const run = a.all.find((r) => r.train.num === num)
+    const train = trainHits.find((t) => t.num === num)
+    if (run) a.select(run.train, run.day)
+    else if (train) a.select(train)
+    setQuery('')
+    setFocused(false)
+    inputRef.current?.blur()
+  }
+
+  function pickStation(code: string) {
+    a.station(code)
+    if (!drawerOpen) onToggleDrawer()
+    setQuery('')
+    setFocused(false)
+    inputRef.current?.blur()
+  }
+
+  function handleEnter() {
+    if (trainHits.length > 0) {
+      pickTrain(trainHits[0].num)
+    } else if (stationHits.length > 0) {
+      pickStation(stationHits[0].code)
+    } else {
+      a.find()
+      if (!drawerOpen) onToggleDrawer()
+    }
+  }
+
+  return (
+    <div className="desk-float-search" role="search">
+      <div className="float-search-trigger">
+        <Search size={15} />
+        <input
+          ref={inputRef}
+          type="search"
+          className="float-search-input"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => window.setTimeout(() => setFocused(false), 160)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              handleEnter()
+            } else if (e.key === 'Escape') {
+              setFocused(false)
+              inputRef.current?.blur()
+            }
+          }}
+          placeholder="Search train #, name or station…"
+          aria-label="Search train number, name or station"
+        />
+        <kbd>/</kbd>
+      </div>
+      {a.complete && (
+        <button
+          type="button"
+          className="float-live"
+          onClick={() => a.show('counts')}
+          title="Live train count & coverage"
+        >
+          <i className={a.clock.live ? 'pulse' : 'soft-dot'} />
+          <span>{numberFormat.format(a.all.length)}</span>
+        </button>
+      )}
+      {showDrop && (
+        <div className="float-search-dropdown" role="listbox" aria-label="Search suggestions">
+          {trainHits.map((t) => (
+            <button
+              key={t.num}
+              type="button"
+              className="float-search-item"
+              onMouseDown={(e) => {
+                e.preventDefault()
+                pickTrain(t.num)
+              }}
+            >
+              <strong>{t.num}</strong>
+              <span>{t.name}</span>
+            </button>
+          ))}
+          {stationHits.map((s) => (
+            <button
+              key={s.code}
+              type="button"
+              className="float-search-item"
+              onMouseDown={(e) => {
+                e.preventDefault()
+                pickStation(s.code)
+              }}
+            >
+              <strong>{s.code}</strong>
+              <span>{s.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 

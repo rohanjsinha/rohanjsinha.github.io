@@ -303,8 +303,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 46px;
-  padding: 0 10px 0 14px;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 10px 4px 14px;
   border-radius: 15px;
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(160%);
@@ -385,6 +386,64 @@
   color: var(--ink);
 }
 
+.float-search-input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  min-width: 210px;
+  width: 100%;
+}
+.float-search-input::placeholder {
+  color: var(--muted);
+}
+.float-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  box-shadow: var(--float);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 40;
+}
+.float-search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.float-search-item:hover {
+  background: var(--pill);
+}
+.float-search-item strong {
+  color: var(--blue);
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.float-search-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .float-search-trigger kbd {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
