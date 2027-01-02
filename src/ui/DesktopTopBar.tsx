@@ -79,7 +79,7 @@ export function DesktopTopBar({
           title="MyTrainLive — Show all India"
           aria-label="MyTrainLive home"
         >
-          <img width="32" height="32" src="/mytrainlive-192.png?v=3" alt="MyTrainLive" style={{ borderRadius: 8 }} />
+          <img width="40" height="40" src="/mytrainlive-192.png?v=3" alt="MyTrainLive" style={{ borderRadius: 10 }} />
         </button>
 
         <nav className="rail-nav" aria-label="Primary">
@@ -88,7 +88,6 @@ export function DesktopTopBar({
               ['explore', Compass, 'Map', 'blue'],
               ['near', LocateFixed, 'Nearby', 'teal'],
               ['saved', Bookmark, 'Saved', 'amber'],
-              ['view3d', Box, '3D View', 'indigo'],
             ] as const
           ).map(([tab, Icon, label, tone]) => (
             <button

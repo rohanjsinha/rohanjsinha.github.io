@@ -875,8 +875,11 @@
   width: 62px;
 }
 .mobile .panel .subhead {
-  margin-top: -4px;
-  height: 38px;
+  margin-top: 0;
+  min-height: 44px;
+  height: auto;
+  padding: 4px 0;
+  gap: 6px;
 }
 .mobile .train-row {
   min-height: 83px;

@@ -355,9 +355,20 @@ a {
   margin: 8px 0 4px;
 }
 .subhead {
-  height: 52px;
-  margin-bottom: 6px;
-  gap: 4px;
+  min-height: 48px;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.subhead > button {
+  flex-shrink: 0;
+}
+.subhead .back,
+.subhead .text-btn.log-ride {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
 }
 .section-heading {
   min-height: 32px;
