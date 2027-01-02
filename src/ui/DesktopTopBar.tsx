@@ -58,13 +58,15 @@ export function DesktopTopBar({
         ? 'saved'
         : a.page.kind === 'delays'
           ? 'delays'
-          : a.page.kind === 'passport'
-            ? 'passport'
-            : a.page.kind === 'view3d'
-              ? 'view3d'
-              : 'explore'
+          : a.page.kind === 'pnr'
+            ? 'pnr'
+            : a.page.kind === 'passport'
+              ? 'passport'
+              : a.page.kind === 'view3d'
+                ? 'view3d'
+                : 'explore'
 
-  function pickTab(tab: 'explore' | 'near' | 'saved' | 'view3d') {
+  function pickTab(tab: 'explore' | 'near' | 'saved' | 'pnr' | 'view3d') {
     a.choose({ kind: tab })
     if (tab !== 'explore' && tab !== 'view3d' && !drawerOpen) onToggleDrawer()
   }
