@@ -782,6 +782,10 @@
   gap: 8px;
 }
 
+.radar:not(.mobile) .panel.desktop .sheet > .subhead {
+  padding: 10px var(--pad);
+}
+
 .radar:not(.mobile) .panel.desktop .details-head,
 .radar:not(.mobile) .panel.desktop .hero-card {
   border-radius: 14px;

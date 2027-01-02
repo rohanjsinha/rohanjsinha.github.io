@@ -143,6 +143,7 @@ function Panel() {
           )}
           {!reduced && (
             <div className="sheet" ref={a.sheet}>
+              {page.kind === 'pnr' && <Back label="Back" />}
               <div key={a.historyKey} className="sheet-page">
                 {home ? (
                   <Landing />
@@ -163,10 +164,7 @@ function Panel() {
                 ) : page.kind === 'train' ? (
                   <TrainPanel />
                 ) : page.kind === 'pnr' ? (
-                  <>
-                    <Back label="Back" />
-                    <PnrPanel />
-                  </>
+                  <PnrPanel />
                 ) : (
                   <Ranked />
                 )}
