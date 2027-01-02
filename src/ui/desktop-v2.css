@@ -2179,3 +2179,34 @@
   font-variant-numeric: tabular-nums;
 }
 
+
+/* === Claude / LobeChat Workspace Polish === */
+.radar:not(.mobile) .desk-rail {
+  border-right: 1px solid var(--stroke);
+}
+
+.radar:not(.mobile) .rail-nav button {
+  border-radius: 10px;
+  transition: background 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.radar:not(.mobile) .rail-nav button.is-active {
+  background: var(--pill);
+}
+
+.radar:not(.mobile) .panel.desktop {
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  box-shadow: var(--float);
+  font-variant-numeric: tabular-nums;
+}
+
+.radar:not(.mobile) .panel.desktop .row,
+.radar:not(.mobile) .panel.desktop .card {
+  border-radius: 12px;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.radar:not(.mobile) .desk-float-search {
+  border-radius: 14px;
+}
