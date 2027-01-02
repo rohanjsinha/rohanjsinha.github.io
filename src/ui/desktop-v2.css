@@ -279,7 +279,8 @@
 .radar:not(.mobile) .desk-float-brand {
   position: absolute;
   top: 14px;
-  left: 16px;
+  right: 16px;
+  left: auto;
   z-index: 32;
   display: inline-flex;
   align-items: center;
