@@ -11,7 +11,6 @@ import {
   Route,
   Search,
   SlidersHorizontal,
-  Ticket,
   Tickets,
 } from 'lucide-react'
 import { clock } from '../core/time'
