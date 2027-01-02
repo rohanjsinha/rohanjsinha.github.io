@@ -84,11 +84,6 @@ export function MobileTopBar({ onFilter }: { onFilter: () => void }) {
 
       {/* Google Maps-style floating quick-action chips (keeps Layers/Time/PNR/Delays/Passport 1-tap on mobile) */}
       <div className="mapp-chip-row" role="toolbar" aria-label="Quick map actions">
-        <button type="button" className="mapp-chip mapp-chip-accent" onClick={() => openTool('pnr')}>
-          <Ticket size={14} />
-          PNR
-        </button>
-
         <button type="button" className="mapp-chip" onClick={() => a.show('layers')}>
           <Layers size={14} />
           Layers
