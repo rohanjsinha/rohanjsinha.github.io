@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PNR Status Check · Berth, Fare &amp; Charting | MyTrainLive</title>
+<meta name="description" content="Check 10-digit Indian Railways PNR status with structured train, boarding point, coach, berth, quota, fare &amp; chart details, plus auto-save to Rail Passport.">
+<meta name="keywords" content="PNR status check, Indian Railways PNR, 10 digit PNR status, coach berth number, charting status, train ticket fare, MyTrainLive">
+<meta name="author" content="ROHAN">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="MyTrainLive">
+<meta property="og:title" content="PNR Status Check · Berth, Fare &amp; Charting | MyTrainLive">
+<meta property="og:description" content="Check 10-digit Indian Railways PNR status with train, boarding point, coach, berth, quota, fare &amp; charting status in clean structured cards.">
+<meta property="og:url" content="https://rohanjsinha.github.io/pnr-status/">
+<meta property="og:image" content="https://rohanjsinha.github.io/preview.png?v=2">
+<meta property="og:image:alt" content="MyTrainLive — Live Indian Railways map and PNR status checker.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rohanjsinha">
+<meta name="twitter:creator" content="@rohanjsinha">
+<meta name="twitter:title" content="PNR Status Check · Berth, Fare &amp; Charting | MyTrainLive">
+<meta name="twitter:description" content="Check 10-digit Indian Railways PNR status with coach, berth, fare &amp; charting details and save trips to Rail Passport.">
+<meta name="twitter:image" content="https://rohanjsinha.github.io/preview.png?v=2">
+<link rel="canonical" href="https://rohanjsinha.github.io/pnr-status/">
+<link rel="alternate" hreflang="en-IN" href="https://rohanjsinha.github.io/pnr-status/">
+<link rel="alternate" hreflang="x-default" href="https://rohanjsinha.github.io/pnr-status/">
+<link rel="icon" href="/mytrainlive-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/mytrainlive-180.png?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://rohanjsinha.github.io/pnr-status/#webpage",
+      "url": "https://rohanjsinha.github.io/pnr-status/",
+      "name": "PNR Status Check · Berth, Fare & Charting | MyTrainLive",
+      "description": "Check 10-digit Indian Railways PNR status with structured train, boarding point, coach, berth, quota, fare & chart details, plus auto-save to Rail Passport.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://rohanjsinha.github.io/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MyTrainLive", "item": "https://rohanjsinha.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "PNR Status Check", "item": "https://rohanjsinha.github.io/pnr-status/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What details are shown in MyTrainLive PNR Status Check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get train number and name, boarding date, source, destination, boarding point, reserved upto station, travel class, passenger booking and current status (coach, berth, quota), total fare, charting status, train status, and remarks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my checked PNRs saved automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Recent PNRs are cached locally in your browser only, and matching trains and journeys are synced to Saved and your personal Rail Passport map."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--bg:#0d0d0f;--surface:#151821;--border:rgba(255,255,255,.1);--ink:#f8fafc;--muted:#a1a1aa;--accent:#38bdf8;--green:#22c55e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at top,#1a1f2e,var(--bg) 60%);color:var(--ink);line-height:1.65;min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  nav{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+  .hero{padding:36px 0 28px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#bbf7d0;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  h1{margin:0 0 12px;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em}
+  .lead{margin:0 0 22px;color:#cbd5e1;font-size:16px;max-width:640px}
+  .cta{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--accent);color:#04121d;font-weight:700;font-size:14.5px;text-decoration:none}
+  .cta.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--border);margin-left:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:28px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .card h2,.card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  section{margin-top:32px}
+  h2.sec{font-size:21px;margin:0 0 12px}
+  details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <img src="/mytrainlive-192.png?v=3" alt="MyTrainLive logo" width="34" height="34">
+      <span>MyTrainLive</span>
+    </a>
+    <nav aria-label="SEO pages">
+      <a href="/pnr-status/" aria-current="page">PNR Status</a>
+      <a href="/live-train-map/">Live Train Map</a>
+      <a href="/coach-position/">Coach Position</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="badge"><i aria-hidden="true"></i>Free · No Login · Browser-Local History</span>
+      <h1>Indian Railways PNR Status Check</h1>
+      <p class="lead">Enter any 10-digit PNR number inside MyTrainLive to view structured train details, passenger booking &amp; current status (coach, berth, quota), total fare, charting status, and auto-sync your journey to Rail Passport.</p>
+      <a class="cta" href="/">Open PNR Check on MyTrainLive →</a>
+      <a class="cta ghost" href="/live-train-map/">Live Train Map</a>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Train &amp; Journey Card</h3>
+        <p>See Train Number, Train Name, Boarding Date, From, To, Boarding Point, Reserved Upto, and Travel Class at a glance.</p>
+      </article>
+      <article class="card">
+        <h3>Passenger &amp; Berth Status</h3>
+        <p>Clear side-by-side Booking Status (Coach, Berth, Quota) and Current Status for every passenger on your ticket.</p>
+      </article>
+      <article class="card">
+        <h3>Fare, Chart &amp; Remarks</h3>
+        <p>Check Total Fare, Charting Status (Prepared / Not Prepared), Train Status (Normal / Delayed), and official remarks.</p>
+      </article>
+    </div>
+
+    <section>
+      <h2 class="sec">Frequently Asked Questions</h2>
+      <details>
+        <summary>What details are shown in MyTrainLive PNR Status Check?</summary>
+        <p>You get train number and name, boarding date, source, destination, boarding point, reserved upto station, travel class, passenger booking and current status (coach, berth, quota), total fare, charting status, train status, and remarks.</p>
+      </details>
+      <details>
+        <summary>Are my checked PNRs saved automatically?</summary>
+        <p>Yes. Recent PNRs are cached locally in your browser only, and matching trains and journeys are synced to Saved and your personal Rail Passport map.</p>
+      </details>
+      <details>
+        <summary>Can I track my train live on the map after checking PNR?</summary>
+        <p>Yes. Open the <a href="/live-train-map/" style="color:var(--accent)">Live Train Map</a> or click the saved train inside MyTrainLive to see live speed, route, station delays, and <a href="/coach-position/" style="color:var(--accent)">coach positions &amp; seat maps</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>© MyTrainLive · Built by <a href="https://x.com/rohanjsinha" rel="noopener noreferrer">ROHAN</a></span>
+    <span><a href="/">Home</a> · <a href="/live-train-map/">Live Train Map</a> · <a href="/coach-position/">Coach Position</a> · <a href="/sitemap.xml">Sitemap</a></span>
+  </footer>
+</div>
+</body>
+</html>
