@@ -713,7 +713,7 @@ export function LokoMenu() {
 
             <div className="loko-tabs" role="tablist">
               {categories
-                .filter((c) => c.id !== 'insights' && c.id !== 'network' && c.id !== 'search' && c.id !== 'towers' && c.id !== 'service')
+                .filter((c) => c.id === 'pnr' || c.id === 'station')
                 .map((c) => {
                   const Icon = c.icon
                   return (
