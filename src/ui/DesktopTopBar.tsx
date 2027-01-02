@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Activity,
-  Bookmark,
-  Compass,
+  Clock,
   Info,
   Layers,
-  LocateFixed,
+  Map,
+  Navigation,
   PanelLeftClose,
   PanelLeftOpen,
   Pause,
@@ -13,7 +12,8 @@ import {
   Search,
   Share,
   SlidersHorizontal,
-  Ticket,
+  Star,
+  TicketCheck,
   TrainFront,
 } from 'lucide-react'
 import { name, numberFormat } from '../core/catalog'
@@ -80,6 +80,7 @@ export function DesktopTopBar({
           className="rail-brand"
           onClick={() => {
             a.home()
+            if (drawerOpen) onToggleDrawer()
             window.dispatchEvent(new CustomEvent('mytrainlive:open-top-speed'))
           }}
           title="MyTrainLive — Show all India"
@@ -91,9 +92,9 @@ export function DesktopTopBar({
         <nav className="rail-nav" aria-label="Primary">
           {(
             [
-              ['explore', Compass, 'Map', 'blue'],
-              ['near', LocateFixed, 'Nearby', 'teal'],
-              ['saved', Bookmark, 'Saved', 'amber'],
+              ['explore', Map, 'Map', 'blue'],
+              ['near', Navigation, 'Nearby', 'teal'],
+              ['saved', Star, 'Saved', 'amber'],
             ] as const
           ).map(([tab, Icon, label, tone]) => (
             <button
@@ -118,7 +119,7 @@ export function DesktopTopBar({
             title="PNR Check"
           >
             <span className="rail-iso-tile" data-tone="indigo" aria-hidden="true">
-              <Ticket size={17} strokeWidth={2.1} />
+              <TicketCheck size={17} strokeWidth={2.1} />
             </span>
             <span>PNR Check</span>
           </button>
@@ -133,7 +134,7 @@ export function DesktopTopBar({
             title="Station delays"
           >
             <span className="rail-iso-tile" data-tone="rose" aria-hidden="true">
-              <Activity size={17} strokeWidth={2.1} />
+              <Clock size={17} strokeWidth={2.1} />
             </span>
             <span>Delays</span>
           </button>
