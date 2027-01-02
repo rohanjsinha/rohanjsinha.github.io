@@ -808,7 +808,7 @@ export function LokoMenu() {
                 <div className="loko-actions">
                   <button type="submit" className="loko-submit" disabled={loading}>
                     {loading ? <Loader2 size={15} className="spin" /> : <Send size={14} />}
-                    {loading ? 'Checking…' : 'Check Live Data'}
+                    {loading ? 'Checking…' : tool.id === 'pnr-details' ? 'Check PNR Status' : 'Check Live Data'}
                   </button>
                   {tool.link && (
                     <a
