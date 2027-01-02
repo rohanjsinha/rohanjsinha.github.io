@@ -58,10 +58,11 @@ function normalizePnrDate(raw: string): string {
 }
 
 function unwrapPayload(data: unknown): Record<string, unknown> | null {
-  let cur = asObj(data)
-  if (!cur) return null
+  const initial = asObj(data)
+  if (!initial) return null
+  let cur: Record<string, unknown> = initial
   for (let i = 0; i < 3; i++) {
-    const next =
+    const next: Record<string, unknown> | null =
       asObj(cur.data) ?? asObj(cur.result) ?? asObj(cur.pnrDetails) ?? asObj(cur.pnr_details)
     if (!next) break
     cur = next
