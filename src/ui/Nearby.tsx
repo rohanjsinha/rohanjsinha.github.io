@@ -91,16 +91,18 @@ export function Nearby() {
             {a.locating ? <LoaderCircle className="spin" size={17} /> : <LocateFixed size={17} />}
             <span>{a.locating ? 'Finding your GPS location' : 'Use GPS location'}</span>
           </button>
-          <button
-            className="secondary wide"
-            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
-            disabled={towerBusy}
-            onClick={() => void locateByTower()}
-          >
-            {towerBusy ? <LoaderCircle className="spin" size={17} /> : <Radio size={17} />}
-            <span>{towerBusy ? 'Locating cell tower...' : 'Use Cell Tower'}</span>
-          </button>
-          {towerErr && <p className="note" style={{ color: '#d6334a', margin: 0 }}>{towerErr}</p>}
+          {a.small && (
+            <button
+              className="secondary wide"
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
+              disabled={towerBusy}
+              onClick={() => void locateByTower()}
+            >
+              {towerBusy ? <LoaderCircle className="spin" size={17} /> : <Radio size={17} />}
+              <span>{towerBusy ? 'Locating cell tower...' : 'Use Cell Tower'}</span>
+            </button>
+          )}
+          {a.small && towerErr && <p className="note" style={{ color: '#d6334a', margin: 0 }}>{towerErr}</p>}
           <button
             className="secondary wide"
             style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0 }}
@@ -113,7 +115,7 @@ export function Nearby() {
         <p className="note">Your GPS location stays on this device. Cell tower lookups use Loko API.</p>
         <Heading title="Try a station" />
         <div className="rows">
-          {['PNBE', 'ARA', 'NDLS', 'BVI', 'HWH', 'SBC'].map((c) => (
+          {['PNBE', 'NDLS', 'BVI', 'HWH', 'SBC'].map((c) => (
             <StationRow key={c} code={c} action={() => a.pin(point(c), name(c))} />
           ))}
         </div>
@@ -169,28 +171,30 @@ export function Nearby() {
             {a.onlyNearby ? `Map: Only ${a.radius} km (${nearby.length})` : 'Map: Showing all India'}
           </span>
         </button>
-        <button
-          className="secondary"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-            minHeight: 36,
-            fontSize: 12.5,
-            padding: '7px 12px',
-            whiteSpace: 'nowrap',
-            margin: 0,
-          }}
-          disabled={towerBusy}
-          onClick={() => void locateByTower()}
-          title="Locate via Cell Tower"
-        >
-          {towerBusy ? <LoaderCircle className="spin" size={14} /> : <Radio size={14} />}
-          <span>{towerBusy ? 'Locating...' : 'Tower'}</span>
-        </button>
+        {a.small && (
+          <button
+            className="secondary"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+              minHeight: 36,
+              fontSize: 12.5,
+              padding: '7px 12px',
+              whiteSpace: 'nowrap',
+              margin: 0,
+            }}
+            disabled={towerBusy}
+            onClick={() => void locateByTower()}
+            title="Locate via Cell Tower"
+          >
+            {towerBusy ? <LoaderCircle className="spin" size={14} /> : <Radio size={14} />}
+            <span>{towerBusy ? 'Locating...' : 'Tower'}</span>
+          </button>
+        )}
       </div>
-      {towerErr && <p className="note" style={{ color: '#d6334a', margin: '4px 0 0' }}>{towerErr}</p>}
+      {a.small && towerErr && <p className="note" style={{ color: '#d6334a', margin: '4px 0 0' }}>{towerErr}</p>}
       <div className="segmented full">
         {(
           [
